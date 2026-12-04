@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.52cm,y=.77cm,font=\scriptsize]
+  \draw[worksheet guide] (-2,0) -- (-2,-1) -- (4,-1) -- (4,0);
+  \draw[worksheet guide] (2,0) -- (2,1);
+  \draw[worksheet axis] (-2.55,0) -- (4.55,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-1.35) -- (0,1.55) node[above] {$y$};
+  \foreach \x/\anchor in {-2/south,-1/north,2/north,3/south west,4/south}
+    \draw[worksheet axis,-] (\x,1.4pt) -- (\x,-1.4pt) node[anchor=\anchor,inner sep=2pt] {$\x$};
+  \foreach \y in {-1,1}
+    \draw[worksheet axis,-] (1.4pt,\y) -- (-1.4pt,\y) node[above left,inner sep=1pt] {$\y$};
+  \draw[worksheet curve] (-2,-1) -- (0,1) -- (2,1) -- (4,-1);
+  \filldraw[worksheet open point] (-2,-1) circle[radius=2pt];
+  \filldraw[worksheet point] (4,-1) circle[radius=1.8pt];
+\end{tikzpicture}

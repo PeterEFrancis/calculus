@@ -1,0 +1,58 @@
+\newcommand{\linetestaxes}[2]{%
+  \draw[worksheet axis] (-.70,#2) -- (4.95,#2) node[below left] {$x$};
+  \draw[worksheet axis] (#1,-.70) -- (#1,2.85) node[left] {$y$};
+}
+\pgfkeys{
+  /line test/a/.code={
+    \linetestaxes{0}{0}
+    \node[below left,inner sep=1pt] at (0,0) {$0$};
+    \draw[worksheet curve] (-.69,.47)
+      .. controls (-.43,.72) and (-.23,1.12) .. (0,1.32)
+      .. controls (.48,1.70) and (.82,2.18) .. (1.18,2.14)
+      .. controls (1.63,2.11) and (1.65,1.47) .. (1.96,1.17)
+      .. controls (2.35,.83) and (2.73,1.09) .. (3.10,1.44)
+      .. controls (3.50,1.81) and (3.83,2.07) .. (4.19,1.98)
+      .. controls (4.44,1.92) and (4.61,1.66) .. (4.77,1.40);
+  },
+  /line test/b/.code={
+    \linetestaxes{0}{0}
+    \node[below left,inner sep=1pt] at (0,0) {$0$};
+    \draw[worksheet curve] (-.69,.70)
+      .. controls (-.40,.13) and (.09,.18) .. (.60,.60)
+      .. controls (1.15,1.01) and (1.52,1.89) .. (1.91,1.95)
+      .. controls (2.36,2.02) and (2.18,1.39) .. (2.66,1.36)
+      .. controls (3.06,1.36) and (3.41,1.84) .. (3.90,1.97)
+      .. controls (4.34,2.10) and (4.70,1.96) .. (4.70,1.58)
+      .. controls (4.70,1.24) and (4.32,.97) .. (3.90,1.10)
+      .. controls (3.76,1.12) and (3.62,1.20) .. (3.52,1.28);
+  },
+  /line test/c/.code={
+    \linetestaxes{2.1}{1.05}
+    \draw[worksheet curve] plot[domain=-2.25:2.25,samples=41]
+      ({2.1+\x},{1.39+.11*\x^3});
+  },
+  /line test/d/.code={
+    \linetestaxes{2.1}{1.05}
+    \draw[worksheet curve] plot[domain=-1.48:1.48,samples=41]
+      ({.48+1.72*(\x)^2},{1.05+\x});
+  },
+  /line test/e/.code={
+    \linetestaxes{2.1}{1.05}
+    \draw[worksheet curve] (2.1,1.05) ellipse[x radius=1.92,y radius=1.20];
+  },
+  /line test/f/.code={
+    \linetestaxes{2.1}{1.05}
+    \draw[worksheet curve] (-.28,-.35) -- (1.62,.69);
+    \draw[worksheet curve] (2.51,1.49) -- (4.55,2.60);
+    \foreach \pt in {(-.28,-.35),(4.55,2.60)}
+      \filldraw[worksheet point] \pt circle[radius=1.65pt];
+    \foreach \pt in {(1.62,.69),(2.51,1.49)}
+      \filldraw[worksheet open point] \pt circle[radius=1.9pt];
+  },
+}
+\newcommand{\linetestgraph}[1]{%
+  \begin{tikzpicture}[x=.74cm,y=.67cm,font=\scriptsize]
+    \path[use as bounding box] (-.76,-.78) rectangle (5.02,3.05);
+    \pgfkeys{/line test/#1}
+  \end{tikzpicture}%
+}

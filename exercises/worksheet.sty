@@ -1,0 +1,57 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{worksheet}[2026/12/03 Calculus exercise worksheets]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[letterpaper,left=.85in,right=.85in,top=.76in,bottom=.78in,
+  headheight=22pt,headsep=16pt,footskip=27pt]{geometry}
+\RequirePackage{amsmath,amssymb,libertinus,microtype,xcolor,multicol}
+\RequirePackage{enumitem,fancyhdr,titlesec}
+\RequirePackage[unicode,hidelinks,pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\RequirePackage{bookmark}
+
+\definecolor{worksheetink}{HTML}{17292F}
+\definecolor{worksheetteal}{HTML}{175C60}
+\definecolor{worksheetmuted}{HTML}{52646A}
+\definecolor{worksheetrule}{HTML}{B8CBCA}
+\AtBeginDocument{\color{worksheetink}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{worksheetmuted}C$\alpha$lculus}
+\fancyfoot[R]{\sffamily\small\color{worksheetmuted}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{worksheetrule}\leaders\hrule height .35pt\hfill}}
+
+\newcommand{\worksheettitle}[1]{%
+  \hypersetup{pdftitle={#1 Exercises}}%
+  \fancyhead[R]{\sffamily\small\color{worksheetteal}#1}%
+  \pdfbookmark[0]{#1}{worksheet}%
+  {\fontsize{27}{30}\selectfont #1\par}%
+  \vspace{5pt}{\color{worksheetrule}\hrule height .55pt}\vspace{9pt}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.4pt plus .3pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\columnsep}{26pt}
+\setlength{\multicolsep}{4pt plus 1pt}
+\raggedbottom
+
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\subsection}[hang]{\normalfont\large}
+  {\makebox[0pt][r]{\sffamily\small\bfseries\color{worksheetteal}\thesubsection.\hspace{8pt}}}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt}{3pt}
+\setlist[enumerate,1]{label=\arabic*.,font=\sffamily\small\bfseries\color{worksheetteal},
+  leftmargin=22pt,labelwidth=20pt,labelsep=8pt,itemindent=0pt,
+  topsep=3pt,itemsep=8pt,parsep=0pt,partopsep=0pt}
+\setlist[enumerate,2]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.7em}
+\newcommand{\ratedlabel}[2]{%
+  \llap{\raisebox{.12ex}{\ensuremath{\scriptstyle
+    \ifcase#1\relax\or\bigstar\or\bigstar\bigstar\or\bigstar\bigstar\bigstar\fi}}\hspace{.18em}}#2%
+}
+% Decorate the label while \item advances the active enumerate counter.
+\newcommand{\rateditem}[1]{%
+  \let\worksheet@plainlabel\makelabel
+  \def\makelabel##1{\worksheet@plainlabel{\ratedlabel{#1}{##1}}}%
+  \item
+  \let\makelabel\worksheet@plainlabel
+}
+\newcommand{\R}{\mathbb{R}}

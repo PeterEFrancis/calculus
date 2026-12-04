@@ -1,40 +1,16 @@
-\documentclass{article}
-
-% set font encoding for PDFLaTeX, XeLaTeX, or LuaTeX
-\usepackage{ifxetex,ifluatex}
-\if\ifxetex T\else\ifluatex T\else F\fi\fi T%
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\fi
-
-\usepackage{hyperref, amssymb, amsmath, multicol}
-
-\usepackage[margin=1in, bottom=0.5in]{geometry}
-
-\pagenumbering{gobble}
-
-
-\newcommand{\R}{\mathbb{R}}
-
+\documentclass[11pt,letterpaper]{article}
+\usepackage{worksheet}
 
 \begin{document}
+\worksheettitle{Derivatives}
 
-
-\begin{center}
-\begin{Huge}Derivatives Exercises\end{Huge}
-\end{center}
-
-
-\subsection*{A. Are the following true or false? If true, explain why. If false, give a counter-example.}
+\subsection{Are the following true or false? If true, explain why. If false, give a counter-example.}
 \begin{enumerate}
 \item If a function is continuous at $a$, then $f'(a)$ exists.
 \item If a function is differentiable, then its derivative is differentiable.
 \end{enumerate}
 
-\subsection*{B. For each $f$, find $f'$ using the limit definition of the derivative.}
+\subsection{For each $f$, find $f'$ using the limit definition of the derivative.}
 \begin{multicols}{4}
 \begin{enumerate}
 \item $f(x)=3$
@@ -44,17 +20,15 @@
 \end{enumerate}
 \end{multicols}
 
-\subsection*{C. Which functions' derivative is given by the following limits?}
-\begin{multicols}{3}
+\subsection{Which functions' derivative is given by the following limits?}
 \begin{enumerate}
 \item $\displaystyle\lim_{h\to 0}\frac{\tan(x+h)-\tan(x)}{h}$
 \item $\displaystyle\lim_{h\to 0}\frac{\sqrt{2x+2h-3}-\sqrt{2x-3}}{h}$
 \item $\displaystyle\lim_{h\to 0}\frac{3x^2+6xh+3h^2-1-3x^2+1}{h}$
 \end{enumerate}
-\end{multicols}
 
-\subsection*{D. Differentiate each of the following.}
-\begin{multicols}{3}
+\subsection{Differentiate each of the following.}
+\begin{multicols}{2}
 \begin{enumerate}
 \item $4x^{3/4}$
 \item $\cot(\sin(x))$
@@ -74,8 +48,9 @@
 \end{enumerate}
 \end{multicols}
 
-\subsection*{E. For each $f$, find $f'$ and $f''$ using any method you want.}
-\begin{multicols}{3}
+\newpage
+\subsection{For each $f$, find $f'$ and $f''$ using any method you want.}
+\begin{multicols}{2}
 \begin{enumerate}
 \item $f(x)=3x^3-\frac{4}{x^2}$
 \item $f(x)=x\sin(x)$
@@ -87,8 +62,8 @@
 \end{multicols}
 
 
-\subsection*{F. Suppose you know the following information: $f(2)=-3$, $f'(2)=4$, $g(2)=2$, $g'(2)=3$, $h(2)=-2$, and $h'(2)=-4$. Evaluate the \underline{derivative} of each of the following at $x=2$.}
-\begin{multicols}{5}
+\subsection{Suppose you know the following information: $f(2)=-3$, $f'(2)=4$, $g(2)=2$, $g'(2)=3$, $h(2)=-2$, and $h'(2)=-4$. Evaluate the \underline{derivative} of each of the following at $x=2$.}
+\begin{multicols}{3}
 \begin{enumerate}
 \item $3f(x)-6h(x)$ 
 \item $(f(x)+g(x))^4$
@@ -99,8 +74,8 @@
 \end{multicols}
 
 
-\subsection*{G. Find the 100th derivative of each function.}
-\begin{multicols}{4}
+\subsection{Find the 100th derivative of each function.}
+\begin{multicols}{2}
 \begin{enumerate}
 \item $f(x)=x^{70}$
 \item $f(x)=xe^{x}$
@@ -110,9 +85,9 @@
 \end{multicols}
 
 
-\subsection*{H. Find the tangent line to the following curves at the given point.}
+\subsection{Find the tangent line to the following curves at the given point.}
 
-\begin{multicols}{3}
+\begin{multicols}{2}
 \begin{enumerate}
 \item $y^{3}x=3x+4y$, $(0,0)$
 \item $\tan\left(x+y\right)=\tan\left(xy\right)$, $(0,0)$
@@ -124,7 +99,7 @@
 \end{multicols}
 
 
-\subsection*{I. Where is the tangent line to the curve defined by $xy^{2}=x^{2}+2y$...}
+\subsection{Where is the tangent line to the curve defined by $xy^{2}=x^{2}+2y$...}
 
 % \begin{multicols}{2}
 \begin{enumerate}

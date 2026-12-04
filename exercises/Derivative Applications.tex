@@ -1,32 +1,10 @@
-\documentclass{article}
-
-% set font encoding for PDFLaTeX, XeLaTeX, or LuaTeX
-\usepackage{ifxetex,ifluatex}
-\if\ifxetex T\else\ifluatex T\else F\fi\fi T%
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\fi
-
-\usepackage{hyperref, amssymb, amsmath, multicol}
-
-\usepackage[margin=1in]{geometry}
-
-\pagenumbering{gobble}
-
-
-\newcommand{\R}{\mathbb{R}}
-
+\documentclass[11pt,letterpaper]{article}
+\usepackage{worksheet}
 
 \begin{document}
+\worksheettitle{Derivative Applications}
 
-
-\begin{center}
-\begin{Huge}Derivative Application Exercises\end{Huge}
-\end{center}
-\subsection*{A. Estimate each of the following using linear approximation.}
+\subsection{Estimate each of the following using linear approximation.}
 
 \begin{multicols}{5}
 \begin{enumerate}
@@ -44,7 +22,7 @@
 
 
 
-\subsection*{B. Evaluate the following limits using L’H\^opital’s Rule.}
+\subsection{Evaluate the following limits using L’H\^opital’s Rule.}
 \begin{multicols}{3}
 \begin{enumerate}
     \item $\displaystyle\lim_{x\to 0}\frac{x^2-2x}{4x^2}$
@@ -58,14 +36,14 @@
     \item $\displaystyle \lim_{x\to\infty}\frac{1}{\sqrt{x}}\ln\left(x^2\right)$
 \end{enumerate}
 \end{multicols}
-\subsection*{C. Kinematics}
+\subsection{Kinematics}
 \begin{enumerate}
 \item What is the difference between speed and velocity?
 \item If the displacement from the origin of a particle after time $t$ is given by $d(t)=3\cos^2(t) + 4^t$, write the formula for the function of the particles velocity and acceleration.
 \item A ball is thrown up into the air. Its height after $t$ seconds is given by $h(t)=-2t^2+10t$. (a) how high is the ball after 2 seconds? (b) What is its average velocity during the first two seconds? (c) How fast is the bullet traveling after 2 seconds? (d) What is the acceleration of the bullet at 2 seconds?
 \end{enumerate}
 
-\subsection*{D. Related Rates}
+\subsection{Related Rates}
 
 \begin{enumerate}
 \item For all positive values of $c$, the parabola $f(x)=x^2+2x-c$ has one positive root. Find the rate at which this root is changing with respect to the rate at which $c$ is changing.
@@ -79,7 +57,7 @@
 
 
 
-\subsection*{E. For each of the following functions, find (a) the intervals on which they are increasing/decreasing, (b) the intervals on which they are concave up/down, (c) the coordinates of any local/global maxima or minima, (d) points of inflection. Then sketch the graph.}
+\subsection{For each of the following functions, find (a) the intervals on which they are increasing/decreasing, (b) the intervals on which they are concave up/down, (c) the coordinates of any local/global maxima or minima, (d) points of inflection. Then sketch the graph.}
 \begin{multicols}{2}
 \begin{enumerate}
 \item $f(x)=2x^2+3x$
@@ -89,7 +67,7 @@
 \end{enumerate}
 \end{multicols}
 
-\subsection*{F. Optimization}
+\subsection{Optimization}
 
 \begin{enumerate}
 \item A rectangle has its base on the $x$-axis and its top two vertices lie on the parabola given by $f(x)=16-x^2$. What is the maximum area of this rectangle?

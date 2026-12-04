@@ -1,214 +1,342 @@
-\documentclass{article}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{worksheet-figures}
+\linespread{0.95}
+\usetikzlibrary{decorations.pathreplacing}
 
-\usepackage{physics}
-\usepackage{amsmath}
-\usepackage{tikz}
-\usepackage{mathdots}
-\usepackage{yhmath}
-\usepackage{cancel}
-\usepackage{color}
-\usepackage{siunitx}
-\usepackage{array}
-\usepackage{multirow}
-\usepackage{amssymb}
-\usepackage{gensymb}
-\usepackage{tabularx}
-\usepackage{extarrows}
-\usepackage{booktabs}
-\usetikzlibrary{fadings}
-\usetikzlibrary{patterns}
-\usetikzlibrary{shadows.blur}
-\usetikzlibrary{shapes}
+\input{img/precalc-vertical-test}
+\newenvironment{graphgrid}
+  {\par\smallskip\noindent\setcounter{enumii}{0}%
+   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}}
+  {\end{tabular*}\par}
+\newcommand{\graphpanel}[1]{\resizebox{4.87cm}{!}{#1}}
+\newcommand{\graphlabel}[1]{\stepcounter{enumii}{\small\ratedlabel{#1}{(\alph{enumii})}}}
+\newcommand{\readinggraph}[1]{\graphpanel{\input{img/precalc-#1}}}
 
-
-
-
-% set font encoding for PDFLaTeX, XeLaTeX, or LuaTeX
-\usepackage{ifxetex,ifluatex}
-\if\ifxetex T\else\ifluatex T\else F\fi\fi T%
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\fi
-
-\usepackage{hyperref, amssymb, amsmath, multicol, graphicx, paracol}
-
-\usepackage[margin=0.8in]{geometry}
-
-\pagenumbering{gobble}
-
-
-\newcommand{\R}{\mathbb{R}}
-
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
+\setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\multicolsep}{2pt}
+\geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
+\setlength{\headwidth}{\textwidth}
 
 \begin{document}
+\worksheettitle{Pre-Calculus}
 
-
-\begin{center}
-\begin{Huge}Pre-Calculus Exercises\end{Huge}
-\end{center}
-
-
-\subsection*{A. Draw the following sets on a number line.}
+\subsection{Describe sets on the real line.}
+Write each set in interval notation and draw it on a number line.
 \begin{multicols}{3}
 \begin{enumerate}
-    \item $(0,3)\cup (4,6)$
-    \item $[0,5]\cap (1, 10]$
-    \item $\{2x\ :\ x\in \R\}\cap(0,10)$
-    \item $\{x^2\ :\ x\in\R\}\cup(0,1)$
-    \item $\{x\in\R\ :\ x^2-4<0\}$
-    \item $\{x\in\R\ :\ x^2 > 0\}$
+    \rateditem{0} $(0,3)\cup(4,6)$
+    \rateditem{0} $[0,5]\cap(1,10]$
+    \rateditem{0} $\{x\in\R:x^2>0\}$
+    \rateditem{0} $\{2x:x\in\R\}\cap(0,10)$
+    \rateditem{0} $\{x\in\R:x^2-4<0\}$
+    \rateditem{1} $\{x^2:x\in\R\}\cup(0,1)$
 \end{enumerate}
-
 \end{multicols}
 
-\subsection*{B. For each real-function, state the (largest possible) domain and range. State whether the function is injective, surjective, and/or bijective. Then find a restricted domain and codomain on which the function is invertible, and find its inverse.}
+\subsection{Read graphs.}
+\begin{enumerate}
+    % Collection 1.6
+    \rateditem{0} Apply both the vertical and horizontal line tests to each curve. For each test, say whether the curve passes or fails. Draw a line that shows each failure. Which curves are graphs of functions of $x$? Which of those functions are one-to-one?
+    \begin{graphgrid}
+      \graphpanel{\linetestgraph{a}} & \graphpanel{\linetestgraph{b}} & \graphpanel{\linetestgraph{c}} \\
+      \graphlabel{0} & \graphlabel{0} & \graphlabel{0} \\[5pt]
+      \graphpanel{\linetestgraph{d}} & \graphpanel{\linetestgraph{e}} & \graphpanel{\linetestgraph{f}} \\
+      \graphlabel{0} & \graphlabel{0} & \graphlabel{0}
+    \end{graphgrid}
+    % Collection 1.3 and 1.9
+    \rateditem{0} For each function below, give the domain and range in interval notation. State where the function increases, decreases, or is constant. Identify all axis intercepts and explain whether the graph passes the horizontal line test. Use function notation for unlabeled heights, such as $f(a)$.
+    \begin{graphgrid}
+      \readinggraph{domain} & \readinggraph{parabolic-arc} & \readinggraph{plateau} \\
+      \graphlabel{0} & \graphlabel{0} & \graphlabel{0} \\[5pt]
+      \readinggraph{monotonicity} & \readinggraph{jump} & \readinggraph{redefined-point} \\
+      \graphlabel{0} & \graphlabel{0} & \graphlabel{1}
+    \end{graphgrid}
+\end{enumerate}
+
+\newpage
+\subsection{Write and graph piecewise functions.}
+Write a piecewise formula, sketch the graph, and evaluate the function at the indicated inputs. Give and justify its domain and range in interval notation. State where it increases or decreases and whether it is even, odd, or neither. Label the intercepts and the endpoints of each piece. Where rules meet, show which piece supplies the function value.
+\begin{enumerate}
+    % Collection 1.8
+    \rateditem{0} $f(x)=|x|$. Evaluate at $-5$, $0$, and $5$.
+    % Collection 1.7
+    \rateditem{0} $f(x)=1-x$ for $x\le 1$ and $f(x)=x^2$ for $x>1$. Evaluate at $0$, $1$, and $7$.
+    % Collection 1.29(a)
+    \rateditem{0} $f(x)=-x$ for $x<0$ and $f(x)=e^x-1$ for $x\ge 0$. Evaluate at $-1$, $0$, and $1$.
+    % Collection 1.29(b)
+    \rateditem{1} The graph consists of the line segment from $(-2,2)$ to $(-1,0)$ and the upper semicircle of radius $1$ centered at the origin. Evaluate at $-2$, $-1$, $0$, and $1$.
+\end{enumerate}
+
+\subsection{Sketch and compare familiar graphs.}
+For each curve, give and justify the domain and range in interval notation. Identify any even or odd symmetry and the intervals of increase and decrease. Label intercepts, endpoints, and asymptotes where present. When curves share a set of axes, mark their intersections.
+\begin{enumerate}
+    % Collection 1.10
+    \rateditem{0} Sketch $y=3x-2$ and describe how to obtain it from $y=x$.
+    % Collection 1.11
+    \rateditem{0} Sketch $\sin x$, $\cos x$, and $\tan x$ separately. Label a full period on each graph.
+    % Collection 1.11 and 1.24
+    \rateditem{1} Sketch $y=x^2$, $y=x^3$, $y=\sqrt{x}$, and $y=\sqrt[4]{x}$ on the same axes. On a second set of axes, sketch $y=x^3$ and $y=\sqrt[3]{x}$. Explain the relationship between the latter two curves.
+\end{enumerate}
+
+\subsection{Determine domains and ranges from formulas.}
+Sketch each graph and use the formula to justify its domain and range in interval notation. Describe any transformations and even or odd symmetry. State where the function increases or decreases. Label intercepts, asymptotes, holes, and included or excluded endpoints where present. For a periodic function, show one period and explain how it repeats.
+\begin{multicols}{2}
+\begin{enumerate}
+    % Collection 1.21(c)
+    \rateditem{0} $f(x)=\cos(2x)-1$
+    % Collection 1.21(b)
+    \rateditem{1} $f(x)=\sqrt{2x-x^2}$
+    % Collection 1.28(c)
+    \rateditem{1} $h(x)=\ln(\sin x)$. First consider $[0,2\pi)$, then give the full domain.
+    % Collection 1.28(b)
+    \rateditem{2} $g(t)=\sqrt{4-t^2}-\sqrt{t^2-1}$
+    % Collection 1.23
+    \rateditem{2} $f(x)=\sqrt{x^2-1}-1$
+    % Collection 1.28(a)
+    \rateditem{2} $f(x)=\dfrac{2x}{x^4-1}$
+    % Collection 1.5(b)
+    \rateditem{2} $g(x)=\dfrac{x+2}{x^2-x}$
+\end{enumerate}
+\end{multicols}
+
+\subsection{Transform graphs and find inverses.}
+\begin{enumerate}
+    % Collection 1.15
+    \rateditem{0} A one-to-one function satisfies $f(1)=5$ and $f(3)=7$. Find $f^{-1}(5)$ and $f^{-1}(7)$. Plot the two known points of each function on the same axes.
+    % Collection 1.14, 1.18, 1.19 and 1.27
+    \rateditem{0} State the horizontal line test. For each formula, name the parent function and describe any transformations or restrictions. Sketch the graph (reuse an earlier sketch if available). Justify its domain and range in interval notation. Identify intercepts, intervals of increase or decrease, even or odd symmetry, asymptotes, and holes. Mark open or closed endpoints. Apply the horizontal line test and decide whether the function with codomain $\R$ is injective, surjective, or bijective. Restrict the domain and codomain only as needed for bijectivity. Find the inverse and its domain and range, then sketch it alongside the chosen branch using $y=x$.
+    \begin{multicols}{3}
+    \begin{enumerate}[label=(\alph*)]
+        \rateditem{0} $f(x)=x^3$
+        \rateditem{0} $f(x)=\sqrt{x}$
+        \rateditem{0} $f(x)=\log_2 x$
+        \rateditem{0} $f(x)=e^{-x}$
+        \rateditem{0} $f(x)=\ln(x-2)$
+        % Collection 1.5(a)
+        \rateditem{0} $f(x)=\sqrt{x+2}$
+        \rateditem{0} $f(x)=1/(x+1)$
+        \rateditem{0} $f(x)=1/(x+2)$
+        \rateditem{0} $f(x)=2-\sqrt{x}$
+        \rateditem{0} $f(x)=(1+e^x)/2$
+        \rateditem{1} $f(x)=x^4$
+        \rateditem{1} $g(x)=(x-1)^2$, $x\ge2$
+        \rateditem{1} $f(x)=(x+1)/(2x+1)$
+        \rateditem{2} $f(x)=x/(x^2+x)$
+    \end{enumerate}
+    \end{multicols}
+\end{enumerate}
+
+\subsection{Test statements about functions and inverses.}
+\noindent\begin{minipage}[t]{.46\linewidth}
+Decide whether each statement is true or false. Justify every true statement. For each false statement, give a counterexample and sketch it.
+Unless a problem gives different hypotheses, assume that the functions are continuous on their domains and that $f$ is defined on all of $\R$ unless an interval is specified.
+\end{minipage}\hfill\begin{minipage}[t]{.51\linewidth}
+\begin{enumerate}
+    % Collection 1.17
+    \rateditem{0} If $f(x)$ is increasing, then $-f(x)$ is increasing.
+    \rateditem{0} If $f(x)$ is increasing, then $-f(x)$ is decreasing.
+    \rateditem{0} If $f(x)$ is increasing, then $f(-x)$ is increasing.
+    \rateditem{0} If $f(x)$ is increasing, then $f(-x)$ is decreasing.
+    \rateditem{0} An odd function cannot be everywhere decreasing.
+    \rateditem{1} An even function cannot be everywhere decreasing.
+\end{enumerate}
+\end{minipage}\par
+\newpage
+{\small\itshape Section \thesubsection\ continued\par}
+\begin{enumerate}[start=7]
+    % Collection 1.20
+    \rateditem{1} Assume only that $f$ and $g$ are everywhere defined and invertible. Then $g\circ f$ is everywhere defined and invertible.
+    \rateditem{2} An inverse function $f^{-1}$ on $[a,b]$ cannot be both increasing on $(a,c)$ and decreasing on $(c,b)$. Recall that the inverse of a continuous function on an interval is continuous.
+    \rateditem{3} Suppose $g$ is defined on all real numbers and its restriction to the range of $f$ is the inverse of $f$. Then the domain of the inverse of $f$ is all real numbers, and $g$ passes the horizontal line test on the entire real line.
+\end{enumerate}
+
+\noindent\begin{minipage}[t]{0.48\linewidth}
+\subsection{Simplify powers.}
+Use the exponent laws to write each expression with positive exponents. Assume $x,y>0$.
+\begin{multicols}{2}
+\begin{enumerate}
+    % Collection 1.16
+    \rateditem{0} $x^3x^2$
+    \rateditem{0} $x^3x^5$
+    \rateditem{0} $(x^3)^2$
+    \rateditem{0} $\frac{x^7}{x^2}$
+    \rateditem{0} $(2x^3y^{-2})^2$
+    \rateditem{0} $(27x^6)^{2/3}$
+    \rateditem{0} $\frac{x^{1/2}y^{3/2}}{x^{-1/2}y^{1/2}}$
+    \rateditem{0} $\frac{(x^{3/2}y^{-1})^{-2}}{x^{-1}y^3}$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\hfill\begin{minipage}[t]{0.455\linewidth}
+\subsection{Evaluate logarithms.}
+Use change of base to express each logarithm in terms of natural logarithms, then simplify as far as possible. Give exact values.
+\begin{multicols}{2}
+\begin{enumerate}
+    \rateditem{0} $\log_3(81)$
+    \rateditem{0} $\ln(e^{5/2})$
+    \rateditem{0} $\log_5(7)$
+    \rateditem{0} $\log_2(1/8)$
+    \rateditem{0} $\log_9(3)$
+    \rateditem{0} $\log_4(32)$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\par
+
+\noindent\begin{minipage}[t]{0.48\linewidth}
+\subsection{Expand and combine logarithms.}
+Write each expression as a single logarithm and as a fully expanded sum or difference of logarithms. Assume $x,y>0$.
+\begin{enumerate}
+    \rateditem{0} $\ln(xy^3)$
+    \rateditem{0} $2\ln(x)+3\ln(y)$
+    \rateditem{0} $\log_2\left(\frac{x^2}{\sqrt y}\right)$
+    \rateditem{0} $\ln(x+1)+\ln(x+2)-\ln(x)$
+    \rateditem{0} $\frac12\log_3(x)-2\log_3(y)$
+    \rateditem{1} $\ln\left(\frac{(x-2)^2}{x\sqrt{x+1}}\right)$, with $x>2$.
+\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[t]{0.455\linewidth}
+\subsection{Solve logarithmic equations.}
+Find all real solutions. Check that every logarithm is defined at each solution.
+\begin{enumerate}[itemsep=3pt]
+    \rateditem{0} $\log_2(x)=5$
+    \rateditem{0} $\ln(x-1)=2$
+    \rateditem{0} $\log_3(x^2)=4$
+    \rateditem{0} $\log_2(x^3+9)=0$
+    \rateditem{0} $\ln(x+4)-\ln(x)=\ln(3)$
+    \rateditem{0} $\ln(x^4)-\ln(x^2)=\ln(9)$
+    \rateditem{1} $\log_3(x)+\log_3(x-2)=1$
+    \rateditem{1} $\log_2(x^2-1)=2+\log_2(x-1)$
+\end{enumerate}
+\end{minipage}\par
+
+\subsection{Graph exponential and logarithmic functions.}
+Give the exponential function and its inverse. Sketch both on the same axes and explain how their graphs are related. Justify each domain and range in interval notation, describe where each function increases or decreases, and label its intercepts, asymptote, and any endpoints of the model.
+\begin{enumerate}
+    % Collection 1.16
+    \rateditem{0} Let $f(x)=b^x$. Compare the cases $b>1$ and $0<b<1$. For each, express the inverse using $\log_b$.
+    % Collection 1.26
+    \rateditem{1} An isotope has a half-life of 9 hours and an initial mass of 30 grams. Write a function $m(t)$ for the remaining mass after $t\ge0$ hours. How much remains after 18 hours? After 45 hours? Interpret the inverse in this setting.
+\end{enumerate}
+
+\subsection{Use the Binomial Theorem.}
+First find the coefficient of the indicated monomial without expanding the whole power. Then expand the power and check your coefficient.
 \begin{multicols}{3}
 \begin{enumerate}
-    \item $f(x)=\sqrt{x}$
-    \item $f(x)=x^3$
-    \item $f(x)=x^4$
-    \item $f(x)=\frac{1}{x+1}$
-    \item $f(x)=\frac{x}{x^2+x}$
-    \item $f(x)=\log_2(x)$
+    \rateditem{0} $(1+2x)^3$, coefficient of $x^2$
+    \rateditem{0} $(x-2)^4$, coefficient of $x^3$
+    \rateditem{0} $(1+x)^7$, coefficient of $x^3$
+    \rateditem{0} $(2-x)^6$, coefficient of $x^4$
+    \rateditem{0} $(2x+y)^5$, coefficient of $x^3y^2$
+    \rateditem{0} $(3x-y)^5$, coefficient of $x^2y^3$
 \end{enumerate}
 \end{multicols}
 
-\subsection*{C. Use the properties of exponents to simplify. Write your answers with positive exponents. Assume $x,y>0$.}
+\subsection{Complete the square and sketch parabolas.}
+First simplify $\bigl(f(t+h)-f(t)\bigr)/h$ for $f(x)=ax^2+bx+c$ and $h\ne0$. For each quadratic below, use your formula to give its difference quotient. Complete the square to write $f$ in vertex form, identify its vertex and maximum or minimum value, and use the completed square to find all real zeros. Use the vertex form to justify the domain and range in interval notation, state where the parabola increases or decreases, and identify any even or odd symmetry. Sketch it and label the vertex and intercepts.
 \begin{multicols}{3}
 \begin{enumerate}
-    \item $x^3x^5$
-    \item $\frac{x^7}{x^2}$
-    \item $(2x^3y^{-2})^2$
-    \item $\frac{x^{1/2}y^{3/2}}{x^{-1/2}y^{1/2}}$
-    \item $(27x^6)^{2/3}$
-    \item $\frac{(x^{3/2}y^{-1})^{-2}}{x^{-1}y^3}$
+    % Collection 1.21(a)
+    \rateditem{0} $f(x)=x^2-x$
+    \rateditem{0} $f(x)=x^2-8x+3$
+    \rateditem{0} $f(x)=x^2+4x-1$
+    \rateditem{0} $f(x)=x^2-6x+12$
+    \rateditem{0} $f(x)=x^2-3x-2$
+    \rateditem{0} $f(x)=x^2+5x+1$
+    \rateditem{0} $f(x)=3x^2+12x+7$
+    \rateditem{0} $f(x)=2x^2+8x+3$
+    \rateditem{0} $f(x)=-2x^2+6x-1$
+    % Collection 1.4
+    \rateditem{0} $f(x)=2x^2-5x+1$
 \end{enumerate}
 \end{multicols}
 
-\subsection*{D. Evaluate 1--5 exactly. For 6, use change of base to write the expression using $\ln$.}
+\subsection{A parabola through three points}
+For each set of points, find the unique real numbers $a,b,c$ such that $y=ax^2+bx+c$ passes through all three. Sketch the parabola and label the given points, vertex, and intercepts. Use the vertex to justify the domain and range in interval notation and the intervals of increase and decrease. Is the function even, odd, or neither?
+\begin{multicols}{2}
+\begin{enumerate}
+    \rateditem{0} $(-2,0)$, $(0,4)$, and $(2,0)$
+    % Collection 1.1
+    \rateditem{1} $(-1,2)$, $(0,0)$, and $(1,4)$
+\end{enumerate}
+\end{multicols}
+
+
+\subsection{Find exact trigonometric values.}
+Find $\sin\theta$, $\cos\theta$, $\tan\theta$, $\csc\theta$, $\sec\theta$, and $\cot\theta$ in each case. Identify any values that are undefined.
 \begin{multicols}{3}
 \begin{enumerate}
-    \item $\log_3(81)$
-    \item $\log_2(1/8)$
-    \item $\ln(e^{5/2})$
-    \item $\log_9(3)$
-    \item $\log_4(32)$
-    \item $\log_5(7)$
+    % Collection 1.12
+    \rateditem{0} $\theta=0$
+    \rateditem{0} $\theta=\pi/4$
+    \rateditem{0} $\theta=\pi/2$
+    \rateditem{0} $\theta=-\pi/4$
+    % Collection 1.25
+    \rateditem{0} $\cos\theta=3/4$, $-\pi/2<\theta<0$
+    % Collection 1.22
+    \rateditem{0} $\cos\theta=2/7$, $-\pi/2<\theta<0$
 \end{enumerate}
 \end{multicols}
 
-\subsection*{E. Use the properties of logarithms to expand 1--3 and combine 4--6 into a single logarithm. Assume $x,y>0$, and $x>2$ in 3.}
-\begin{multicols}{2}
-\begin{enumerate}
-    \item $\ln(xy^3)$
-    \item $\log_2\left(\frac{x^2}{\sqrt y}\right)$
-    \item $\ln\left(\frac{(x-2)^2}{x\sqrt{x+1}}\right)$
-    \item $2\ln(x)+3\ln(y)$
-    \item $\frac12\log_3(x)-2\log_3(y)$
-    \item $\ln(x+1)+\ln(x+2)-\ln(x)$
-\end{enumerate}
-\end{multicols}
-
-\subsection*{F. Solve each equation. Check that your answers make every logarithm defined.}
-\begin{multicols}{2}
-\begin{enumerate}
-    \item $\log_2(x)=5$
-    \item $\ln(x-1)=2$
-    \item $\log_3(x)+\log_3(x-2)=1$
-    \item $\ln(x+4)-\ln(x)=\ln(3)$
-\end{enumerate}
-\end{multicols}
-
-\subsection*{G. Use the Binomial Theorem to expand 1--3. For 4--6, find the indicated coefficient without expanding the whole expression.}
-\begin{multicols}{2}
-\begin{enumerate}
-    \item $(1+2x)^3$
-    \item $(x-2)^4$
-    \item $(2x+y)^5$
-    \item The coefficient of $x^3$ in $(1+x)^7$.
-    \item The coefficient of $x^4$ in $(2-x)^6$.
-    \item The coefficient of $x^2y^3$ in $(3x-y)^5$.
-\end{enumerate}
-\end{multicols}
-
-\subsection*{H. Complete the square to write each expression as $a(x-h)^2+k$. Then find its largest or smallest value for $x\in\R$.}
-\begin{multicols}{2}
-\begin{enumerate}
-    \item $x^2-8x+3$
-    \item $x^2+5x+1$
-    \item $3x^2+12x+7$
-    \item $-2x^2+6x-1$
-\end{enumerate}
-\end{multicols}
-
-\subsection*{I. Find all real solutions by completing the square.}
-\begin{multicols}{2}
-\begin{enumerate}
-    \item $x^2+4x-1=0$
-    \item $x^2-3x-2=0$
-    \item $2x^2+8x+3=0$
-    \item $x^2-6x+12=0$
-\end{enumerate}
-\end{multicols}
-
-\subsection*{J. For each real-function, state the (largest possible) domain and range. State whether the function is injective, surjective, and/or bijective. Then find a restricted domain and codomain on which the function is invertible, and find its inverse.}
+\subsection{Find and graph inverse trigonometric functions.}
+State the horizontal line test. For each function, sketch a full period, reusing an earlier sketch when available. Give and justify its natural domain and range in interval notation. Identify even or odd symmetry, intervals of increase and decrease, intercepts, and any vertical asymptotes. Take $\R$ as the codomain and determine whether the function is injective, surjective, or bijective. Apply the horizontal line test to the graph. Choose a domain and codomain on which the function is bijective, find a formula for its inverse, and give its domain and range. Sketch the restricted function and its inverse on the same axes, marking open or closed endpoints where present.
 \begin{multicols}{3}
 \begin{enumerate}
-    \item $f(x)=\cos(x)$
-    \item $f(x)=\tan(x)$
-    \item $f(x)=\csc(x)$
+    \rateditem{0} $f(x)=\cos x$
+    \rateditem{0} $f(x)=\tan x$
+    \rateditem{2} $f(x)=\csc x$
 \end{enumerate}
 \end{multicols}
 
-\subsection*{K. Prove the following identities.}
-\begin{multicols}{3}
+\subsection{Use angle-sum, angle-difference, and double-angle identities.}
+% Collection 1.30
+First determine all $x\in[0,\pi/2]$ for which $\cos x<\sin x$. Then, for each pair below, find the exact values of $\sin(\alpha+\beta)$, $\cos(\alpha-\beta)$, and $\sin(2\alpha)$.
 \begin{enumerate}
-    \item $\tan(x+y)=\frac{\tan(x)+\tan(y)}{1-\tan(x)\tan(y)}$
-    \item $\sin(3x)=3\sin(x)-4\sin(x)^3$
-    \item $\cos(x)\cos(y)=\frac{\cos(x-y)+\cos(x+y)}{2}$
+    \rateditem{0} $\sin\alpha=1/3$ and $\sec\beta=5/4$, with $0<\alpha,\beta<\pi/2$.
+    % Collection 1.13
+    \rateditem{0} $\sin\alpha=-3/5$ in quadrant III and $\tan\beta=-5/12$ in quadrant II.
+\end{enumerate}
+
+\subsection{Prove the trigonometric identities.}
+\begin{multicols}{2}
+\begin{enumerate}
+    \rateditem{1} $\tan(x+y)=\frac{\tan x+\tan y}{1-\tan x\tan y}$
+    \rateditem{1} $\cos x\cos y=\frac{\cos(x-y)+\cos(x+y)}{2}$
+    \rateditem{1} $\sin(3x)=3\sin x-4\sin^3x$
+    \rateditem{2} $\dfrac{\sin x+\sin(2x)+\sin(3x)}{\cos x+\cos(2x)+\cos(3x)}=\tan(2x)$
 \end{enumerate}
 \end{multicols}
 
-\subsection*{L. Refer to the diagram of the triangle. Find the indicated value for each given set of angle and side measurements. Then find the area of the triangle.}
-
+\subsection{Solve triangles and find their areas.}
+Use the labels in the diagram. For each set of measurements, find all missing side lengths and angles, then find the area.
 \begin{multicols}{2}
-
-\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt
-
-\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
-%uncomment if require: \path (0,440); %set diagram left start at 0, and has height of 440
-
-%Shape: Triangle [id:dp38838544803006925]
-\draw   (204.07,67.67) -- (251,186.04) -- (95,186.04) -- cycle ;
-
-% Text Node
-\draw (166.34,190.96) node [anchor=north west][inner sep=0.75pt]    {$a$};
-% Text Node
-\draw (229.8,114.08) node [anchor=north west][inner sep=0.75pt]    {$b$};
-% Text Node
-\draw (136.59,117.13) node [anchor=north west][inner sep=0.75pt]    {$c$};
-% Text Node
-\draw (192.93,79.3) node [anchor=north west][inner sep=0.75pt]    {$A$};
-% Text Node
-\draw (228,170) node [anchor=north west][inner sep=0.75pt]    {$C$};
-% Text Node
-\draw (110,170) node [anchor=north west][inner sep=0.75pt]    {$B$};
-
-
+\noindent\hspace*{2cm}\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.1,0);
+\coordinate (A) at (2.85,3.1);
+\draw[worksheet curve] (B) -- (C) -- (A) -- cycle;
+\path (B) -- (C) node[midway,below] {$a$}
+      (C) -- (A) node[midway,right] {$b$}
+      (A) -- (B) node[midway,above left] {$c$};
+\node[anchor=north] at (2.79,2.88) {$A$};
+\node[anchor=south west] at (0.24,0.03) {$B$};
+\node[anchor=south east] at (3.94,0.03) {$C$};
 \end{tikzpicture}
-
 \columnbreak
-
 \begin{enumerate}
-    \item $a=6$, $B=\pi/2$, $A=\pi/4$, $c=?$
-    \item $a=1$, $b=1$, $C=\pi/3$, $c=?$
-    \item $A=\pi/2$, $b=3$, $C=\pi/4$, $a=?$
-    \item $C=\pi/2$, $a=1$, $b=1$, $c=?$
-    \item $a=b=c=1$, $A=?$
+    \rateditem{0} $a=b=c=1$
+    \rateditem{0} $C=\pi/2$, $a=1$, $b=1$
+    \rateditem{0} $a=1$, $b=1$, $C=\pi/3$
+    \rateditem{0} $A=\pi/2$, $b=3$, $C=\pi/4$
+    \rateditem{0} $a=6$, $B=\pi/2$, $A=\pi/4$
 \end{enumerate}
 \end{multicols}
+
+\subsection{Triangles with integer side lengths}
+\begin{enumerate}
+    \rateditem{1} An isosceles triangle has integer side lengths $a,a,b$ and area $K$. Draw the altitude to side $b$ and use it to show that $16K^2=b^2(4a^2-b^2)$. Why must this be an integer?
+    % Collection 1.2
+    \rateditem{3} Explain why 16 times the square of the area of a triangle is an integer whenever all three edge lengths are integers.
+\end{enumerate}
 
 \end{document}

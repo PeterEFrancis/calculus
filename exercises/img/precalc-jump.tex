@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=.75cm,y=.43cm,font=\scriptsize]
+  \draw[worksheet axis] (-2.55,0) -- (2.55,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-1.5) -- (0,4.7) node[above] {$y$};
+  \draw[worksheet axis,-] (-2,-2pt) -- (-2,2pt) node[above,inner sep=1pt] {$-2$};
+  \foreach \x in {-1,2}
+    \draw[worksheet axis,-] (\x,2pt) -- (\x,-2pt) node[below,inner sep=2pt] {$\x$};
+  \foreach \y in {-1,1}
+    \draw[worksheet axis,-] (-2pt,\y) -- (2pt,\y) node[right,inner sep=1pt] {$\y$};
+  \foreach \y in {2,4}
+    \draw[worksheet axis,-] (2pt,\y) -- (-2pt,\y) node[left,inner sep=2pt] {$\y$};
+  \draw[worksheet guide] (-2,0) -- (-2,-1) -- (0,-1);
+  \draw[worksheet guide] (0,2) -- (2,2) -- (2,0);
+  \draw[worksheet curve] (-2,-1) -- (0,1);
+  \draw[worksheet curve] (0,4) -- (2,2);
+  \filldraw[worksheet open point] (0,1) circle[radius=2pt];
+  \foreach \point in {(-2,-1),(0,4),(2,2)}
+    \filldraw[worksheet point] \point circle[radius=1.8pt];
+\end{tikzpicture}

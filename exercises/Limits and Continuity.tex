@@ -1,34 +1,11 @@
-\documentclass{article}
-
-% set font encoding for PDFLaTeX, XeLaTeX, or LuaTeX
-\usepackage{ifxetex,ifluatex}
-\if\ifxetex T\else\ifluatex T\else F\fi\fi T%
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\fi
-
-\usepackage{hyperref, amssymb, amsmath, multicol, graphicx, paracol}
-
-\usepackage[margin=0.8in]{geometry}
-
-\pagenumbering{gobble}
-
-
-\newcommand{\R}{\mathbb{R}}
-
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx,paracol}
+\usepackage{worksheet}
 
 \begin{document}
+\worksheettitle{Limits and Continuity}
 
-
-\begin{center}
-\begin{Huge}Limits and Continuity Exercises\end{Huge}
-\end{center}
-
-
-\subsection*{A. True or false? If true, explain why. If false, give a counter-example.}
+\subsection{True or false? If true, explain why. If false, give a counter-example.}
 \begin{enumerate}
 \item If $\displaystyle\lim_{x\to a} f(x)$ does not exist, then $f$ is undefined at the point $x=a$.
 \item If a function is not defined at $x=a$, then $\displaystyle\lim_{x\to a} f(x)$ does not exist.
@@ -36,7 +13,7 @@
 \item If $\displaystyle\lim_{x\to a} f(x)$ exists, then $f$ is continuous at $a$.
 \end{enumerate}
 
-\subsection*{B. Evaluate the following limits using the limit laws. Write which law you are using in each step.}
+\subsection{Evaluate the following limits using the limit laws. Write which law you are using in each step.}
 \begin{multicols}{4}
 \begin{enumerate}
     \item $\displaystyle\lim_{x\to4}x^2+3x-1$
@@ -47,9 +24,9 @@
 \end{multicols}
 
 
-\subsection*{C. Evaluate the following limits (or say that the limit DNE):}
+\subsection{Evaluate the following limits (or say that the limit DNE):}
 
-\begin{multicols}{4}
+\begin{multicols}{3}
 
 \begin{enumerate}
 \item $\displaystyle\lim_{x\to 3}\frac{x^2-9}{x+3}$
@@ -76,7 +53,7 @@
 
 \end{multicols}
 
-\subsection*{D. For each function $f$, find a value of $c$ so that $f$ is continuous on $\mathbb{R}$.}
+\subsection{For each function $f$, find a value of $c$ so that $f$ is continuous on $\mathbb{R}$.}
 \begin{multicols}{2}
 \begin{enumerate}
 \item $f(x)=\begin{cases}2x & x \leq c \\ x^2+1 & x > c.\end{cases}$
@@ -84,7 +61,8 @@
 \end{enumerate}
 \end{multicols}
 
-\subsection*{E. Answer the following questions based on the graph (each box has width 1).}
+\newpage
+\subsection{Answer the following questions based on the graph (each box has width 1).}
 \columnratio{0.4}
 \begin{paracol}{2}
 \includegraphics[width=2in]{img/piecewise.png}
@@ -103,8 +81,7 @@
 \end{paracol}
 
 
-\newpage
-\subsection*{F. Answer the following questions based on the function $f$ defined below.}
+\subsection{Answer the following questions based on the function $f$ defined below.}
 % \columnratio{0.4}
 \begin{multicols}{2}
 $$f(t)=\begin{cases}
@@ -124,7 +101,7 @@ t+4 & t>1
 \end{multicols}
 
 
-\subsection*{G. Locate and classify the discontinuities of the following functions.}
+\subsection{Locate and classify the discontinuities of the following functions.}
 \begin{multicols}{2}
 \begin{enumerate}
 \item $f(x)=\begin{cases}
@@ -138,7 +115,7 @@ t+4 & t>1
 \end{enumerate}
 \end{multicols}
 
-\subsection*{H. Use the IVT to show that each equation has a solution on the given interval.}
+\subsection{Use the IVT to show that each equation has a solution on the given interval.}
 \begin{multicols}{3}
 \begin{enumerate}
     \item $\tan\left(\cos\left(x\right)\right)=\frac{1}{x^{2}+1}$, $[0, 2]$

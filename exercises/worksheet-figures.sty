@@ -1,0 +1,13 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{worksheet-figures}[2026/12/03 Calculus worksheet diagrams]
+\RequirePackage{worksheet}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+\tikzset{
+  every picture/.append style={font=\small,text=worksheetink},
+  worksheet axis/.style={draw=worksheetmuted,line width=.5pt,-{Stealth[length=3.4pt]}},
+  worksheet curve/.style={draw=worksheetteal,line width=1.05pt,line cap=round,line join=round},
+  worksheet guide/.style={draw=worksheetmuted,densely dashed,line width=.55pt},
+  worksheet point/.style={draw=worksheetteal,fill=worksheetteal},
+  worksheet open point/.style={draw=worksheetteal,fill=white,line width=.9pt}
+}

@@ -1,35 +1,8 @@
-\documentclass{article}
-
-% set font encoding for PDFLaTeX, XeLaTeX, or LuaTeX
-\usepackage{ifxetex,ifluatex}
-\if\ifxetex T\else\ifluatex T\else F\fi\fi T%
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\fi
-
-\usepackage{hyperref, amssymb, amsmath, multicol}
-
-\usepackage[margin=1in]{geometry}
-
-\pagenumbering{gobble}
-
-
-\newcommand{\R}{\mathbb{R}}
-
-\renewcommand{\thesubsection}{\Alph{subsection}.\!\!\!\!}
-
-
+\documentclass[11pt,letterpaper]{article}
+\usepackage{worksheet}
 
 \begin{document}
-
-
-\begin{center}
-\begin{Huge}Series and Sequences Exercises\end{Huge}
-\end{center}
-
+\worksheettitle{Sequences and Series}
 
 \subsection{Determine whether each series converges or diverges. If it converges, find its sum; If not, say why.}
 
@@ -74,6 +47,7 @@
 \end{multicols}
 
 
+\newpage
 \subsection{Find the interval of convergence for the following power series.}
 \begin{multicols}{4}
 \begin{enumerate}
