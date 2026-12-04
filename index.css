@@ -50,6 +50,10 @@ figcaption span { display: flex; align-items: center; gap: .45rem; }
 .section-head { align-items: baseline; gap: .75rem; padding-block: 1.65rem 1.1rem; }
 h2 { font-size: clamp(2.25rem, 4vw, 3.25rem); letter-spacing: -.045em; line-height: 1.12; }
 .section-head > span { color: var(--muted); font-size: .9rem; }
+.difficulty-intro { max-width: 73ch; line-height: 1.5; }
+.difficulty-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem 1.5rem; margin: .85rem 0 1.5rem; font-size: .9rem; line-height: 1.45; }
+.difficulty-key dt { color: var(--teal); font-weight: 600; }
+.difficulty-key dd { margin: .15rem 0 0; color: var(--muted); }
 .topics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 2.2rem; padding: 0; margin: 0; list-style: none; }
 .topics li { border-top: 1px solid var(--rule); }
 .topics a { display: flex; align-items: flex-start; gap: .95rem; height: 100%; padding: 1.35rem .12rem; }
