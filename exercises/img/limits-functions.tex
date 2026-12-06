@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.48cm,y=.49cm,font=\scriptsize]
+  \foreach \offset/\letter in {0/f,11.05/g}{
+    \begin{scope}[shift={(\offset,0)}]
+      \draw[worksheet guide,solid,thin,opacity=.32,xstep=.48cm,ystep=.49cm] (-4,-4) grid (5,4);
+      \draw[worksheet axis] (-4.28,0) -- (5.25,0) node[below] {$x$};
+      \draw[worksheet axis] (0,-4.15) -- (0,4.25) node[left] {$y$};
+      \foreach \x in {-3,-2,-1,2,3,4}
+        \node[below,inner sep=1.2pt] at (\x,0) {$\x$};
+      \foreach \y in {-3,-2,-1,1,2,3}
+        \node[left,inner sep=2.5pt] at (0,\y) {$\y$};
+      \node[below left,inner sep=1.1pt] at (0,0) {$0$};
+      \node at (2.33,2.60) {$\letter(x)$};
+    \end{scope}
+  }
+
+  \node[below left,inner sep=1.2pt] at (1,0) {$1$};
+  \draw[worksheet curve] (-4.30,1)
+    .. controls (-3.25,1.05) and (-2.34,1) .. (-2,0)
+    .. controls (-1.73,1.03) and (-1.23,1.1) .. (0,1);
+  \draw[worksheet curve] (0,2) -- (2,-2) -- (5.03,-2);
+  \foreach \pt in {(0,1),(3,1)}
+    \filldraw[worksheet point] \pt circle[radius=1.65pt];
+  \foreach \pt in {(0,2),(3,-2)}
+    \filldraw[worksheet open point] \pt circle[radius=1.9pt];
+
+  \begin{scope}[shift={(11.05,0)}]
+    \node[below right,inner sep=1.2pt] at (1,0) {$1$};
+    \draw[worksheet curve] (-2,-3) -- (5,4);
+    \filldraw[worksheet open point] (1,0) circle[radius=1.9pt];
+    \filldraw[worksheet point] (1,-1) circle[radius=1.65pt];
+  \end{scope}
+\end{tikzpicture}

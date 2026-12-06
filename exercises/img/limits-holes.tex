@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=.77cm,y=.071cm,font=\scriptsize]
+  \draw[worksheet axis] (-.76,0) -- (5.06,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-2) -- (0,35.5) node[left] {$y$};
+  \foreach \x in {2,3}
+    \draw[worksheet axis,-] (\x,1.7pt) -- (\x,-1.7pt) node[below] {$\x$};
+  \foreach \y in {10,20,30}
+    \draw[worksheet axis,-] (1.7pt,\y) -- (-1.7pt,\y) node[left] {$\y$};
+  \draw[worksheet curve] (-.59,3.6)
+    .. controls (.56,3.6) and (1.23,3.8) .. (2,10)
+    .. controls (2.32,12.6) and (2.66,17.0) .. (3,20)
+    .. controls (3.51,24.8) and (4.09,28.4) .. (4.81,30.3);
+  \foreach \pt in {(2,10),(3,20)}
+    \filldraw[worksheet open point] \pt circle[radius=2pt];
+  \filldraw[worksheet point] (3,30) circle[radius=1.8pt];
+\end{tikzpicture}

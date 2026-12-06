@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.405cm,y=.38cm,font=\scriptsize]
+  \draw[worksheet guide,solid,thin,opacity=.32,xstep=.405cm,ystep=.38cm] (-7,-6) grid (7,8);
+  \draw[worksheet axis] (-7,0) -- (7.35,0) node[above] {$x$};
+  \draw[worksheet axis] (0,-6) -- (0,8.40) node[left] {$y$};
+  \foreach \x in {-5,-3,2,5}
+    \draw[worksheet axis,-] (\x,1.6pt) -- (\x,-1.6pt) node[below,inner sep=1.8pt] {$\x$};
+  \foreach \y in {-2,7}
+    \draw[worksheet axis,-] (1.6pt,\y) -- (-1.6pt,\y) node[left,inner sep=1.8pt] {$\y$};
+  \node[above] at (-3.75,5.04) {$y=f(x)$};
+
+  \draw[worksheet curve] (-7,-5.7)
+    .. controls (-5.86,-4.96) and (-5.25,-4.18) .. (-5,-1.72);
+  \draw[worksheet curve] (-5,1.22)
+    .. controls (-4.92,.35) and (-4.65,-.07) .. (-4.42,0)
+    .. controls (-4.08,.04) and (-3.40,1.58) .. (-3,2.25)
+    .. controls (-1.83,1.98) and (-.79,1.57) .. (0,1.56)
+    .. controls (1.27,1.52) and (1.62,3.15) .. (2,6.8);
+  \draw[worksheet curve,->] (2,6.8)
+    .. controls (2.58,4.75) and (3.70,-1.75) .. (4.27,-1.60)
+    .. controls (4.60,-1.59) and (4.84,4.02) .. (4.98,8.88);
+  \draw[worksheet curve] (5,-4.75)
+    .. controls (5.50,-1.17) and (5.66,2.06) .. (6.16,3.35)
+    .. controls (6.40,3.89) and (6.83,4.19) .. (7.18,4.45);
+  \foreach \pt in {(-5,-1.72),(-3,2.25),(2,6.8),(5,-4.75)}
+    \filldraw[worksheet open point] \pt circle[radius=2.1pt];
+  \foreach \pt in {(-5,1.22),(2,-2),(5,-1.5)}
+    \filldraw[worksheet point] \pt circle[radius=1.9pt];
+\end{tikzpicture}

@@ -1,5 +1,12 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{worksheet}
+\linespread{0.95}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\multicolsep}{2pt}
+\geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
+\setlength{\headwidth}{\textwidth}
 
 \begin{document}
 \worksheettitle{Derivative Applications}
@@ -22,20 +29,61 @@
 
 
 
-\subsection{Evaluate the following limits using L’H\^opital’s Rule.}
+\subsection{Evaluate limits using L’Hôpital’s rule.}
+Identify the initial form. Before each application of the rule, check that the quotient has form $0/0$ or $\infty/\infty$. For a two-sided limit, check both sides when their signs differ.
 \begin{multicols}{3}
 \begin{enumerate}
-    \item $\displaystyle\lim_{x\to 0}\frac{x^2-2x}{4x^2}$
-    \item $\displaystyle\lim_{x\to\infty}\frac{4x^3-2x+3}{3x^3+8x+100}$
-    \item $\displaystyle\lim_{x\to \infty}\left(1 + \frac{4}{x}\right)^{x^2}$
-    \item $\displaystyle\lim_{x\to\infty}\frac{2^x+x^2}{e^x-\pi}$
-    \item $\displaystyle\lim_{x\to\infty}\left(e^{x}+\sqrt{x}\right)^{\frac{1}{x}}$
-    \item $\displaystyle\lim_{x\to\infty}\left(\frac{1}{x^2}+2^{-x}\right)^{\frac{1}{x}}$
-    \item $\displaystyle\lim_{x\to\infty}2^{x}-x^{2}$
-    \item $\displaystyle \lim_{x\to0^+}x\ln\left(\frac{x}{x+1}\right)$
-    \item $\displaystyle \lim_{x\to\infty}\frac{1}{\sqrt{x}}\ln\left(x^2\right)$
+\rateditem{0} $\displaystyle\lim_{x\to\infty}\frac{4x^3-2x+3}{3x^3+8x+100}$
+\rateditem{0} $\displaystyle\lim_{x\to 0}\frac{x^2-2x}{4x^2}$
+% Collection 2.43
+\rateditem{1} $\displaystyle \lim_{x\to\pi/4}\frac{\cos^2x-\sin^2x}{\cos(2x)}$\newline Check with the double-angle identity.
+\columnbreak
+% Collection 2.22e
+\rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{e^x}{x^2}$
+% Collection 2.22c
+\rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{\ln x}{\sqrt[3]{x}}$
+\rateditem{1} $\displaystyle\lim_{x\to\infty}\frac{2^x+x^2}{e^x-\pi}$
+\columnbreak
+% Collection 2.47a
+\rateditem{1} $\displaystyle \lim_{x\to0}\frac{e^x-1-x-x^2/2}{x^3}$
+% Collection 2.22f
+\rateditem{2} $\displaystyle \lim_{x\to0}\frac{\tan x-x}{x^3}$
 \end{enumerate}
 \end{multicols}
+
+\subsection{Rewrite products, differences, and variable powers.}
+Find each limit. Turn an indeterminate product or difference into a quotient before applying L’Hôpital’s rule. For a variable power, take its logarithm first and justify the final exponentiation.
+\begin{multicols}{3}
+\begin{enumerate}
+% Collection 2.22g
+\rateditem{1} $\displaystyle \lim_{x\to0^+}x\ln x$
+\rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{1}{\sqrt{x}}\ln\left(x^2\right)$
+\rateditem{1} $\displaystyle \lim_{x\to0^+}x\ln\left(\frac{x}{x+1}\right)$
+\rateditem{1} $\displaystyle\lim_{x\to\infty}2^{x}-x^{2}$
+% Collection 2.55c
+\rateditem{1} $\displaystyle \lim_{x\to\infty}x^{1/x}$
+% Collection 2.46d
+\rateditem{1} $\displaystyle \lim_{x\to\infty}(x^2+1)^{1/x}$
+% Collection 2.47d
+\rateditem{1} $\displaystyle \lim_{x\to0^+}x^{(x^{1/5})}$
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\left(1 + \frac{4}{x}\right)^{x^2}$
+\rateditem{2} $\displaystyle\lim_{x\to\infty}\left(e^{x}+\sqrt{x}\right)^{\frac{1}{x}}$
+\rateditem{2} $\displaystyle\lim_{x\to\infty}\left(\frac{1}{x^2}+2^{-x}\right)^{\frac{1}{x}}$
+% Collection 2.47b
+\rateditem{2} $\displaystyle \lim_{x\to0^+}x^2(\ln x)^{10}$
+\end{enumerate}
+\end{multicols}
+
+\subsection{Analyze substitutions, reciprocals, and powers with L’Hôpital’s rule.}
+\begin{enumerate}
+% Collection 2.42
+    \rateditem{2} Let $u,v$ be continuously differentiable near $0$, with $u(0)=v(0)=0$, $v'(t)\ne0$ for all sufficiently small $t\ne0$, and $\lim_{t\to0}u'(t)/v'(t)=L\in\R$. Set $f(x)=u(1/x^2)$ and $g(x)=v(1/x^2)$. As $x\to+\infty$, identify the indeterminate form of $f/g$. Find $f'$ and $g'$, evaluate the limit of $f'/g'$, and prove that $f/g$ has the same limit.
+% Collection 2.40
+    \rateditem{2} Let $u,v$ be continuously differentiable near $a$, with $u(a)=v(a)=0$ and assume that $u/v$ and $u'/v'$ both tend to the same finite, nonzero limit $L$ as $x\to a$. Assume the quotients are defined for all sufficiently close $x\ne a$. Set $f=1/v$ and $g=1/u$. Identify the indeterminate form of $f/g$ by considering the magnitudes of $f$ and $g$. Express $f'$, $g'$, and $f'/g'$ in terms of $u,v$ and their derivatives. Find and compare the limits of $f/g$ and $f'/g'$.
+% Collection 2.41
+    \rateditem{3} Let $u,v$ be continuously differentiable near $a$, with $u(a)=v(a)=0$, $v(x)>0$ and $v'(x)\ne0$ for all sufficiently close $x\ne a$, and $\lim_{x\to a}u'(x)/v'(x)=L\in\R$. Set $h(x)=e^{1/v(x)}$ for $x\ne a$. Express $u/v$ as the logarithm of $h^u$ and identify the indeterminate form of $h^u$. When $L\ne0$, prove $\displaystyle\lim_{x\to a}-\frac{h'(x)/h(x)}{u'(x)/u(x)^2}=L$. For every finite $L$, including zero, prove $\lim_{x\to a}h(x)^{u(x)}=e^L$.
+\end{enumerate}
+
 \subsection{Kinematics}
 \begin{enumerate}
 \item What is the difference between speed and velocity?

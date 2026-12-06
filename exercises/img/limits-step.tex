@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1.64cm,y=.205cm,font=\scriptsize]
+  \draw[worksheet axis] (-.34,0) -- (2.38,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-1.45) -- (0,11.75) node[left] {$y$};
+  \foreach \x in {1,2}
+    \draw[worksheet axis,-] (\x,1.7pt) -- (\x,-1.7pt) node[below] {$\x$};
+  \foreach \y in {5,10}
+    \draw[worksheet axis,-] (1.7pt,\y) -- (-1.7pt,\y) node[left] {$\y$};
+  \draw[worksheet curve] (0,10) -- (1,10) (1,5) -- (2,5);
+  \foreach \pt in {(0,10),(1,5)}
+    \filldraw[worksheet point] \pt circle[radius=1.9pt];
+  \foreach \pt in {(1,10),(2,5)}
+    \filldraw[worksheet open point] \pt circle[radius=2.2pt];
+\end{tikzpicture}
