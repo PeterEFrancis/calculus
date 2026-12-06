@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.021cm,y=-.021cm]
+  \foreach \offset/\tag in {111/a,349/b,585/c}{
+    \node[anchor=north,inner sep=0pt] at (\offset,116) {(\tag)};
+  }
+  \draw[worksheet axis] (9,58) -- (213,58);
+  \draw[worksheet axis] (65,113) -- (65,8);
+  \draw[worksheet curve] (28,27) .. controls (44,56) and (57,100) .. (88,100)
+    .. controls (126,100) and (143,18) .. (166,18)
+    .. controls (185,18) and (193,56) .. (210,84);
+  \begin{scope}[shift={(349,67)},x=.90cm,y=.62cm]
+    \draw[worksheet axis] (-1.95,0) -- (1.95,0);
+    \draw[worksheet axis] (0,-1.65) -- (0,1.78);
+    \draw[worksheet curve,{Stealth[length=3pt]}-{Stealth[length=3pt]}]
+      plot[domain=-1.60:1.60,samples=75] (\x,{2*(\x)^2-(\x)^4});
+  \end{scope}
+  \begin{scope}[shift={(474,0)}]
+    \draw[worksheet axis] (9,28) -- (213,28);
+    \draw[worksheet axis] (110,113) -- (110,8);
+    \draw[worksheet curve] (12,32) .. controls (56,34) and (71,82) .. (110,82)
+      .. controls (151,82) and (156,36) .. (210,33);
+  \end{scope}
+\end{tikzpicture}

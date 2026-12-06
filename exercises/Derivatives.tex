@@ -1,177 +1,680 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet}
+\usepackage{worksheet-figures}
+\linespread{0.95}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
+\setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{15pt}
+\setlength{\multicolsep}{2pt}
+\geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
+\setlength{\headwidth}{\textwidth}
+\AtBeginEnvironment{multicols}{\raggedcolumns\raggedright\interlinepenalty=10000\relax}
 
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
 \begin{document}
 \worksheettitle{Derivatives}
 
-\subsection{Are the following true or false? If true, explain why. If false, give a counter-example.}
+\subsection{Read derivatives from graphs.}
 \begin{enumerate}
-\item If a function is continuous at $a$, then $f'(a)$ exists.
-\item If a function is differentiable, then its derivative is differentiable.
-% Collection 2.66 (differentiability)
-\rateditem{1} The function given by $f(x)=x+1$ for $x<0$ and $f(x)=e^x$ for $x\ge0$ is differentiable everywhere. Compare its left- and right-hand derivatives at $0$ to justify your answer.
+  % Collection 3.95
+  \rateditem{1} \begin{minipage}[c]{.50\linewidth}
+    At which $x$-values does the function shown fail to have a derivative? Explain what happens at each one.
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.45\linewidth}\input{img/derivative-nondifferentiable}\end{minipage}
+  % Collection 3.74
+  \rateditem{1} \begin{minipage}[c]{.50\linewidth}
+    The graph gives the mean age $M(t)$ of men in Japan at their first marriage in year $t$.
+    Sketch $M'(t)$. During which years was $M'(t)$ negative? Estimate the endpoints.
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.45\linewidth}\input{img/derivative-age}\end{minipage}
+  % Collection 3.13
+  \rateditem{1} For each graph of $f$, sketch $f'$ on the same horizontal scale. Mark the points where $f'(x)=0$ on your sketch.
+  \par\nobreak\smallskip\nobreak\input{img/derivative-sketches}
+  % Collection 3.100
+  \rateditem{2} Match each function in the top row (i)--(v) with its derivative in the bottom row (a)--(e).
+  Grid lines are two units apart on both axes.
+  \par\nobreak\smallskip\nobreak\input{img/derivative-matching}
 \end{enumerate}
 
-\subsection{For each $f$, find $f'$ using the limit definition of the derivative.}
-\begin{multicols}{4}
-\begin{enumerate}
-\item $f(x)=3$
-\item $f(x)=\sqrt{x+4}$
-\item $f(x)=2x^2 + 3x$
-\item $f(x)=\sin(x)$
-\end{enumerate}
-\end{multicols}
-
-\subsection{Which functions' derivative is given by the following limits?}
-\begin{enumerate}
-\item $\displaystyle\lim_{h\to 0}\frac{\tan(x+h)-\tan(x)}{h}$
-\item $\displaystyle\lim_{h\to 0}\frac{\sqrt{2x+2h-3}-\sqrt{2x-3}}{h}$
-\item $\displaystyle\lim_{h\to 0}\frac{3x^2+6xh+3h^2-1-3x^2+1}{h}$
-% Collection 2.39
-\rateditem{1} $\displaystyle\lim_{h\to0}\frac{\cos h-1}{h}$. Identify the point where this limit gives the derivative of cosine, then use the known derivative to evaluate it.
-\end{enumerate}
-
-\subsection{Differentiate each of the following.}
+\subsection{Recognize a derivative in a limit.}
+For each limit, give a function and an input for which the limit represents the derivative. Write it in derivative notation.
 \begin{multicols}{2}
 \begin{enumerate}
-\item $4x^{3/4}$
-\item $\cot(\sin(x))$
-\item $\ln\frac{(x^2-4x+1)^3}{(3x+5x^2)^8}$
-\item $\sin^{-1}(\pi x)$
-\item $e^{\frac{1}{\cos(\sqrt{x})}}$
-\item $\csc(4x^2)$
-\item $\sqrt{1+x^2}$
-\item $\cos(\ln(\sin(x)))$
-\item $(x^3+2x^5)(x^{9}-5x^7+3)$
-\item $\frac{\tan(3x)}{\sin(3x)}$
-\item $\arccos(\sqrt[3]{x}+2^x)$
-\item $\arctan(\pi +\ln(x))$
-\item $\left(\frac{1}{x}\right)^x+\left(\frac{1}{x}\right)^2+\left(\frac{1}{2}\right)^x$
-\item $\sin(x^x)$
-\item $x^{\ln(2x)}$
+\rateditem{0} $\displaystyle\lim_{h\to0}\frac{\tan(x+h)-\tan x}{h}$
+% Collection 2.39
+\rateditem{0} $\displaystyle\lim_{h\to0}\frac{\cos h-1}{h}$. Also find its value.
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{\sqrt{2x+2h-3}-\sqrt{2x-3}}{h}$
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{3x^2+6xh+3h^2-1-3x^2+1}{h}$
 \end{enumerate}
 \end{multicols}
 
 \newpage
-\subsection{For each $f$, find $f'$ and $f''$ using any method you want.}
+\subsection{Find a tangent slope from secant slopes.}
+For each function, use the limit of a difference quotient to find $f'(a)$. Give the tangent line at $x=a$ in the form $y=mx+b$.
 \begin{multicols}{2}
 \begin{enumerate}
-\item $f(x)=3x^3-\frac{4}{x^2}$
-\item $f(x)=x\sin(x)$
-\item $f(x)=\frac{x^2+3}{x-4}$
-\item $f(x)=x^2\cos(x)+x\tan(x)$
-\item $f(x)=\sin(x)\cos(x)e^x$
-\item $f(x)=x^5+x^4+\pi^3+x^2+x+1$
+% Collection 3.8
+\rateditem{0} $f(x)=4x-x^2$, $a=1$. Compute the slope twice, once as $h\to0$ and once as $x\to1$.
+% Collection 3.54
+\rateditem{0} $f(x)=x^2+\ln(1)\sin x$, $a=7$.
+% Collection 3.70, 3.38, 3.14 (cubic)
+\rateditem{0} $f(x)=x^3$, $a=2$. Check the slope using the power rule for $x^3$. Repeat for $f(x)=-x^3$.
+% Collection 3.53(c)
+\rateditem{0} $f(x)=x^3+x^2$, $a=-2$.
+% Collection 3.40
+\rateditem{1} $f(x)=6/x$, $a=6$.
+% Collection 3.36
+\rateditem{1} $f(x)=3/(1+x)$, $a=4$.
+% Collection 3.53(b)
+\rateditem{1} $f(x)=x+1/x$, $a=-1$.
+% Collection 3.53(d)
+\rateditem{1} $f(x)=(x+1)/(x-1)$, $a=0$.
+% Collection 3.42
+\rateditem{1} $f(x)=2x/(x-1)$, $a=-1$.
+% Collection 3.94
+\rateditem{1} $f(x)=3+1/(2x+1)$, $a=1$.
+% Collection 3.53(a)
+\rateditem{1} $f(x)=\sqrt{x+1}$, $a=3$.
+% Collection 3.80
+\rateditem{1} $f(x)=-2+3\sqrt{x}$, $a=4$.
 \end{enumerate}
 \end{multicols}
 
+\subsection{Find a derivative function from its definition.}
+Find the derivative as a limit of difference quotients. State the domains of the function and its derivative. Where an input $a$ is given, also find the tangent line at $x=a$ in slope-intercept form.
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{0} $f(x)=3$
+% Collection 3.57(b)
+\rateditem{0} $g(x)=2x^2-4$
+\rateditem{0} $f(x)=2x^2+3x$
+% Collection 3.9 (quadratic)
+\rateditem{0} $f(x)=x^2-8x+9$. Give $f'(a)$ for any $a$.
+% Collection 3.73(a)
+\rateditem{0} $f(x)=2x^2-3x$, $a=-1$.
+% Collection 3.7
+\rateditem{0} A falling object's downward displacement after $t$ seconds is $s(t)=4.9t^2$ meters. Find its instantaneous velocity at any time $t>0$.
+% Collection 3.10 and 3.14 (square root)
+\rateditem{1} $f(x)=\sqrt{x}$. Check your derivative using the power rule.
+\rateditem{1} $f(x)=\sqrt{x+4}$
+% Collection 3.73(b)
+\rateditem{1} $f(x)=\sqrt{x+2}$, $a=2$.
+% Collection 3.57(c)
+\rateditem{1} $f(x)=\sqrt{2x-7}$
+% Collection 3.57(a)
+\rateditem{1} $f(x)=1/(x+3)$, with $x\ne-3$ and $x\ne3$.
+% Collection 3.11
+\rateditem{1} $f(x)=(1-x)/(2+x)$
+% Collection 3.9 (cubic), 3.12, 3.41(a)
+\rateditem{1} $f(x)=x^3-x$, $a=2$. Also find $f''(x)$ from its definition. Check the tangent slope by differentiating $(x-1)x(x+1)$.
+% Collection 3.57(d)
+\rateditem{1} $i(x)=1/(x+1)-1/(x-1)$
+% Collection 3.73(c)
+\rateditem{2} $f(x)=1/\sqrt{x}$, $a=9$.
+% Collection 3.88
+\rateditem{2} $f(x)=\sqrt{25-x^2}$, $a=3$.
+\end{enumerate}
+\end{multicols}
 
-\subsection{Suppose you know the following information: $f(2)=-3$, $f'(2)=4$, $g(2)=2$, $g'(2)=3$, $h(2)=-2$, and $h'(2)=-4$. Evaluate the \underline{derivative} of each of the following at $x=2$.}
+\subsection{Test differentiability at a point.}
+For each indicated input, decide whether $f$ is continuous and whether it is differentiable. Compare the one-sided slopes and give the derivative when it exists.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 2.66 (derivative portion)
+\rateditem{1} $f(x)=\begin{cases}x+1 & x<0,\\ e^x & x\ge0.\end{cases}$\par Check $x=0$. Is $f$ differentiable everywhere?
+% Collection 3.55
+\rateditem{1} $f(x)=\begin{cases}-x^2 & x<0,\\ 0 & x=0,\\ x^2 & x>0.\end{cases}$\par Check $x=0$ using the derivative definition.
+% Collection 3.81
+\rateditem{1} $f(x)=\begin{cases}2|x|-1 & x\le1,\\ x^2 & x>1.\end{cases}$\par Check $x=0,1,2$. Sketch the graph and label all three points.
+% Collection 3.56
+\rateditem{2} $f(x)=\begin{cases}x^2\sin(1/x) & x\ne0,\\ 0 & x=0.\end{cases}$\par Check $x=0$ using the derivative definition.
+\end{enumerate}
+\end{multicols}
+
+\subsection{True or false? Continuity and differentiability.}
+Explain each answer. Give a counterexample whenever one settles the question.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 3.32(f), 3.35(f)
+\rateditem{0} The function $f(x)=\sqrt{x^2}=|x|$ is nondifferentiable somewhere.
+% Collection 3.35(h), 3.79(a), original true/false
+\rateditem{0} If $f$ is continuous at $a$, then $f$ is differentiable at $a$.
+% Collection 3.34(h)
+\rateditem{1} There is a function that is differentiable everywhere and discontinuous somewhere.
+% Collection 3.33(f)
+\rateditem{1} The function $f(x)=\sqrt{\cos^2x}$ is nondifferentiable somewhere.
+% Collection 3.34(f)
+\rateditem{1} The function $f(x)=\sqrt{\sin^2x}$ is differentiable everywhere.
+\rateditem{2} If $f$ is differentiable everywhere, then $f'$ is differentiable everywhere.
+\end{enumerate}
+\end{multicols}
+
+\newpage
+\subsection{Powers, sums, and differences.}
+Differentiate with respect to the indicated variable and simplify.
 \begin{multicols}{3}
 \begin{enumerate}
-\item $3f(x)-6h(x)$ 
-\item $(f(x)+g(x))^4$
-\item $f(g(x))$
-\item $(g(x))^{h(x)}$
-\item $e^{h(x)}$
+% Collection 3.14 (constant)
+\rateditem{0} $\displaystyle y=5$
+% Collection 3.14 (identity)
+\rateditem{0} $\displaystyle y=x$
+% Collection 3.14 (linear)
+\rateditem{0} $\displaystyle y=2x$
+% Collection 3.14 (coefficient)
+\rateditem{0} $\displaystyle y=\tfrac35x^{10}$
+% Collection 3.16 (polynomial)
+\rateditem{0} $\displaystyle y=x^4-6x^2+4$
+% Collection 3.14 (reciprocal)
+\rateditem{0} $\displaystyle y=\frac1x$
+% Collection 3.14 (power notation)
+\rateditem{0} $\displaystyle y=4x^3$
+% Collection 3.14 (reciprocal square)
+\rateditem{0} $\displaystyle y=\frac1{x^2}$
+% original D1
+\rateditem{0} $\displaystyle y=4x^{3/4}$
+% Collection 3.14 (cube root)
+\rateditem{0} $\displaystyle y=\sqrt[3]{x^2}$
+% Collection 3.14 (radical product)
+\rateditem{0} $\displaystyle y=x\sqrt{x}$
+% Collection 3.96a
+\rateditem{0} $\displaystyle y=3x^3+4x^2+5x+\frac6x$
+% Collection 3.93e
+\rateditem{0} $\displaystyle g(u)=\frac1{u^2}+\sqrt{u}+u^3$
+% Collection 3.68b
+\rateditem{1} $\displaystyle y=\frac{3}{\sqrt[4]{x}}$
+% Collection 3.68a
+\rateditem{1} $\displaystyle y=\frac{x^5-2x^4+7x^3}{4x}$
+% Collection 3.75b
+\rateditem{1} $\displaystyle y=\sqrt{x^3}+\frac6{\sqrt{x^5}}$
 \end{enumerate}
 \end{multicols}
 
-
-\subsection{Find the 100th derivative of each function.}
+\subsection{Products and quotients.}
+State the domain of each function and find its derivative. Give domain restrictions in any exact form.
 \begin{multicols}{2}
 \begin{enumerate}
-\item $f(x)=x^{70}$
-\item $f(x)=xe^{x}$
-\item $f(x)=-\cos(x)$
-\item $f(x)=2^{-x}$
+% Collection 3.19 (cosine product)
+\rateditem{0} $\displaystyle y=4x\cos x$
+% Collection 3.19 (sine product)
+\rateditem{0} $\displaystyle y=x^2\sin x$
+% Collection 3.91c
+\rateditem{0} $\displaystyle y=\sin x\cos x$
+% Collection 3.18 (quadratic and cubic)
+\rateditem{0} $\displaystyle y=(x^2+3x)(5x^3-2)$
+% original D9
+\rateditem{0} $\displaystyle y=(x^3+2x^5)(x^9-5x^7+3)$
+% Collection 3.18 (quartic product)
+\rateditem{0} $\displaystyle y=(4x^3-6x^2+1)(5x^4+7x^2+3x)$
+% Collection 3.65c
+\rateditem{0} $\displaystyle y=\frac{2x}{1+x^2}$
+% Collection 3.96c
+\rateditem{0} $\displaystyle y=\frac{x^2+1}{x+5}$
+% Collection 3.20 (quotient)
+\rateditem{0} $\displaystyle y=\frac{x^2+x-2}{x^3+6}$
+% Collection 3.91a
+\rateditem{0} $\displaystyle y=\frac{x^3+3x^2-x}{x^2-4}$
+% Collection 3.18 (negative powers)
+\rateditem{1} $\displaystyle p(x)=(x^{-2}-3x^4)(x+5x^3)$
+% Collection 3.18 (radicals)
+\rateditem{1} $\displaystyle f(x)=(x+\sqrt{x}+\sqrt[3]{x})(e^x-x^2)$
+% Collection 3.93a
+\rateditem{1} $\displaystyle f(x)=2^x x^{3/2}$
+% Collection 3.21 (product)
+\rateditem{1} $\displaystyle y=e^{\theta}(\tan\theta-\theta)$
+% Collection 3.91b
+\rateditem{1} $\displaystyle y=x^7e^x+\tan x$
+% Collection 3.93c
+\rateditem{1} $\displaystyle f(x)=\frac{x^2+7x}{(x+1)(x-3)}$
+% Collection 3.83c
+\rateditem{1} $\displaystyle y=\frac{x-x^{-1}}{x+x^{-1}}$
+% Collection 3.23 (two methods)
+\rateditem{1} $\displaystyle y=\frac{3x^2+2\sqrt{x}}{x}$\newline Differentiate once after simplifying and once with the quotient rule. Show your answers agree.
+% Collection 3.23 (product and quotient)
+\rateditem{1} $\displaystyle y=\frac{1-xe^x}{x+e^x}$
+% Collection 3.98
+\rateditem{1} $\displaystyle F(x)=\frac{f(x)g(x)}{f(x)+g(x)}$\newline Give the answer in terms of $f,g,f\mkern1mu^{\prime},g\mkern1mu^{\prime}$.
 \end{enumerate}
 \end{multicols}
 
-
-\subsection{Find the tangent line to the following curves at the given point.}
-
+\subsection{Composite functions.}
+State the domain of each function and find its derivative.
 \begin{multicols}{2}
 \begin{enumerate}
-\item $y^{3}x=3x+4y$, $(0,0)$
-\item $\tan\left(x+y\right)=\tan\left(xy\right)$, $(0,0)$
-\item $\frac{\left(x-2\right)^{2}}{9}+\frac{\left(y-5\right)^{2}}{4}=1$, $(2,7)$
-\item $y^{x}=4x$, $(4,2)$
-\item $y^{4}-4y^{2}=x^{4}-9x^{2}$, $(3,-2)$
-\item $\sin\left(\frac{\cos\left(y\right)}{\pi}\right)=3xy$, $(0,\pi/2)$
+% Collection 3.91e
+\rateditem{0} $\displaystyle y=e^{3x}$
+% Collection 3.91f
+\rateditem{0} $\displaystyle y=e^{-2x}$
+% Collection 3.24 (power)
+\rateditem{0} $\displaystyle y=(x^3-1)^{100}$
+% Collection 3.75a
+\rateditem{0} $\displaystyle y=(x^4-5x^3+7)^6$
+% Collection 3.24 (sine of a square)
+\rateditem{0} $\displaystyle y=\sin(x^2)$
+% Collection 3.24 (exponential)
+\rateditem{0} $\displaystyle y=e^{\sin x}$
+% Collection 3.91d
+\rateditem{0} $\displaystyle y=\cos^2x$
+% Collection 3.96b
+\rateditem{0} $\displaystyle y=\sin^{10}x$
+% Collection 3.24 (square of sine)
+\rateditem{0} $\displaystyle y=\sin^2 x$\newline Differentiate using the chain rule and then the product rule.
+% Collection 3.24 (square root), 3.27 (square root); original D7
+\rateditem{0} $\displaystyle F(x)=\sqrt{x^2+1}$
+% Collection 3.30 (logarithm of sine)
+\rateditem{0} $\displaystyle y=\ln(\sin x)$
+% Collection 3.30 (square root of logarithm)
+\rateditem{0} $\displaystyle y=\sqrt{\ln x}$
+% Collection 3.26 (cube root)
+\rateditem{1} $\displaystyle f(x)=\frac1{\sqrt[3]{x^2+x+1}}$
+% Collection 3.26 (exponential of cosine)
+\rateditem{1} $\displaystyle y=e^{\cos(2\theta)}$
+% Collection 3.65b
+\rateditem{1} $\displaystyle y=e^{e^x}$
+% Collection 3.65a
+\rateditem{1} $\displaystyle y=\ln(\ln x),\quad x>1$
+% Collection 3.67b
+\rateditem{1} $\displaystyle y=\bigl(\ln(x^2)\bigr)^2$
+% original D2
+\rateditem{1} $\displaystyle y=\cot(\sin x)$
+% original D6
+\rateditem{1} $\displaystyle y=\csc(4x^2)$
+% Collection 3.67a, 3.86b
+\rateditem{1} $\displaystyle y=\sin\!\sqrt{x^2+1}$
+% Collection 3.93b
+\rateditem{1} $\displaystyle f(x)=\tan(x^4+\cos x)$
+% original D8
+\rateditem{1} $\displaystyle y=\cos\!\bigl(\ln(\sin x)\bigr)$
+% Collection 3.26 (power of a quotient)
+\rateditem{1} $\displaystyle g(t)=\left(\frac{t-2}{2t+1}\right)^9$
+% original D5
+\rateditem{2} $\displaystyle y=e^{1/\cos(\sqrt{x})}$
 \end{enumerate}
 \end{multicols}
 
-
-\subsection{Where is the tangent line to the curve defined by $xy^{2}=x^{2}+2y$...}
-
-% \begin{multicols}{2}
+\newpage
+\subsection{Find a tangent line using differentiation rules.}
+For each function and input $a$, identify the rules you use, find $f'(a)$, and give the tangent line in slope-intercept form. Sketch the curve and its tangent near the point of contact.
+\begin{multicols}{2}
 \begin{enumerate}
-\item parallel to the $x$-axis?
-\item vertical?
-\item perpendicular to $3y=6x+1$ and $x$ and $y$ are both integers less than 3 in absolute value?
+% Collection 3.92 (cubic)
+\rateditem{0} $f(x)=x^3+2x+3$, $a=1$.
+% Collection 3.15
+\rateditem{0} $f(x)=\sqrt[4]{x}$, $a=1$.
+% Collection 3.92 (exponential)
+\rateditem{0} $f(x)=e^{3x}+x$, $a=0$.
+% Collection 3.43(a)
+\rateditem{0} $f(x)=(x+1)(x^2+1)$, $a=2$.
+% Collection 3.41(b)
+\rateditem{1} $f(x)=e^{x+1}e^{x-1}$, $a=0$.
+% Collection 3.39(b)
+\rateditem{1} $f(x)=e^{-2x}/e^{-x}$, $a=0$.
+% Collection 3.39(a)
+\rateditem{1} $\displaystyle f(x)=\frac{x^2+1}{x-1}$, $a=2$.
+% Collection 3.37(b)
+\rateditem{1} $\displaystyle f(x)=\frac1{(e^x+1)^2}$, $a=0$.
+% Collection 3.20 (tangent)
+\rateditem{1} $\displaystyle f(x)=\frac{e^x}{1+x^2}$, $a=1$.
+% Collection 3.43(b)
+\rateditem{1} $\displaystyle f(x)=\frac{1-e^x}{1+e^x}$, $a=0$.
+% Collection 3.37(a)
+\rateditem{1} $\displaystyle f(x)=\frac{\sqrt{-x}}{x+1}$, $a=-4$.
 \end{enumerate}
-% \end{multicols}
+\end{multicols}
 
+\subsection{Find where a tangent line meets a condition.}
+Find every tangent line that meets the given condition. Give its equation and the coordinates of each point of tangency.
+\begin{enumerate}
+\rateditem{0} $y=x^2-4x$. The tangent has slope $2$.
+\rateditem{0} $y=x^3-3x$. The tangent is horizontal.
+\rateditem{1} $y=e^{2x}$. The tangent is parallel to $y=4x-1$.
+\rateditem{1} $y=x+8/x$. The tangent is perpendicular to $y=x+2$.
+% Collection 3.22 (horizontal tangents)
+\rateditem{1} $\displaystyle y=\frac{\sec x}{1+\tan x}$. The tangent is horizontal.
+% Collection 3.52
+\rateditem{2} $y=x^2$. The tangent passes through $(3,5)$.
+\rateditem{3} The same line is tangent to both $y=x^2$ and $y=-(x-2)^2$.
+\end{enumerate}
 
+\subsection{Explain where differentiation rules come from.}
+\begin{enumerate}
+% Collection 3.3
+\rateditem{1} Find the derivative of $\sin(2x)$ and write your answer using only $\sin x$ and $\cos x$. Now differentiate $2\sin x\cos x$. Why must the answers agree?
+% Collection 3.21 (tangent), 3.22 (reciprocals), 3.60
+\rateditem{1} Write $\tan x$, $\cot x$, $\sec x$, and $\csc x$ in terms of sine and cosine. Use these expressions to derive the four derivative formulas.
+% Collection 3.30 (base formulas)
+\rateditem{1} For constants $a>0$ and $b>0$, $b\ne1$, derive the derivatives of $a^x$ and $\log_b x$. What does the second formula give when $b=e$?
+% Collection 3.62
+\rateditem{2} Differentiate both sides of $\displaystyle\tan(2x)=\frac{2\tan x}{1-\tan^2x}$ where both sides are defined. Show that your answers agree. Which side was easier to differentiate?
+% Collection 3.17
+\rateditem{2} Let $f(x)=x$ and $g(x)=x^2$. Are $(fg)'$ and $f'g'$ equal? Now suppose a rectangle has side lengths $f(x)$ and $g(x)$. When $x$ increases by $h$, the sides change by $\Delta f$ and $\Delta g$. Find the change in area, divide by $h$, and take the limit to derive the product rule.
+% Collection 3.19 (sketches), 3.59; original definition example
+\rateditem{2} Derive the derivatives of $\sin x$ and $\cos x$ from their difference quotients. You may take $\lim_{h\to0}(\sin h)/h=1$ and $\lim_{h\to0}(1-\cos h)/h=0$ as given. Sketch one period of each function and its derivative on aligned axes.
+% Collection 3.4
+\rateditem{3} The hyperbolic sine $S$ and hyperbolic cosine $C$ are continuous functions that satisfy
+\[
+\begin{aligned}
+ S(x+h)&=S(x)C(h)+C(x)S(h), & \lim_{h\to0}\frac{S(h)}{h}&=1,\\
+ C(x+h)&=C(x)C(h)+S(x)S(h), & \lim_{h\to0}\frac{1-C(h)}{h}&=0.
+\end{aligned}
+\]
+Starting with the difference quotient for $S$, show that $S'(x)=C(x)$. Then do the same for $C$ to show that $C'(x)=S(x)$.
+% Collection 3.69
+\rateditem{3} Let $f(x)=x^r$, where $r$ is any real number. Prove that $f'(b)=rb^{r-1}$ for every $b>0$.
+\begin{enumerate}[label=(\alph*)]
+\item Write $f'(b)$ as a limit of a difference quotient as $x\to b$.
+\item Set $x=b\,2^h$. Why does $x\to b$ as $h\to0$? Rewrite the quotient and factor out $b^{r-1}$.
+\item Use $\lim_{h\to0}\tfrac{c^h-1}{h}=\ln c$ to evaluate $\lim_{h\to0}\tfrac{(2^r)^h-1}{h}$ and $\lim_{h\to0}\tfrac{2^h-1}{h}$.
+\item Divide the first limit in (c) by the second. Use this ratio in (b) to finish the proof.
+\end{enumerate}
+\end{enumerate}
 
+\newpage
+\subsection{Find higher derivatives and recognize patterns.}
+Find the first two derivatives of each function, along with any higher derivatives requested.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 3.25 (polynomial)
+\rateditem{0} $y=x^3+2x^2-16x$. Continue through the fifth derivative.
+\rateditem{0} $f(x)=x^5+x^4+\pi^3+x^2+x+1$
+\rateditem{0} $f(x)=3x^3-4/x^2$
+% Collection 3.16 (exponential)
+\rateditem{0} $f(x)=e^x-2x^2$. Also find $f'''$.
+% Collection 3.25 (sine)
+\rateditem{0} $y=\sin x$. Continue through the fifth derivative.
+\rateditem{1} $f(x)=x\sin x$
+\rateditem{1} $f(x)=(x^2+3)/(x-4)$
+\rateditem{1} $f(x)=x^2\cos x+x\tan x$
+\rateditem{1} $f(x)=e^x\sin x\cos x$
+\rateditem{1} $f(x)=x^{70}$. Find $f^{(100)}$.
+\rateditem{1} $f(x)=-\cos x$. Find $f^{(100)}$.
+\rateditem{1} $f(x)=2^{-x}$. Find $f^{(100)}$.
+% Collection 3.99
+\rateditem{1} $f(x)=\sin x+\cos x$. Find $f^{(101)}$.
+% Collection 3.18 (first product); original 100th derivative
+\rateditem{2} $f(x)=xe^x$. Find $f^{(100)}$ and explain the pattern that gives it.
+\end{enumerate}
+\end{multicols}
 
-% \newpage
+\subsection{True or false? Derivatives and symmetry.}
+Assume $f$ is differentiable on $\mathbb R$. Justify each true statement and give a counterexample to each false one.
+\begin{enumerate}
+% Collection 3.34(e)
+\rateditem{1} If $f$ is odd, then $f'(0)=0$.
+% Collection 3.33(e)
+\rateditem{1} If $f$ is even, then $f'(0)=0$.
+% Collection 3.32(e), 3.79(b)
+\rateditem{2} If $f$ is even, then $f'$ is odd.
+% Collection 3.35(e)
+\rateditem{2} If $f$ is odd, then $f'$ is even.
+\end{enumerate}
 
+\subsection{Derivatives of implicitly defined functions.}
+Find $dy/dx$ where it exists. Give each answer in terms of $x$ and $y$.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 3.67(e)
+\rateditem{0} $x^2+4y^2=5$
+% Collection 3.67(g)
+\rateditem{1} $x^p+y^p=1$, where $p>1$ is a real constant.
+% Collection 3.28
+\rateditem{1} $x^3+y^3=6xy$
+% Collection 3.75(i)
+\rateditem{1} $\sin(xy)=x^2-y^3$
+% Collection 3.28
+\rateditem{1} $\sin(x+y)=y^2\cos x$
+% Collection 3.28
+\rateditem{2} $x^4+y^4=16$. Also find $d^2y/dx^2$ in terms of $x$ and $y$.
+% Collection 3.58
+\rateditem{2} $y-1/y=2x$, where $y=f(x)$ maps $(0,\infty)$ onto $(-1,0)$. Also find $\displaystyle\lim_{x\to0^+}\frac{x}{y-1}$.
+\end{enumerate}
+\end{multicols}
 
+\subsection{Tangent lines to implicit curves.}
+Find $dy/dx$ and the tangent line at the specified point. Give the line in slope-intercept form when possible.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 3.72
+\rateditem{0} $x^2+y^3=5$ at $(2,1)$.
+% Existing implicit tangent 3
+\rateditem{0} $\dfrac{(x-2)^2}{9}+\dfrac{(y-5)^2}{4}=1$ at $(2,7)$.
+% Collection 3.27 (circle)
+\rateditem{1} $x^2+y^2=9$ at $(1,2\sqrt{2})$.
+% Collection 3.97(b)
+\rateditem{1} $x^2-xy+y^2=4$ at $(2,2)$.
+% Collection 3.66
+\rateditem{1} $y+1/y=4x+2x^2$ at $(1/2,2)$.
+% Existing implicit tangent 1
+\rateditem{1} $xy^3=3x+4y$ at $(0,0)$.
+% Existing implicit tangent 5
+\rateditem{1} $y^4-4y^2=x^4-9x^2$ at $(3,-2)$.
+% Collection 3.97(a)
+\rateditem{1} $\sqrt[3]{x}+\sqrt[3]{y}=1$ at $(8,-1)$.
+% Existing implicit tangent 2
+\rateditem{1} $\tan(x+y)=\tan(xy)$ at $(0,0)$.
+% Existing implicit tangent 6
+\rateditem{2} $\sin\!\left(\dfrac{\cos y}{\pi}\right)=3xy$ at $(0,\pi/2)$.
+% Collection 3.71(c)
+\rateditem{2} $2(x^2+y^2)^2=25(x^2-y^2)$ at $(5\sqrt{3}/4,5/4)$.
+% Collection 3.87
+\rateditem{2} $x^2+y^2=(2x^2+2y^2-x)^2$ at $(0,-1/2)$.
+% Existing implicit tangent 4
+\rateditem{2} $y^x=4x$ at $(4,2)$.
+% Collection 3.76
+\rateditem{2} $xy+e^y=e$ at $x=0$. Find the point on the curve and also compute $d^2y/dx^2$ there.
+\end{enumerate}
+\end{multicols}
 
-% \subsection*{Answers (in no particular order)}
+\subsection{Locate tangents with a specified slope.}
+Give both coordinates of every point that meets each condition.
+\begin{enumerate}
+% Collection 3.77
+\rateditem{1} Where does the tangent to $x^2+2y^2=1$ have slope $1$?
+% Collection 3.85
+\rateditem{2} For $y^2=x^3-3x-1$, find the tangent line at $(2,1)$ in slope-intercept form. Where does this curve have horizontal tangents?
+% Existing implicit slope problems 1--3
+\rateditem{2} Where does $xy^2=x^2+2y$ have horizontal tangents? Vertical tangents? Among points with integer coordinates satisfying $|x|<3$ and $|y|<3$, where is the tangent perpendicular to $3y=6x+1$?
+\end{enumerate}
 
-% \begin{itemize}
-% \item $f'(x)=\frac{1}{2}(x+4)^{-1/2}$
-% \item $f(x)=3x^2-1$
-% \item $y=-\frac{3}{4}x$
-% \item $36$
-% \item $x^{\ln(2x)-1}(\ln(x)+\ln(2x))$
-% \item $f'(x)=4x + 3$
-% \item $\frac{1}{2}(1+x^2)^{-1/2}$
-% \item $f'(x)=0$
-% \item False ($f(x)=\frac{\left|x\right|^{3}}{2x}$ is differentiable and has derivative $f'(x)=|x|$, which is not differentiable)
-% \item $f'(x)=\cos(x)$
-% \item $f(x)=\tan(x)$
-% \item $y=7$
-% \item $\frac{-4}{e^2}$
-% \item $f^{(100)}=\ln(2)^{100}2^{-x}$
-% \item $-\csc(4x^2)\cot(4x^2)8x$
-% \item $-\csc^2(\sin x) \cos(x)$
-% \item $f'(x)=2x\cos(x)-x^2\sin(x)+\tan(x)+x\sec^2(x)$, \\
-% $f''(x)=\left(2-x^{2}\right)\cos\left(x\right)-4x\sin\left(x\right)+\sec^{2}\left(x\right)\left(2+2x\tan\left(x\right)\right)$
-% \item $-28$
-% \item $y=\frac{\pi}{2}-\frac{3\pi^2}{2}x$
-% \item $f^{(100)=}-\cos(x)$
-% \item $y=-x$
-% \item $3x^{-1/4}$
-% \item $(3x^2+10x^9)(x^9-5x^7+3)+(x^3+2x^5)(9x^8-35x^6)$
-% \item $f'(x)=\sin(x) + x\cos(x)$, $f''(x)=\cos(x) + \cos(x) -x\sin(x)$
-% \item $e^{\frac{1}{\cos(\sqrt{x})}}\cos(\sqrt{x})^{-2}\sin(\sqrt{x})\frac{1}{2}x^{-1/2}$
-% \item $-\ln(3)-\frac34$
-% \item $-\sin(\ln(\sin(x)))\frac{1}{\sin(x)}\cos(x)$
-% \item $f^{(100)}(x)=0$
-% \item $(2,-1)$
-% \item $y=-2-\frac{27}{8}(x-3)$
-% \item $f(x)=\sqrt{2x-3}$
-% \item False ($f(x)=|x|$ is continuous at $0$, but $f'(0)$ DNE)
-% \item $f'(x)=e^{x}(\cos^{2}(x)+\sin(x)\cos(x)-\sin^{2}(x))$, \\$f''(x)=f'(x)+e^{x}\left(-4\cos\left(x\right)\sin\left(x\right)+\cos^{2}\left(x\right)-\sin^{2}\left(x\right)\right)$
-% \item $12$
-% \item $1 / (x(1+(\pi+\ln(x))^2))$
-% \item $y=2+\left(\frac18+\ln(1/\sqrt{x})\right)(x-4)$
-% \item $(0,0)$, $(2,2)$
-% \item $\frac{(3x+5x^2)^8}{(x^2-4x+1)^3}\cdot\frac{3(x^2-4x+1)^2(2x-4)(3x+5x^2)^8-8(x^2-4x+1)^3(3x+5x^2)(3+10x)}{(3x+5x^2)^{16}}$
-% \item $f'(x)=5x^4+4x^3+2x+1$, $f''(x)=20x^3+12x^2+2$
-% \item $\left(\frac{1}{x}\right)^x\left(\ln\left(\frac{1}{x} \right) - 1\right)-2x^{-3}+\ln\left(\frac12\right)\left(\frac12\right)^x$
-% \item $f'(x)=9x^2+8x^{-3}$, $f''(x)=18x-24x^{-4}$
-% \item $f^{(100)}(x)=100e^x+xe^x$
-% \item $(-1,-1)$
-% \item $\frac{\pi}{\sqrt{1-(\pi x)^2}}$
-% \item $f'(x)=\frac{(2x)(x-4)-(x^2+3)}{(x-4)^2}$, $f''(x)=\frac{(2x-8)(x^2-8x+16)-(x^2-8x-3)(2x-8)}{(x^2-8x+16)^2}$
-% \end{itemize}
+\newpage
+\subsection{Implicit derivatives and reference triangles.}
+For each relation, find $dy/dx$ in terms of $x$ and $y$. Draw a right triangle for the reference angle $|y|$ and find its missing side. Express the requested trigonometric functions of $y$ in terms of $x$, then give $dy/dx$ in terms of $x$ alone.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 3.46
+\rateditem{1} $\cos y=1/x^2$, where $x>1$ and $0<y<\pi/2$. Find $\sin y$ and $\tan y$.
+% Collection 3.44
+\rateditem{1} $\tan y=-1/x$, where $x<-1$ and $0<y<\pi/4$. Find $\sin y$ and $\cos y$.
+% Collection 3.48
+\rateditem{2} $\sin y=-1/x^2$, where $x>1$ and $-\pi/2<y<0$. Find $\cos y$ and $\tan y$.
+% Collection 3.50
+\rateditem{2} $\tan y=-1/x^2$, where $x<-1$ and $-\pi/4<y<0$. Find $\sin y$ and $\cos y$.
+\end{enumerate}
+\end{multicols}
 
+\subsection{Slopes of parametric curves.}
+\begin{enumerate}
+% Companion to Collection 3.6, adapted from the textbook's parametric example
+\rateditem{0} A curve is given by $x=\sin t$ and $y=t^2$. Find its tangent slope as a function of $t$ and its tangent line at $t=\pi/3$.
+% Collection 3.6
+\rateditem{2} Let $x(t)=(e^t+e^{-t})/2$ and $y(t)=(e^t-e^{-t})/2$ for all real $t$. Show that the tangent slope is $x(t)/y(t)$ whenever $t\ne0$. Show that the curve lies on $x^2-y^2=1$. Decide whether $y$ equals $+\sqrt{x^2-1}$ or $-\sqrt{x^2-1}$ when $t>0$ and when $t<0$. State which $x$-values occur in each case. Check that the slope from each branch agrees with the parametric slope.
+\end{enumerate}
 
+\subsection{Logarithmic differentiation and variable powers.}
+Find and simplify each derivative.
+\begin{multicols}{2}
+\begin{enumerate}
+% Collection 3.30 (logarithm of a quotient)
+\rateditem{1} $\displaystyle y=\ln\!\left(\frac{x+1}{\sqrt{x+2}}\right)$
+% Collection 3.30 (logarithm of powers)
+\rateditem{1} $\displaystyle F(t)=\ln\!\left(\frac{(2t-1)^3}{(1-3t)^4}\right)$
+% original D3
+\rateditem{1} $\displaystyle y=\ln\!\left(\frac{(x^2-4x+1)^3}{(3x+5x^2)^8}\right)$
+% Collection 3.31 (product)
+\rateditem{1} $\displaystyle y=(5x^2+1)^4(x^4-3)^6$
+% Collection 3.75h
+\rateditem{1} $\displaystyle y=x^x$
+% Collection 3.47b, 3.71a, 3.83b
+\rateditem{1} $\displaystyle y=x^{\ln x}$
+% Collection 3.31 (variable power), 3.49b
+\rateditem{1} $\displaystyle y=x^{\sqrt{x}}$
+% Collection 3.45b
+\rateditem{1} $\displaystyle f(x)=(\sqrt{x})^x$
+% original D15
+\rateditem{1} $\displaystyle y=x^{\ln(2x)}$
+% Collection 3.51b
+\rateditem{1} $\displaystyle f(x)=(\ln x)^x$
+% Collection 3.96f
+\rateditem{1} $\displaystyle y=x^{\sin x}$
+% Collection 3.86c
+\rateditem{1} $\displaystyle y=x^{\tan x}$
+% Collection 3.67c
+\rateditem{1} $\displaystyle y=(\sqrt{x})^{\cos x}$
+% Collection 3.65d
+\rateditem{1} $\displaystyle y=\frac{x^3\sqrt{\sin x}}{\sqrt{\cos x}}$
+% Collection 3.75g
+\rateditem{2} $\displaystyle y=\frac{(x^4+1)^{5/2}\sin^2x}{(x^2+x+1)^4}$
+% Collection 3.96g
+\rateditem{2} $\displaystyle y=\frac{x^3(x+2)^{3/4}}{(x-1)^{3/2}(x+3)^{5/2}}$
+% Collection 3.65e
+\rateditem{2} $\displaystyle y=\ln\!\bigl(-x+\sqrt{x^2-1}\bigr),\quad x<-1$
+% Collection 3.65f
+\rateditem{2} $\displaystyle y=(1+x^{-1})^x,\quad x>0$
+% original D14
+\rateditem{2} $\displaystyle y=\sin(x^x)$
+% original D13
+\rateditem{2} $\displaystyle y=\left(\frac1x\right)^x+\left(\frac1x\right)^2+\left(\frac12\right)^x$
+\end{enumerate}
+\end{multicols}
 
+\subsection{Compare a function with its inverse.}
+\begin{enumerate}
+% Collection 3.63
+\rateditem{1} Let $f(x)=(2x+5)/(x+3)$. Find its domain, its inverse $g$, and the domain of $g$. Compute $f'(x)$ and $g'(y)$, then verify that $f'(x)g'(y)=1$ when $y=f(x)$.
+% Collection 3.64(b)
+\rateditem{1} Let $f(x)=x^{-p}$ for $x>0$, with $p>0$ constant. Find the inverse $g$ and its domain. Compute $f'(x)$ and $g'(y)$, and simplify $f'(x)g'(y)$ when $y=f(x)$.
+% Collection 3.78
+\rateditem{2} Show that $f(x)=x^3+x+1$ is one-to-one on $\R$. If $g$ is its inverse and $y=g(x)$, express $dy/dx$ in terms of $x$ and $y$.
+% Collection 3.64(a)
+\rateditem{2} Let $f(x)=(rx+s)/(tx+u)$, where the constants satisfy $ru-st\ne0$. Find the inverse $g$ and the domains of both functions. Compute $f'(x)$ and $g'(y)$, and verify that $f'(x)g'(y)=1$ at corresponding inputs.
+\end{enumerate}
+
+\newpage
+\subsection{Derive formulas for inverse functions.}
+\begin{enumerate}
+% Collection 3.84
+\rateditem{1} Derive the formula for $\dfrac{d}{dx}\arctan x$. Show how you express the derivative in terms of $x$ alone.
+% Collection 3.29 (proof)
+\rateditem{2} For $y=\arcsin x$, use $\sin y=x$ to derive the formula for $dy/dx$. State where the derivative exists and justify the sign of the square root in your answer.
+% Collection 3.61 (inverse hyperbolic tangent), 3.86a
+\rateditem{2} The hyperbolic tangent $T(t)=(e^t-e^{-t})/(e^t+e^{-t})$ has an inverse $g$ defined for $-1<u<1$. Find $T'(t)$, then find $g'(u)$ in terms of $u$ alone. Simplify your answer.
+% Collection 3.5 and 3.61 (inverse hyperbolic cosine)
+\rateditem{3} For $t>0$, the hyperbolic cosine $C(t)=(e^t+e^{-t})/2$ increases from $1$ to infinity and satisfies $C'(t)^2=C(t)^2-1$. Let $g$ be its inverse on that branch, so $g(u)=t$ when $C(t)=u$. Use the difference quotient for $g$ to prove that $g'(u)=1/\sqrt{u^2-1}$ for every $u>1$.
+\end{enumerate}
+
+\subsection{Compositions with inverse trigonometric functions.}
+Find each derivative. Account for any restrictions on the derivative when you simplify.
+\begin{multicols}{3}
+\begin{enumerate}
+% original D4
+\rateditem{0} $\displaystyle y=\arcsin(\pi x)$
+% Collection 3.96e
+\rateditem{0} $\displaystyle y=\arctan(x^2+1)$
+% Collection 3.29 (composition)
+\rateditem{0} $\displaystyle y=\arcsin(x^2-1)$
+% Collection 3.75d
+\rateditem{1} $\displaystyle y=\arcsin(e^{2x})$
+% original D12
+\rateditem{1} $\displaystyle y=\arctan(\pi+\ln x)$
+% Collection 3.93d
+\rateditem{1} $\displaystyle y=\arctan\sqrt{x^2-1}$
+% original D11
+\rateditem{1} $\displaystyle y=\arccos(\sqrt[3]{x}+2^x)$
+% Collection 3.83d
+\rateditem{1} $\displaystyle y=\cos(\arctan x)$
+% Collection 3.89b
+\rateditem{1} $\displaystyle y=\frac{\sin x}{\arcsin x}$
+% Collection 3.71b
+\rateditem{2} $\displaystyle y=\arcsin\!\sqrt{1-x^2}$\newline State where the derivative exists.
+\end{enumerate}
+\end{multicols}
+
+\subsection{Find derivatives from a table.}
+The table gives the values of three differentiable functions and their derivatives at $x=2$. Find the derivative of each expression at $x=2$.
+\begin{center}
+\begin{tabular}{c|rrr}
+ & $f$ & $g$ & $h$ \\ \hline
+Function value at $2$ & $-3$ & $2$ & $-2$ \\
+Derivative at $2$ & $4$ & $3$ & $-4$
+\end{tabular}
+\end{center}
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{0} $3f(x)-6h(x)$
+\rateditem{0} $e^{h(x)}$
+\rateditem{1} $(f(x)+g(x))^4$
+\rateditem{1} $f(g(x))$
+\rateditem{2} $g(x)^{h(x)}$
+\end{enumerate}
+\end{multicols}
+
+\subsection{True or false? What the derivative rules imply.}
+Justify each true statement. Give a counterexample to each false one.
+\begin{enumerate}
+% Collection 3.82(a)
+\rateditem{0} If $f$ and $g$ are differentiable and $f(a)=g(a)=0$, then $(fg)'(a)=0$.
+% Collection 3.82(d)
+\rateditem{0} If $f$ and $g$ are differentiable everywhere and $g'(a)=0$, then $(f\circ g)'(a)=0$.
+% Collection 3.82(e)
+\rateditem{1} For every $b>0$, the derivative of $b^x$ is positive for every $x$.
+% Collection 3.82(c)
+\rateditem{1} The derivative of every inverse trigonometric function is another inverse trigonometric function.
+% Collection 3.82(b)
+\rateditem{2} The only functions on $\mathbb R$ equal to their own fourth derivatives are $\sin x$ and $\cos x$.
+\end{enumerate}
+
+\subsection{Mixed differentiation practice.}
+Find each derivative and simplify your answer. Identify the rules you use.
+\begin{multicols}{3}
+\begin{enumerate}
+% Collection 3.51a, 3.49a
+\rateditem{0} $\displaystyle y=\frac{e^{2x}-e^{-2x}}4$ Then find the derivative when the two terms in the numerator are reversed.
+% Collection 3.47a
+\rateditem{0} $\displaystyle y=\frac{e^{2x}-2+e^{-2x}}4$
+% Collection 3.89a
+\rateditem{0} $\displaystyle y=e^{-x}\cos x$
+% Collection 3.26 (product)
+\rateditem{1} $\displaystyle y=(2x+1)^5x^4$
+% Collection 3.45a
+\rateditem{1} $\displaystyle f(x)=\frac{e^{-x^2}+e^{x^2}}2$
+% Collection 3.75c
+\rateditem{1} $\displaystyle y=7x^3\sqrt{x^2+x}$
+% Collection 3.26 (exponential of product)
+\rateditem{1} $\displaystyle y=e^{x\sin x}$
+% Collection 3.67f
+\rateditem{1} $\displaystyle y=\frac{(x^2+1)^3}{x^2-1}$
+% Collection 3.67d
+\rateditem{1} $\displaystyle y=\frac{x^2e^x}{x^2+2x+1}$
+% Collection 3.96d
+\rateditem{1} $\displaystyle y=3^x\log_3(x+3)$
+% Collection 3.75e
+\rateditem{1} $\displaystyle y=\log_7(3x+\arctan x)$
+% Collection 3.75f
+\rateditem{1} $\displaystyle y=\cos\!\left(\frac{\sin x}{e^x-1}\right)$
+% original D10
+\rateditem{1} $\displaystyle y=\frac{\tan(3x)}{\sin(3x)}$
+% Collection 3.83a
+\rateditem{1} $y=\sqrt{1-\cos^2x},\; x\in(0,\tfrac{\pi}{2})$
+% Collection 3.90
+\rateditem{1} $x^2\cos y+\sin(2y)=xy$.
+% Collection 3.89c
+\rateditem{1} $\displaystyle y=\arctan\!\bigl(e^{x^2}+1\bigr)$
+% Collection 3.93f
+\rateditem{2} $\displaystyle f(t)=(\cos t)^{\tan t}$
+% Collection 3.71e
+\rateditem{2} $\displaystyle y=\cfrac1{1+\cfrac1{1+\cfrac1{1+x}}}$
+\end{enumerate}
+\end{multicols}
 
 \end{document}

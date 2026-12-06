@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.66cm,y=.54cm]
+  \foreach \x in {-4,...,4}{\draw[worksheetrule,line width=.25pt] (\x,0) -- (\x,4);}
+  \foreach \y in {1,...,4}{\draw[worksheetrule,line width=.25pt] (-4,\y) -- (4,\y);}
+  \draw[worksheet axis] (-4.25,0) -- (4.35,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-.3) -- (0,4.4) node[left] {$y$};
+  \foreach \x in {-4,-2,0,2,3}{
+    \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  }
+  \foreach \y in {2,4}{\node[left,font=\scriptsize] at (0,\y) {$\y$};}
+  \draw[worksheet curve,{Stealth[length=3pt]}-]
+    plot[domain=2.03:0,samples=45] ({-\x*\x},\x);
+  \draw[worksheet curve] plot[domain=0:1.41421,samples=35] ({\x*\x},\x);
+  \draw[worksheet curve,-{Stealth[length=3pt]}] (2,2) -- (3,3) -- (3.155,4.24);
+  \filldraw[worksheet open point] (2,1.41421) circle[radius=2.5pt];
+  \filldraw[worksheet point] (2,2) circle[radius=2.2pt];
+\end{tikzpicture}
