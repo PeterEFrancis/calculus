@@ -1,204 +1,400 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet}
+\usepackage{worksheet-figures}
+\linespread{0.95}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
+\setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{24pt}
+\setlength{\multicolsep}{2pt}
+\geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
+\setlength{\headwidth}{\textwidth}
+\interlinepenalty=10000
+\AtBeginEnvironment{multicols}{\raggedcolumns\raggedright}
 
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
 \begin{document}
 \worksheettitle{Integration}
 
-\subsection{Compute the following definite integrals using basic geometry.}
-
-\begin{multicols}{3}
-\begin{enumerate}
-\item $\displaystyle \int_{-4}^{10}6x+4\ dx$
-\item $\displaystyle \int_1^6 2+\sqrt{6x-x^{2}}\ dx$
-\item $\displaystyle \int_{-2}^{4} |x|\ dx$
+\subsection{Evaluate definite integrals using geometry.}
+Treat area below the $x$-axis as negative.
+\begin{multicols}{2}
+\begin{enumerate}[ref=\arabic*]
+% Collection 6.1(a)
+\rateditem{0} $\displaystyle\int_0^4 4\,dx$. Show the area with two equal rectangles and again with four.
+% Collection 6.1(b)
+\rateditem{0} $\displaystyle\int_0^3 x\,dx$
+% Collection 6.1(c)
+\rateditem{0} $\displaystyle\int_0^3 (x+1)\,dx$
+% Original worksheet A3
+\rateditem{0} $\displaystyle\int_{-2}^4 |x|\,dx$
+% Collection 5.10(a)
+\rateditem{0} $\displaystyle\int_{-1}^1\sqrt{1-x^2}\,dx$
+% Collection 5.10(a)
+\rateditem{0} $\displaystyle\int_0^1\sqrt{1-x^2}\,dx$
+% Original worksheet A1; Collection 5.6(a) uses the same signed-triangle calculation
+\rateditem{1} $\displaystyle\int_{-4}^{10}(6x+4)\,dx$
+% Collection 5.36(d)
+\rateditem{1} $\displaystyle\int_{-1}^1\frac{\sin(3x)}{1+x^2}\,dx$
+% Collection 5.38(a)
+\rateditem{1}\label{int:geometric-graph} $\displaystyle\int_0^2 f(x)\,dx$. The graph of $f$ consists of the upper half of the unit circle and two rays of slope $-1$.
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/integration-semicircle-rays}}
+\rateditem{2} $\displaystyle\int_0^1\sqrt{4-x^2}\,dx$
+\rateditem{2} $\displaystyle\int_{-5}^{3}\bigl(2-\sqrt{15-2x-x^2}\bigr)\,dx$
+% Original worksheet A2
+\rateditem{2} $\displaystyle\int_1^6\bigl(2+\sqrt{6x-x^2}\bigr)\,dx$
+% Collection 5.20
+\rateditem{3} $\displaystyle\int_0^x\sqrt{1-t^2}\,dt$, for $-1\le x\le1$.
 \end{enumerate}
 \end{multicols}
 
-\subsection{Compute the following definite integrals using Reimann Sums.}
-
-\begin{multicols}{3}
-\begin{enumerate}
-\item $\displaystyle \int_{-4}^{10}6x+4\ dx$
-\item $\displaystyle \int_0^3 x^2+3x-4\ dx$
-\item $\displaystyle \int_{-1}^{7} \pi\ dx$
-\end{enumerate}
-\end{multicols}
-
-\subsection{Express the following limits as definite integrals, and then compute them.}
-
+\subsection{Approximate and evaluate integrals using Riemann sums.}
+Let $L_n$, $R_n$, and $M_n$ denote the left-endpoint, right-endpoint, and midpoint sums with $n$ subintervals.
 \begin{multicols}{2}
 \begin{enumerate}
-\item $\displaystyle \lim_{n\to\infty}\sum_{i=1}^{n} \left(2+\frac{3i}{n}\right)^2\frac{6}{n}$
-\item $\displaystyle \lim_{n\to\infty}\sum_{i=1}^{n} \cos\left(-2+\frac{2i}{n}\right)^2\frac{8i^2}{n^3}$
+% Original worksheet B3
+\rateditem{0} Compute $\displaystyle\int_{-1}^7\pi\,dx$ with a limit of Riemann sums.
+% Collection 5.7(b), 5.9(b)
+\rateditem{0} $\displaystyle\int_0^{\pi/2}\cos x\,dx$. List the sample points for $L_4$, $R_4$, and $M_4$. Write $R_n$ in sigma notation and express the area under the curve as its limit.
+% Collection 5.6(b), 5.7(a)
+\rateditem{0} $\displaystyle\int_0^{3\pi/2}\sin x\,dx$. Write $L_6$. Draw the three rectangles for $M_3$ and write the corresponding sum.
+% Original worksheet B1; Collection 5.21
+\rateditem{1} $\displaystyle\int_{-4}^{10}(6x+4)\,dx$. Simplify $R_n$.
+% Collection 5.5, 5.14(a)
+\rateditem{1} $\displaystyle\int_0^1 x^2\,dx$. Compare $L_4$ with $R_4$, then $L_8$ with $R_8$. Which sums overestimate the integral? Evaluate the integral by taking the limit of $R_n$.
+% Original worksheet B2
+\rateditem{1} Compute $\displaystyle\int_0^3 (x^2+3x-4)\,dx$ with a limit of Riemann sums.
+% Collection 5.11
+\rateditem{1} Compute $\displaystyle\int_0^3 (x^3-6x)\,dx$ with a limit of Riemann sums.
+% Collection 5.8
+\rateditem{1} Divide $[a,b]$ into $n$ equal subintervals. Give their width, the partition points, and the sample points for $L_n$, $R_n$, and $M_n$. Express $\int_a^b f(x)\,dx$ as a limit of sums using an arbitrary sample point $x_k^*$ in each subinterval.
+% Collection 5.2
+\rateditem{2} $\displaystyle\int_1^b x^{p-1}\,dx$, where $b>1$. Find $L_n$ and $R_n$ and evaluate their limits, first for $p=3$ and then for $p=4$.
+% Collection 5.22
+\rateditem{2} $\displaystyle\int_0^1 3^x\,dx$. Simplify $L_n$.
+% Collection 6.5
+\rateditem{2} For $y=ax^2+c$ with $a<0<c$, write a definite integral for the area enclosed by the parabola and the $x$-axis. Write a Riemann sum and evaluate its limit to find the area.
+% Collection 5.26
+\rateditem{3} $\displaystyle\int_1^b\frac{dx}{x}$, where $b>1$. Use the partition $x_k=b^{k/n}$ for $k=0,\ldots,n$. Find $L_n$ and $R_n$. Evaluate their limits and explain why they agree.
+% Collection 5.1 and 5.19: common geometric partition; real exponents cover the positive integer cases
+\rateditem{3} $\displaystyle\int_1^b x^r\,dx$, where $b>1$ and $r\ge0$. Use the partition $x_k=b^{k/n}$ for $k=0,\ldots,n$. Find $L_n$ and $R_n$. Use their limits to evaluate the integral.
 \end{enumerate}
 \end{multicols}
 
-\subsection{Compute the following derivatives.}
-
-\begin{multicols}{3}
+\subsection{Express limits of Riemann sums as definite integrals and evaluate them.}
+\begin{multicols}{2}
 \begin{enumerate}
-\item $\displaystyle \frac{d}{dx}\int_0^{x^2}e^{t^2}\ dt$
-\item $\displaystyle \frac{d}{dx}\int_0^{1}\cos(3t+4)\ dt$
-\item $\displaystyle \frac{d}{dx}\int_{\sin(x)}^{2^x}t^3\ln(4t^2+5)\ dt$
+% Collection 5.24(a)
+\rateditem{0} $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^n1$
+% Collection 5.24(b); 5.24(c) is identical term by term
+\rateditem{0} $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^n\left(1-\frac{2k}{n}\right)$
+% Collection 5.9(a)
+\rateditem{0} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\left(5+\frac{2k}{n}\right)^{10}\frac{2}{n}$
+% Collection 5.24(d)
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=0}^{n-1}\frac{2^{k/n}}{n}$
+% Original worksheet C1
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\left(2+\frac{3k}{n}\right)^2\frac{6}{n}$
+% Collection 5.30
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+2k}$
+% Collection 5.24(e)
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$
+% Collection 5.33
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+2nk+k^2}$
+% Collection 5.10(b)
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n (x_k^3+x_k\sin x_k)\,\Delta x$, where $x_k$ are the right endpoints of $n$ equal subintervals of $[0,3\pi]$.
+% Original worksheet C2; write the square of cosine unambiguously
+\rateditem{3} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\cos^2\!\left(-2+\frac{2k}{n}\right)\frac{8k^2}{n^3}$
 \end{enumerate}
 \end{multicols}
 
+\subsection{Derivatives of accumulation functions.}
+Find the derivative with respect to $x$ wherever it exists.
+\begin{multicols}{2}
+\begin{enumerate}
+% Original worksheet D2
+\rateditem{0} $\displaystyle\int_0^1\cos(3t+4)\,dt$
+% Collection 5.16(a)
+\rateditem{0} $\displaystyle\int_1^x t^2\,dt$
+% Collection 5.16(b)
+\rateditem{0} $\displaystyle\int_0^x\sqrt{1+t^2}\,dt$
+% Original worksheet D1
+\rateditem{1} $\displaystyle\int_0^{x^2}e^{t^2}\,dt$
+% Collection 5.31
+\rateditem{1} $\displaystyle\int_0^{\sqrt{x}}e^{-t^2}\,dt$
+% Collection 5.17(b), 5.35(b) (same lower endpoint and task with a different integrand)
+\rateditem{1} $\displaystyle\int_{x^2}^1\arctan t\,dt$
+% Collection 5.17(c)
+\rateditem{1} $\displaystyle\int_{2x}^{3x}\frac{u^2-1}{u^2+1}\,du$
+% Original worksheet D3
+\rateditem{2} $\displaystyle\int_{\sin x}^{2^x}t^3\ln(4t^2+5)\,dt$
+% Collection 5.17(a)
+\rateditem{2} $\displaystyle\int_1^{x^4}\sec t\,dt$. Also give its domain.
+% Collection 5.38(b)
+\rateditem{2} $\displaystyle g(x)=\int_{-3}^{x^2}f(t)\,dt$, where $f$ is the function graphed in A\ref{int:geometric-graph}.
+\end{enumerate}
+\end{multicols}
 
-\subsection{Compute the following integrals using \texorpdfstring{$u$}{u}-substitution.}
+\subsection{Integrate using \texorpdfstring{$u$}{u}-substitution.}
+\begin{multicols}{3}
+\begin{enumerate}[series=substitutions]
+\rateditem{0} $\displaystyle \int \sin(3x+1)\,dx$
+% Collection 5.37(c)
+\rateditem{0} $\displaystyle\int\sqrt{3x+1}\,dx$
+\rateditem{0} $\displaystyle \int 2x(1+x^2)^4\,dx$
+\rateditem{0} $\displaystyle \int x^2 e^{x^3}\,dx$
+% Collection 5.25(b), 5.37(e)
+\rateditem{0} $\displaystyle\int_0^{\sqrt{\pi}}x\sin(x^2)\,dx$
+\rateditem{0} $\displaystyle \int_0^{\pi/2} e^{\cos(x)}\sin(x)\,dx$
+\rateditem{0} $\displaystyle \int \frac{\cos(x)}{2+\sin(x)}\,dx$
+% Collection 5.29(b) shares this integrand.
+\rateditem{0} $\displaystyle \int_0^1 \frac{x}{1+x^2}\,dx$
+\rateditem{0} $\displaystyle \int \frac{(\ln x)^3}{x}\,dx$
+\rateditem{1} $\displaystyle \int \frac{x}{\sqrt{4-x^2}}\,dx$
+\rateditem{1} $\displaystyle \int_1^4 \frac{(1+\sqrt{x})^2}{\sqrt{x}}\,dx$
+\rateditem{1} $\displaystyle \int \frac{e^{1/x}}{x^2}\,dx$
+% Collection 5.32(d) uses the same arctangent substitution.
+\rateditem{1} $\displaystyle \int_0^1 \frac{(\arctan x)^3}{1+x^2}\,dx$
+\rateditem{1} $\displaystyle \int \frac{\cos(\ln x)}{x(2+\sin(\ln x))}\,dx$
+% Collection 5.32(e)
+\rateditem{1} $\displaystyle\int\frac{\sin(e^{2x})}{e^{-2x}}\,dx$
+% Collection 5.25(c), 5.32(c)
+\rateditem{1} $\displaystyle\int_0^{\pi/4}\tan x\,dx$
+% Collection 5.29(e)
+\rateditem{1} $\displaystyle\int_0^{\pi/4}\frac{\sin\theta}{1-\sin^2\theta}\,d\theta$
+% Collection 5.29(d), 5.36(e)
+\rateditem{1} $\displaystyle\int\frac{\sin(2\theta)}{1+\cos^2\theta}\,d\theta$
+% Collection 5.25(d)
+\rateditem{1} $\displaystyle\int_0^{\pi/2}\sin^3 x\,dx$
+% Collection 5.29(h)
+\rateditem{1} $\displaystyle\int_0^1\frac{2x\ln\!\sqrt{x^2+1}}{x^2+1}\,dx$
+\end{enumerate}
+\end{multicols}
+\newpage
+\begin{multicols}{3}
+\begin{enumerate}[resume=substitutions]
+\rateditem{2} $\displaystyle \int x^3\sqrt{1+x^2}\,dx$
+\rateditem{2} $\displaystyle \int \frac{e^{2x}}{\sqrt{1+e^x}}\,dx$
+\rateditem{2} $\displaystyle \int_0^{\pi/2} \frac{\sin^3 x}{(1+\cos x)^2}\,dx$
+% Collection 5.3
+\rateditem{2} For $p>0$ and $b>1$, evaluate $\int_1^b x^{p-1}\,dx$ with $u=\ln x$. Give the antiderivative in $u$ and then in $x$. How does it compare with the power rule?
+% Collection 5.18, 5.25(a)
+\rateditem{2} $\displaystyle\int_a^b f^{\prime}(cx)\,dx$. Express the result in terms of $f$ for every real constant $c$, including $c=0$.
+% Collection 5.27
+\rateditem{2} Let $p,r\ne0$. Evaluate $\displaystyle\int\frac{dx}{(px+q)(rx+s)}$ with $u=(px+q)/(rx+s)$ when $ps-qr\ne0$. Find an antiderivative when $ps-qr=0$ as well.
+\rateditem{3} $\displaystyle \int \frac{x^2-1}{x^4+3x^2+1}\,dx$
+\rateditem{3} $\displaystyle \int \frac{1}{\sqrt{x}+\sqrt[3]{x}}\,dx$
+\rateditem{3} $\displaystyle \int_0^1 \frac{\sqrt{x}}{\sqrt{x}+\sqrt{1-x}}\,dx$
+\end{enumerate}
+\end{multicols}
 
+\subsection{Integrate by parts.}
 \begin{multicols}{3}
 \begin{enumerate}
-\item $\displaystyle \int 2x(1+x^2)^4\ dx$
-\item $\displaystyle \int x^2 e^{x^3}\ dx$
-\item $\displaystyle \int \sin(3x+1)\ dx$
-\item $\displaystyle \int \frac{\cos(x)}{2+\sin(x)}\ dx$
-\item $\displaystyle \int \frac{(\ln x)^3}{x}\ dx$
-\item $\displaystyle \int \frac{x}{\sqrt{4-x^2}}\ dx$
-\item $\displaystyle \int_0^1 \frac{x}{1+x^2}\ dx$
-\item $\displaystyle \int_0^{\pi/2} e^{\cos(x)}\sin(x)\ dx$
-\item $\displaystyle \int_1^4 \frac{(1+\sqrt{x})^2}{\sqrt{x}}\ dx$
-\item $\displaystyle \int \frac{e^{1/x}}{x^2}\ dx$
-\item $\displaystyle \int_0^1 \frac{(\arctan x)^3}{1+x^2}\ dx$
-\item $\displaystyle \int \frac{\cos(\ln x)}{x(2+\sin(\ln x))}\ dx$
-\item $\displaystyle \int x^3\sqrt{1+x^2}\ dx$
-\item $\displaystyle \int \frac{e^{2x}}{\sqrt{1+e^x}}\ dx$
-\item $\displaystyle \int_0^{\pi/2} \frac{\sin^3 x}{(1+\cos x)^2}\ dx$
-\item $\displaystyle \int \frac{x^2-1}{x^4+3x^2+1}\ dx$
-\item $\displaystyle \int \frac{1}{\sqrt{x}+\sqrt[3]{x}}\ dx$
-\item $\displaystyle \int_0^1 \frac{\sqrt{x}}{\sqrt{x}+\sqrt{1-x}}\ dx$
+\rateditem{0} $\displaystyle \int x e^x\,dx$
+\rateditem{0} $\displaystyle \int x\sin(2x)\,dx$
+\rateditem{0} $\displaystyle \int_0^{\pi} x\cos(x)\,dx$
+\rateditem{0} $\displaystyle \int x\ln(x)\,dx$
+\rateditem{1} $\displaystyle \int_1^e \frac{\ln(x)}{x^2}\,dx$
+\rateditem{1} $\displaystyle \int_0^{\pi/4} x\sec^2(x)\,dx$
+\rateditem{1} $\displaystyle \int x^2\cos(x)\,dx$
+\rateditem{1} $\displaystyle \int_0^1 x^2 e^{-x}\,dx$
+\rateditem{1} $\displaystyle \int x^3\cos(2x)\,dx$
+\rateditem{1} $\displaystyle \int (\ln x)^2\,dx$
+\rateditem{1} $\displaystyle \int_1^e x(\ln x)^2\,dx$
+\rateditem{2} $\displaystyle \int_0^1 x^2\arctan(x)\,dx$
+\rateditem{2} $\displaystyle \int_0^{\pi/2} x^2\sin^2(x)\,dx$
+\rateditem{2} $\displaystyle \int e^{2x}\cos(x)\,dx$
+\rateditem{2} $\displaystyle \int \sec^3(x)\,dx$
+\rateditem{2} $\displaystyle \int_1^{e^\pi} \sin(\ln x)\,dx$
+\rateditem{3} $\displaystyle \int_0^\pi xe^x\sin(x)\,dx$
+\rateditem{3} Let $I_n=\int_0^{\pi/2}\sin^n(x)\,dx$. Express $I_n$ in terms of $I_{n-2}$ for integers $n\geq 2$, then use that relation to find $I_6$.
+\end{enumerate}
+\end{multicols}
+
+\subsection{Integrate using partial fractions.}
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{0} $\displaystyle \int \frac{5}{(x-1)(x+2)}\,dx$
+\rateditem{0} $\displaystyle \int_0^1 \frac{1}{(x+1)(x+3)}\,dx$
+\rateditem{0} $\displaystyle \int \frac{2x+1}{x^2-x-6}\,dx$
+\rateditem{1} $\displaystyle \int \frac{x+4}{x(x-1)(x+2)}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x^2(x-2)}\,dx$
+\rateditem{1} $\displaystyle \int_1^2 \frac{3x+2}{x(x+1)^2}\,dx$
+\rateditem{1} $\displaystyle \int \frac{x+3}{(x-1)(x^2+1)}\,dx$
+\rateditem{1} $\displaystyle \int_0^1 \frac{x^2+2}{(x+2)(x^2+1)}\,dx$
+\rateditem{2} $\displaystyle \int \frac{x+1}{(x^2+1)(x^2+4)}\,dx$
+% Collection 5.28
+\rateditem{2} For $r,s\ne0$, set $v=x^2$ in $\displaystyle\int\frac{dx}{x(rx^2+s)}$. Give the antiderivative in $x$. What changes when $s=0$?
+\end{enumerate}
+\end{multicols}
+
+\subsection{Integrate using trigonometric substitution.}
+\begin{multicols}{3}
+\begin{enumerate}
+% Collection 5.23(c,g)
+\rateditem{0} $\displaystyle\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}$
+\rateditem{1} $\displaystyle \int \sqrt{16-x^2}\,dx$
+\rateditem{1} $\displaystyle \int \frac{x^2}{\sqrt{9-x^2}}\,dx$
+\rateditem{1} $\displaystyle \int_0^1 \frac{x^2}{\sqrt{4-x^2}}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{(9+x^2)^{3/2}}\,dx$
+\rateditem{1} $\displaystyle \int_2^4 \frac{1}{x\sqrt{x^2-1}}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x^2\sqrt{x^2-9}}\,dx$
+\rateditem{1} $\displaystyle \int \frac{\sqrt{x^2-4}}{x}\,dx$
+\rateditem{2} $\displaystyle \int \frac{x^2}{(1+x^2)^{5/2}}\,dx$
+\rateditem{2} $\displaystyle \int_0^2 \frac{1}{(x^2+4)^2}\,dx$
 \end{enumerate}
 \end{multicols}
 
 \newpage
-\subsection{Compute the following integrals using integration by parts.}
-
+\subsection{Mixed indefinite integrals.}
+Find the general antiderivative of each function.
+\setlength{\columnsep}{22pt}
 \begin{multicols}{3}
-\begin{enumerate}
-\item $\displaystyle \int x e^x\ dx$
-\item $\displaystyle \int x\sin(2x)\ dx$
-\item $\displaystyle \int x\ln(x)\ dx$
-\item $\displaystyle \int x^2\cos(x)\ dx$
-\item $\displaystyle \int (\ln x)^2\ dx$
-\item $\displaystyle \int e^{2x}\cos(x)\ dx$
-\item $\displaystyle \int_0^{\pi} x\cos(x)\ dx$
-\item $\displaystyle \int_1^e \frac{\ln(x)}{x^2}\ dx$
-\item $\displaystyle \int_0^1 x^2 e^{-x}\ dx$
-\item $\displaystyle \int_0^{\pi/4} x\sec^2(x)\ dx$
-\item $\displaystyle \int_0^1 x^2\arctan(x)\ dx$
-\item $\displaystyle \int_1^e x(\ln x)^2\ dx$
-\item $\displaystyle \int x^3\cos(2x)\ dx$
-\item $\displaystyle \int_0^{\pi/2} x^2\sin^2(x)\ dx$
-\item $\displaystyle \int \sec^3(x)\ dx$
-\item $\displaystyle \int_1^{e^\pi} \sin(\ln x)\ dx$
-\item $\displaystyle \int_0^\pi xe^x\sin(x)\ dx$
-\item Let $I_n=\int_0^{\pi/2}\sin^n(x)\,dx$. Express $I_n$ in terms of $I_{n-2}$ for integers $n\geq 2$, then use that relation to find $I_6$.
+\begin{enumerate}[itemsep=0pt]
+% Collection 5.23(a)
+\rateditem{0} $\displaystyle \int x^{-1/2}\,dx$
+% Collection 5.12(b), 5.15(a), 5.34
+\rateditem{0} $\displaystyle \int\frac{dx}{x}$
+% Collection 5.12(b), 5.34
+\rateditem{0} $\displaystyle \int\cos x\,dx$
+% Collection 5.23(d), 5.34
+\rateditem{0} $\displaystyle \int\sec\theta\tan\theta\,d\theta$
+% Collection 5.34
+\rateditem{0} $\displaystyle \int\csc x\cot x\,dx$
+% Collection 5.34
+\rateditem{0} $\displaystyle \int\csc^2x\,dx$
+% Collection 5.15(b), 5.34 (linear inner function in existing worksheet)
+\rateditem{0} $\displaystyle \int \sec ^2(2 x)\,dx$
+% Collection 5.29(c), 5.34 (linear inner function in existing worksheet)
+\rateditem{0} $\displaystyle \int \frac{1}{1+4 x^2}\,dx$
+% Collection 5.32(a)
+\rateditem{0} $\displaystyle \int 7^{2x}\,dx$
+% Collection 5.23(b)
+\rateditem{0} $\displaystyle \int (x+\sin x)\,dx$
+% Collection 5.37(b)
+\rateditem{0} $\displaystyle \int (3e^x+2\sin x)\,dx$
+% Collection 5.15(c)
+\rateditem{0} $\displaystyle \int\!\left(10x^4-\frac{3}{1+x^2}\right)dx$
+\rateditem{0} $\displaystyle \int\left( \frac{1}{x+2}+e^{-x}\right)\,dx$
+% Collection 5.29(a)
+\rateditem{0} $\displaystyle \int\frac{x^2+1}{x}\,dx$
+% Collection 5.13(a)
+\rateditem{0} $\displaystyle \int\!\left(4\sin x+2x^4-\frac{1}{2\sqrt x}\right)dx$
+\rateditem{0} $\displaystyle \int \sin(x)\cos(x)\,dx$
+% Collection 5.25(e); existing worksheet
+\rateditem{0} $\displaystyle \int \frac{\ln (x)}{x}\,dx$
+\rateditem{1} $\displaystyle \int \frac{e^{2 x}}{1+e^{2 x}}\,dx$
+\rateditem{1} $\displaystyle \int\frac{x^2}{(x^3+1)^2}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x\sqrt{\ln(x)}}\,dx$
+\rateditem{1} $\displaystyle \int \frac{\sin(\sqrt x)}{\sqrt x}\,dx$
+\rateditem{1} $\displaystyle \int x \sqrt{x+1}\,dx$
+\rateditem{1} $\displaystyle \int x^3\sqrt{5-x^2}\,dx$
+\rateditem{1} $\displaystyle \int\cos^2(x)\,dx$
+\rateditem{1} $\displaystyle \int \cos ^3 (x) \sin ^2 (x)\,dx$
+\rateditem{1} $\displaystyle \int \ln (x)\,dx$
+\rateditem{1} $\displaystyle \int x^3 \ln (x)\,dx$
+\rateditem{1} $\displaystyle \int 3x^2\ln(x^2)\,dx$
+\rateditem{1} $\displaystyle \int x^2 \sin(2 x)\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x^2-3 x}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x^2+5x+6}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x^2-4x+11}\,dx$
+\rateditem{1} $\displaystyle \int \frac{1}{x^2-7x+99}\,dx$
+\rateditem{2} $\displaystyle \int \frac{2x+4}{x^3-2x^2}\,dx$
+\rateditem{2} $\displaystyle \int \frac{x^2+2 x+3}{(x-1)(x+1)^2}\,dx$
+\rateditem{2} $\displaystyle \int\frac{2x-8}{(x^2+4)(x+1)}\,dx$
+\rateditem{2} $\displaystyle \int \frac{2x^2-1}{(4x-1)(x^2+1)}\,dx$
+\rateditem{2} $\displaystyle \int \cos^2(x)\sin^2(x) \,dx$
+\rateditem{2} $\displaystyle \int x^3\cos(x^2)\,dx$
+\rateditem{2} $\displaystyle \int \sin(x)e^x\,dx$
+\rateditem{2} $\displaystyle \int \arctan\left(\frac{1}{x}\right)\,dx$
+\rateditem{2} $\displaystyle \int \frac{\ln(x+1)}{x^2}\,dx$
+\rateditem{2} $\displaystyle \int \frac{e^x}{(e^x+1)(e^x+3)}\,dx$
+\rateditem{2} $\displaystyle \int \frac{\sqrt{x}}{1-x}\,dx$
+% Collection 5.20 (general antiderivative)
+\rateditem{2} $\displaystyle\int\sqrt{1-x^2}\,dx$, $-1<x<1$.
+\rateditem{2} $\displaystyle \int \sqrt{3+4x^2}\,dx$
+\rateditem{2} $\displaystyle \int \sqrt{6x-x^2}\,dx$
+\rateditem{2} $\displaystyle \int \frac{\sqrt{4-(\ln x)^2}}{x}\,dx$
+\rateditem{3} $\displaystyle \int (\arcsin x)^2\,dx$
+% Collection 5.4
+\rateditem{3} Let $G'(\theta)=\sec\theta$ on $(0,\pi/2)$ and let $H(x)=G(\arccos x)$ on $(0,1)$.
+\begin{enumerate}[label=(\alph*)]
+\item Find $H'(x)$.
+\item Find $H(x)$ using $u=\sqrt{1-x^2}$.
+\item Express $G(\theta)$ using logarithms, sine, and cosine.
+\end{enumerate}
 \end{enumerate}
 \end{multicols}
 
-\subsection{Compute the following integrals using partial fractions.}
-
+\subsection{Mixed definite integrals.}
+Evaluate each integral.
 \begin{multicols}{3}
 \begin{enumerate}
-\item $\displaystyle \int \frac{5}{(x-1)(x+2)}\ dx$
-\item $\displaystyle \int \frac{2x+1}{x^2-x-6}\ dx$
-\item $\displaystyle \int \frac{x+4}{x(x-1)(x+2)}\ dx$
-\item $\displaystyle \int \frac{1}{x^2(x-2)}\ dx$
-\item $\displaystyle \int \frac{x+3}{(x-1)(x^2+1)}\ dx$
-\item $\displaystyle \int \frac{x+1}{(x^2+1)(x^2+4)}\ dx$
-\item $\displaystyle \int_0^1 \frac{1}{(x+1)(x+3)}\ dx$
-\item $\displaystyle \int_1^2 \frac{3x+2}{x(x+1)^2}\ dx$
-\item $\displaystyle \int_0^1 \frac{x^2+2}{(x+2)(x^2+1)}\ dx$
-\end{enumerate}
-\end{multicols}
-
-\subsection{Compute the following integrals using trigonometric substitution.}
-
-\begin{multicols}{3}
-\begin{enumerate}
-\item $\displaystyle \int \sqrt{16-x^2}\ dx$
-\item $\displaystyle \int \frac{1}{(9+x^2)^{3/2}}\ dx$
-\item $\displaystyle \int \frac{\sqrt{x^2-4}}{x}\ dx$
-\item $\displaystyle \int \frac{x^2}{\sqrt{9-x^2}}\ dx$
-\item $\displaystyle \int \frac{x^2}{(1+x^2)^{5/2}}\ dx$
-\item $\displaystyle \int \frac{1}{x^2\sqrt{x^2-9}}\ dx$
-\item $\displaystyle \int_0^1 \frac{x^2}{\sqrt{4-x^2}}\ dx$
-\item $\displaystyle \int_0^2 \frac{1}{(x^2+4)^2}\ dx$
-\item $\displaystyle \int_2^4 \frac{1}{x\sqrt{x^2-1}}\ dx$
+% Collection 5.14(b)
+\rateditem{0} $\displaystyle\int_1^3 e^x\,dx$
+% Collection 5.23(e)
+\rateditem{0} $\displaystyle\int_{-2}^{2}x^4\,dx$
+% Collection 5.37(a)
+\rateditem{0} $\displaystyle\int_0^2(x^3+2x+1)\,dx$
+% Collection 5.29(f)
+\rateditem{0} $\displaystyle\int_1^4\left(\sqrt{y}-\frac{1}{\sqrt{y}}\right)\,dy$
+% Collection 5.32(b)
+\rateditem{0} $\displaystyle\int_0^1\left(\sqrt[3]{x^2}-\sqrt{x^3}\right)\,dx$
+% Collection 5.23(h)
+\rateditem{0} $\displaystyle\int_{\pi/4}^{\pi/3}\sec^2\theta\,d\theta$
+% Collection 5.23(f)
+\rateditem{0} $\displaystyle\int_{-\pi/2}^{\pi/2}(\cos(2x)-\cos x)\,dx$
+% Collection 5.25(f)
+\rateditem{1} $\displaystyle\int_1^2\frac{e^{\ln x}}{x}\,dx$
+% Collection 5.29(g); the original bounds coincide
+\rateditem{1} $\displaystyle\int_1^{e^0}\frac{2x\ln\!\sqrt{x^2+1}}{x^2+1}\,dx$
+% Collection 5.35(a)
+\rateditem{1} $\displaystyle\int_1^{\sqrt{3}}\frac{d}{dx}\bigl(\ln(\arctan x)\bigr)\,dx$
+% Collection 5.36(a-c) is one integral in the Fall 2012 practice final, problem 10(a).
+\rateditem{1} $\displaystyle\int_0^\pi|\cos x|\,dx$
 \end{enumerate}
 \end{multicols}
 
 \newpage
-\subsection{Compute the following indefinite integrals.}
+\subsection{Convergence of integrals.}
+Determine whether each integral converges or diverges. Justify your conclusion and evaluate each convergent integral.
 \begin{multicols}{3}
-\begin{enumerate}
-\setlength{\itemsep}{0pt}
-\item $\displaystyle \int 3x^2\ln(x^2)\ dx$
-\item $\displaystyle \int x \sqrt{x+1}\ dx$
-\item $\displaystyle \int \frac{e^{2 x}}{1+e^{2 x}} \ d x$
-\item $\displaystyle \int  \cos^2(x)\sin^2(x)  \ d x$
-\item $\displaystyle \int \cos ^3 (x) \sin ^2 (x)\ d x$
-\item $\displaystyle \int x^3 \ln (x)\ d x$
-\item $\displaystyle \int \frac{1}{x^2-3 x}\ dx$
-\item $\displaystyle \int  \sec ^2(2 x)\ d x$
-\item $\displaystyle \int  \frac{1}{1+4 x^2}\ dx$
-\item $\displaystyle \int  \frac{\ln (x)}{x}\ d x$
-\item $\displaystyle \int  \ln (x)\ d x$
-\item $\displaystyle \int  \frac{1}{x\sqrt{\ln(x)}}\ d x$
-\item $\displaystyle \int  \frac{\sin(\sqrt x)}{\sqrt x}\ d x$
-\item $\displaystyle \int \frac{1}{x^2+5x+6} \ d x$
-\item $\displaystyle \int  \sin(x)e^x \ d x$
-\item $\displaystyle \int  \sin(x)\cos(x)\ d x$
-\item $\displaystyle \int  \arcsin(x)^2\ d x$
-\item $\displaystyle \int  \sqrt{3+4x^2}\ d x$
-\item $\displaystyle \int  x^3\sqrt{5-x^2}\ d x$
-\item $\displaystyle \int \frac{x^2+2 x+3}{(x-1)(x+1)^2}\ d x$
-\item $\displaystyle \int x^2 \sin(2 x) \ d x$
-\item $\displaystyle \int \frac{2x^2-1}{(4x-1)(x^2+1)} \ d x$
-\item $\displaystyle \int \frac{1}{x^2-4x+11} \ d x$
-\item $\displaystyle \int \frac{2x+4}{x^3-2x^2} \ d x$
-\item $\displaystyle \int \arctan\left(\frac{1}{x}\right)\ d x$
-\item $\displaystyle \int \frac{1}{x^2-7x+99}\ d x$
-\item $\displaystyle \int\left( \frac{1}{x+2}+e^{-x}\right)\ d x$
-\item $\displaystyle \int\cos^2(x)\ d x$
-\item $\displaystyle \int\frac{x^2}{(x^3+1)^2} d x$
-\item $\displaystyle \int\frac{2x-8}{(x^2+4)(x+1)} d x$
-\item $\displaystyle \int x^3\cos(x^2)\ dx$
-\item $\displaystyle \int \frac{e^x}{(e^x+1)(e^x+3)}\ dx$
-\item $\displaystyle \int \frac{\ln(x+1)}{x^2}\ dx$
-\item $\displaystyle \int \frac{\sqrt{x}}{1-x}\ dx$
-\item $\displaystyle \int \frac{\sqrt{4-(\ln x)^2}}{x}\ dx$
-\item $\displaystyle \int \sqrt{6x-x^2}\ dx$
+\begin{enumerate}[itemsep=0pt]
+\rateditem{0} $\displaystyle \int_0^{\infty} e^{-3x}\,dx$
+\rateditem{0} $\displaystyle \int_0^{\infty} \frac{1}{1+x^2}\,dx$
+\rateditem{1} $\displaystyle \int_{-\infty}^{\infty} \frac{dx}{4+x^2}$
+\rateditem{1} $\displaystyle \int_0^2 \frac{dx}{\sqrt{4-x^2}}$
+\rateditem{1} $\displaystyle \int_0^2 \frac{dx}{(x-1)^2}$
+\rateditem{1} $\displaystyle \int_0^{3} \frac{e^x}{e^x-1}\,dx$
+\rateditem{1} $\displaystyle \int_0^{\pi^2} \frac{\sin (\sqrt{x})}{\sqrt{x}}\,dx$
+% Collection 5.37(d)
+\rateditem{2} $\displaystyle \int_{-\pi}^{\pi}x\cos(1/x)\,dx$. Is the discontinuity at $x=0$ removable?
+% Collection 5.25(g)
+\rateditem{2} $\displaystyle \int_0^{x^2}\frac{f\mkern1mu^{\prime}(\sqrt t)}{\sqrt t}\,dt$, where $f\mkern1mu^{\prime}$ is continuous on $[0,\infty)$. Give the result for all real $x$.
+\rateditem{2} $\displaystyle \int_0^{\infty} \frac{3}{x^2+3x+2}\,dx$.
+\rateditem{2} $\displaystyle \int_0^{\infty} \frac{2x}{(x^2+1)(x^2+4)}\,dx$
+\rateditem{2} $\displaystyle \int_0^{\infty} x^3 e^{-x^2}\,dx$
+\rateditem{2} $\displaystyle \int_1^{\infty} \sin(\sqrt{x})\,dx$
+\rateditem{3} $\displaystyle \int_0^1 \frac{\arcsin(x)}{\sqrt{1-x}}\,dx$
 \end{enumerate}
 \end{multicols}
 
-
-\subsection{Determine if the following integrals are convergent or divergent. If convergent, find the value; if divergent state why.}
-
-\begin{multicols}{3}
+\subsection{Find a function from its derivatives and given conditions.}
+\begin{multicols}{2}
 \begin{enumerate}
-\setlength{\itemsep}{0pt}
-\item $\displaystyle \int_0^{\infty} \frac{3}{x^2+3x+2}\ dx$.
-\item $\displaystyle \int_0^2 \frac{d x}{\sqrt{4-x^2}}$
-\item $\displaystyle \int_{-\infty}^{\infty} \frac{d x}{4+x^2}$
-\item $\displaystyle \int_0^2 \frac{d x}{(x-1)^2}$
-\item $\displaystyle \int_0^{\pi^2} \frac{\sin (\sqrt{x})}{\sqrt{x}}\ d x$
-\item $\displaystyle \int_0^{\infty} \frac{1}{1+x^2} \ d x$
-\item $\displaystyle \int_0^{\infty} e^{-3x} \ d x$
-\item $\displaystyle \int_0^{3} \frac{e^x}{e^x-1} \ d x$
-\item $\displaystyle \int_0^{\infty} x^3 e^{-x^2}\ dx$
-\item $\displaystyle \int_0^{\infty} \frac{2x}{(x^2+1)(x^2+4)}\ dx$
-\item $\displaystyle \int_0^1 \frac{\arcsin(x)}{\sqrt{1-x}}\ dx$
-\item $\displaystyle \int_1^{\infty} \sin(\sqrt{x})\ dx$
-
+\rateditem{0} $f'(x)=6x-4$, \quad $f(1)=3$.
+\rateditem{0} $f'(x)=2\cos x$, \quad $f(\pi/2)=5$.
+% Collection 5.13(b)
+\rateditem{1} $f'(x)=e^x+\dfrac{20}{1+x^2}$, \quad $f(0)=-2$.
+\rateditem{1} $f'(x)=\dfrac{2x}{1+x^2}$, \quad $f(1)=0$.
+\columnbreak
+\rateditem{1} $f''(x)=6x$, \quad $f'(0)=-2$, \quad $f(0)=5$.
+\rateditem{2} $f''(x)=-\sin x$. The line $y=2x+3$ is tangent to the graph of $f$ at $x=0$.
+% Collection 5.13(c)
+\rateditem{2} $f''(x)=12x^2+6x-4$, \quad $f(0)=4$, \quad $f(1)=1$.
+\rateditem{3} $f''(x)=12x^2$. The function $f$ is even and $\displaystyle\int_{-1}^{1}f(x)\,dx=0$.
 \end{enumerate}
 \end{multicols}
-
-
-
-
-
-
-
-
 
 \end{document}
