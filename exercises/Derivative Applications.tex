@@ -1,47 +1,109 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet}
+\usepackage{worksheet-figures}
 \linespread{0.95}
 \titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
 \setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
+\setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
 \setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{15pt}
 \setlength{\multicolsep}{2pt}
 \geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
 \setlength{\headwidth}{\textwidth}
+\interlinepenalty=10000
+\AtBeginEnvironment{multicols}{\raggedcolumns\raggedright}
 
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
 \begin{document}
 \worksheettitle{Derivative Applications}
 
-\subsection{Estimate each of the following using linear approximation.}
-
-\begin{multicols}{5}
-\begin{enumerate}
-\item $\sqrt{9.1}$
-\item $\sqrt[5]{31.9}$
-\item $\sin(\pi + 0.1)$
-\item $\ln(e-0.1)$
-\item $e^{0.1}$
+\subsection{Linear approximation and differentials.}
+State whether each estimated function value is high or low.
+\begin{multicols}{3}
+\setlist*[enumerate,1]{itemsep=1pt}
+\textbf{Linearizations}\par
+Find the linearization $L(x)$ at $a$.
+\begin{enumerate}[series=linearapprox,ref=\arabic*]
+% Collection 4.10
+\rateditem{0}\label{da:linear-sqrt} $f(x)=\sqrt{x+3}$, $a=1$.
+% Collection 4.49(a)
+\rateditem{0} $f(x)=x^{2/5}$, $a=32$.
+% Collection 4.86
+\rateditem{1}\label{da:linear-cuberoot} $f(x)=\sqrt[3]{x-1}$, $a=9$.
+% Collection 4.92
+\rateditem{1}\label{da:linear-tan} $f(x)=\tan x$, $a=\pi/4$.
+% Collection 4.49(b)
+\rateditem{1} $f(x)=1/\sqrt{1+x^2}$, $a=\sqrt{3}$.
+% Collection 4.89
+\rateditem{1} $f(x)=e^{-x}\sin(\pi x)$, $a=2$.
+\end{enumerate}
+\columnbreak
+\textbf{Numerical estimates}\par
+Use the model listed or choose a nearby base point.
+\begin{enumerate}[resume=linearapprox]
+% Collection 4.10
+\rateditem{0} $\sqrt{3.98}$ using A\ref{da:linear-sqrt}.
+% Collection 4.86
+\rateditem{0} $\sqrt[3]{7.99}$ using A\ref{da:linear-cuberoot}.
+% Collection 4.92
+\rateditem{0} $\tan(\pi/4+0.02)$ using A\ref{da:linear-tan}.
+% Original worksheet A1
+\rateditem{0} $\sqrt{9.1}$.
+% Original worksheet A2
+\rateditem{0} $\sqrt[5]{31.9}$.
+% Original worksheet A5
+\rateditem{0} $e^{0.1}$.
+% Collection 4.50
+\rateditem{1} $1/\sqrt{25.1}$.
+% Original worksheet A4
+\rateditem{1} $\ln(e-0.1)$.
+% Original worksheet A3
+\rateditem{1} $\sin(\pi+0.1)$.
+% Collection 4.76
+\rateditem{1} $\arctan(1.03)$.
+% Collection 4.81
+\rateditem{1} $15^{3/4}$. Choose an integer $k$ with $k^4$ near $15$. Give your estimate as a mixed number.
+% Collection 4.48
+\rateditem{2} $1/(1+\sqrt{10})$. Is the actual value closer to $0.2$ or to $0.3$?
+\end{enumerate}
+\columnbreak
+\textbf{Differentials}\par
+Find $dy$. When $a$ and $dx$ are given, evaluate $dy$ at $x=a$.
+\begin{enumerate}[resume=linearapprox]
+% Collection 4.11 (differential)
+\rateditem{0} $y=\sqrt{x+3}$.
+% Collection 4.47
+\rateditem{0} $y=x^3$, $a=2$, $dx=0.01$.
+\rateditem{0} $y=x^{-3}$, $a=2$, $dx=0.01$.
+\end{enumerate}
+For the next four, also estimate $f(a+dx)$.
+\begin{enumerate}[resume=linearapprox]
+% Collection 4.45
+\rateditem{0} $f(x)=\sqrt[3]{x}$,\newline $a=8$, $dx=0.006$.
+% Collection 4.42
+\rateditem{0} $f(x)=\sqrt[4]{x}$,\newline $a=16$, $dx=0.0064$.
+% Collection 4.36
+\rateditem{1} $f(x)=1/\sqrt{x}$,\newline $a=4$, $dx=-0.0064$.
+% Collection 4.39
+\rateditem{1} $f(x)=1/\sqrt[3]{x}$,\newline $a=8$, $dx=-0.0096$.
+% General power formula for the preceding examples
+\rateditem{1} For $y=x^p$, express $dy$ at $x=a$ in terms of $p$, $a$, and $dx$.
 \end{enumerate}
 \end{multicols}
 
-
-
-
-
-
-
 \subsection{Evaluate limits using L’Hôpital’s rule.}
-Identify the initial form. Before each application of the rule, check that the quotient has form $0/0$ or $\infty/\infty$. For a two-sided limit, check both sides when their signs differ.
+Identify the initial form and justify each use of the rule. Give both one-sided limits if they differ.
 \begin{multicols}{3}
 \begin{enumerate}
 \rateditem{0} $\displaystyle\lim_{x\to\infty}\frac{4x^3-2x+3}{3x^3+8x+100}$
 \rateditem{0} $\displaystyle\lim_{x\to 0}\frac{x^2-2x}{4x^2}$
 % Collection 2.43
-\rateditem{1} $\displaystyle \lim_{x\to\pi/4}\frac{\cos^2x-\sin^2x}{\cos(2x)}$\newline Check with the double-angle identity.
+\rateditem{1} $\displaystyle \lim_{x\to\pi/4}\frac{\cos^2x-\sin^2x}{\cos(2x)}$\newline Also use a trig identity.
 \columnbreak
 % Collection 2.22e
 \rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{e^x}{x^2}$
-% Collection 2.22c
-\rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{\ln x}{\sqrt[3]{x}}$
+% Collection 2.22c and original logarithmic product
+\rateditem{1} $\displaystyle\lim_{x\to\infty}\frac{\ln x}{x^p}$, $p>0$. Use the result for $\dfrac{\ln x}{\sqrt[3]{x}}$ and $\dfrac{\ln(x^2)}{\sqrt{x}}$ as $x\to\infty$.
 \rateditem{1} $\displaystyle\lim_{x\to\infty}\frac{2^x+x^2}{e^x-\pi}$
 \columnbreak
 % Collection 2.47a
@@ -51,19 +113,18 @@ Identify the initial form. Before each application of the rule, check that the q
 \end{enumerate}
 \end{multicols}
 
-\subsection{Rewrite products, differences, and variable powers.}
-Find each limit. Turn an indeterminate product or difference into a quotient before applying L’Hôpital’s rule. For a variable power, take its logarithm first and justify the final exponentiation.
+\subsection{Rewrite products, differences, and variable powers for L’Hôpital’s rule.}
+Identify the initial form of each limit. Evaluate the limit and justify your answer.
 \begin{multicols}{3}
 \begin{enumerate}
 % Collection 2.22g
-\rateditem{1} $\displaystyle \lim_{x\to0^+}x\ln x$
-\rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{1}{\sqrt{x}}\ln\left(x^2\right)$
-\rateditem{1} $\displaystyle \lim_{x\to0^+}x\ln\left(\frac{x}{x+1}\right)$
+\rateditem{1} $\displaystyle\lim_{x\to0^+}x\ln x$
+\rateditem{1} $\displaystyle\lim_{x\to0^+}x\ln\!\left(\frac{x}{x+1}\right)$
 \rateditem{1} $\displaystyle\lim_{x\to\infty}2^{x}-x^{2}$
 % Collection 2.55c
-\rateditem{1} $\displaystyle \lim_{x\to\infty}x^{1/x}$
+\rateditem{1} $\displaystyle\lim_{x\to\infty}x^{1/x}$
 % Collection 2.46d
-\rateditem{1} $\displaystyle \lim_{x\to\infty}(x^2+1)^{1/x}$
+\rateditem{1} $\displaystyle\lim_{x\to\infty}(x^2+1)^{1/x}$
 % Collection 2.47d
 \rateditem{1} $\displaystyle \lim_{x\to0^+}x^{(x^{1/5})}$
 \rateditem{2} $\displaystyle\lim_{x\to \infty}\left(1 + \frac{4}{x}\right)^{x^2}$
@@ -75,76 +136,306 @@ Find each limit. Turn an indeterminate product or difference into a quotient bef
 \end{multicols}
 
 \subsection{Analyze substitutions, reciprocals, and powers with L’Hôpital’s rule.}
+Suppose $u$ and $v$ have continuous derivatives near $a$, with $u(a)=v(a)=0$. Assume the quotients in the hypotheses are defined for all $x\ne a$ sufficiently close to $a$.
 \begin{enumerate}
 % Collection 2.42
-    \rateditem{2} Let $u,v$ be continuously differentiable near $0$, with $u(0)=v(0)=0$, $v'(t)\ne0$ for all sufficiently small $t\ne0$, and $\lim_{t\to0}u'(t)/v'(t)=L\in\R$. Set $f(x)=u(1/x^2)$ and $g(x)=v(1/x^2)$. As $x\to+\infty$, identify the indeterminate form of $f/g$. Find $f'$ and $g'$, evaluate the limit of $f'/g'$, and prove that $f/g$ has the same limit.
+\rateditem{2} Let $a=0$ and suppose $u'(t)/v'(t)\to L\in\mathbb R$ as $t\to0$. Set $f(x)=u(1/x^2)$ and $g(x)=v(1/x^2)$. As $x\to+\infty$, identify the form of $f/g$. Find $f'$ and $g'$ and show that $f'/g'$ and $f/g$ both approach $L$.
 % Collection 2.40
-    \rateditem{2} Let $u,v$ be continuously differentiable near $a$, with $u(a)=v(a)=0$ and assume that $u/v$ and $u'/v'$ both tend to the same finite, nonzero limit $L$ as $x\to a$. Assume the quotients are defined for all sufficiently close $x\ne a$. Set $f=1/v$ and $g=1/u$. Identify the indeterminate form of $f/g$ by considering the magnitudes of $f$ and $g$. Express $f'$, $g'$, and $f'/g'$ in terms of $u,v$ and their derivatives. Find and compare the limits of $f/g$ and $f'/g'$.
+\rateditem{2} Suppose $u/v\to L$ and $u'/v'\to L$ as $x\to a$, with $L$ finite and nonzero. Set $f=1/v$ and $g=1/u$. Identify the form of $f/g$. Express $f'$, $g'$, and $f'/g'$ in terms of $u$, $v$, and their derivatives. Find the limits of $f/g$ and $f'/g'$.
 % Collection 2.41
-    \rateditem{3} Let $u,v$ be continuously differentiable near $a$, with $u(a)=v(a)=0$, $v(x)>0$ and $v'(x)\ne0$ for all sufficiently close $x\ne a$, and $\lim_{x\to a}u'(x)/v'(x)=L\in\R$. Set $h(x)=e^{1/v(x)}$ for $x\ne a$. Express $u/v$ as the logarithm of $h^u$ and identify the indeterminate form of $h^u$. When $L\ne0$, prove $\displaystyle\lim_{x\to a}-\frac{h'(x)/h(x)}{u'(x)/u(x)^2}=L$. For every finite $L$, including zero, prove $\lim_{x\to a}h(x)^{u(x)}=e^L$.
+\rateditem{3} Suppose $v(x)>0$ for $x\ne a$ near $a$ and $u'/v'\to L\in\mathbb R$ as $x\to a$. Set $h=e^{1/v}$. Write $u/v$ as the logarithm of $h^u$ and identify the form of $h^u$. For $L\ne0$, prove $\displaystyle\lim_{x\to a}-\frac{h'/h}{u'/u^2}=L$. For every $L$, including zero, prove $\lim_{x\to a}h^u=e^L$.
 \end{enumerate}
 
-\subsection{Kinematics}
+\subsection{Kinematics.}
+For each position formula, find the velocity and acceleration as functions of time. Include units when they are given.
 \begin{enumerate}
-\item What is the difference between speed and velocity?
-\item If the displacement from the origin of a particle after time $t$ is given by $d(t)=3\cos^2(t) + 4^t$, write the formula for the function of the particles velocity and acceleration.
-\item A ball is thrown up into the air. Its height after $t$ seconds is given by $h(t)=-2t^2+10t$. (a) how high is the ball after 2 seconds? (b) What is its average velocity during the first two seconds? (c) How fast is the bullet traveling after 2 seconds? (d) What is the acceleration of the bullet at 2 seconds?
+% Original worksheet E1
+\rateditem{0} How do speed and velocity differ? Can two objects have the same speed and different velocities?
+% Collection 4.8
+\rateditem{0} A particle's position after $t$ seconds is $s(t)=2t^3-5t^2+3t+4$ centimeters. What is its acceleration after two seconds?
+% Collection 4.9
+\rateditem{0} An object on a spring is released from rest 4 cm beyond its resting position. Its position after $t$ seconds is $s(t)=4\cos t$ centimeters.
+% Original worksheet E3
+\rateditem{0} A ball is thrown upward. Its height after $t$ seconds is $h(t)=-2t^2+10t$ meters. Find its height, speed, and acceleration at $t=2$. What is its average velocity over the first two seconds?
+% Collection 4.5
+\rateditem{1} A ball is dropped from the CN Tower, 450 m above the ground. Its downward displacement after $t$ seconds is $s(t)=4.9t^2$ meters. Find its velocity after 5 seconds and its speed at impact.
+% Original worksheet E2
+\rateditem{1} A particle's displacement from the origin after time $t$ is $s(t)=3\cos^2t+4^t$.
+% Collection 4.77
+\rateditem{1} A particle's position after $t\ge0$ seconds is $s(t)=t^3-4.5t^2-7t$ meters. When is its velocity $5$ m/s? When is its acceleration zero? Describe what happens to its velocity and speed as it passes that time.
+% Collection 4.83
+\rateditem{1} The table gives the distance a runner has covered since the start of a race.
+\[
+\begin{array}{l|rrrrrrr}
+\text{Time (s)} &0&0.5&1&1.5&2&2.5&3\\
+\text{Distance (m)} &0&2.1&5.2&8.0&12.1&16.4&20.8
+\end{array}
+\]
+Find the average speed from $1$ to $1.5$ seconds and from $1.5$ to $2$ seconds. Estimate the instantaneous speed at $1.5$ seconds and explain how the data support your estimate.
+% Collection 4.21
+\rateditem{2} An object's position $s(t)$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Write its average velocity over $[a,b]$. Why must it have that same instantaneous velocity at some time $c$ between $a$ and $b$? State the theorem and illustrate your answer with a secant and a tangent on a position graph.
 \end{enumerate}
 
-\subsection{Related Rates}
-
+\subsection{Related rates.}
+Give the rate requested in each problem, with units when applicable.
 \begin{enumerate}
-\item For all positive values of $c$, the parabola $f(x)=x^2+2x-c$ has one positive root. Find the rate at which this root is changing with respect to the rate at which $c$ is changing.
-\item Two ships start at the same port depart at the same time. One travels North at a rate of 30 m/s and the other travels East at a rate of 40 m/s. How fast is the distance between the two ships changing after 10 minutes?
-\item I have a cylindrical vat of water 3 ft in diameter, and a hose that fills it up at a rate of 4 ft$^3$/min. It also leaks $\frac{1}{2}$ ft$^3$ every minute. If the vat is initially empty, how fast is the height of the water changing after 10 min?
-\item When I look at a tree in the distance, it looks small, but as I walk closer, the tree appears to be growing. I start 100 m away from the tree and hold my arm (0.5 m long) out with ruler in my hand and the tree reaches the 10 cm mark. I then start walking towards the tree at $1.5$ m/s. How fast is the observed height of the tree changing after 10 seconds? How about when I am 50 m from the tree?
-\item Sand is falling out of a pipe at a rate of 4 m$^3$/s, forming a conical pile. Due to the crystalline structure of the sand, the radius of the pile is always twice the height. How fast is the height of the sand pile changing when the height is 10 m?
-\item A 10 ft ladder is leaning against a wall but the ground is slippery and it starts to slide. After time $t$, the bottom end of the ladder is $x(t)=2t^2 + 5$ ft away from the wall. How fast is the height of the top of the ladder changing when the bottom of the ladder is 7 feet from the wall? How fast is the area under the ladder changing at the same time?
-\item A hot air balloon is taking off 80 m away from me and is rising at 7 m/s. As it does, I adjust my head's angle to keep looking at it. How fast is this angle changing when the balloon is 70 m high?
+% Collection 4.12
+\rateditem{0} A rectangle's length increases at $8$ cm/s and its width increases at $3$ cm/s. How fast is its area increasing when it is $20$ cm long and $10$ cm wide?
+% Collection 4.13
+\rateditem{0} A spherical balloon gains volume at $100$ cm$^3$/s. How fast is its radius increasing when its diameter is $50$ cm?
+% Original F3
+\rateditem{0} An empty cylindrical vat has diameter $3$ ft. Water flows in at $4$ ft$^3$/min and leaks out at $1/2$ ft$^3$/min. How fast is the water level rising after $10$ minutes?
+% Collection 4.71
+\rateditem{1} A cube has volume $8$ in$^3$ when its surface area is increasing at $2$ in$^2$/min. How fast is its volume increasing?
+% Collection 4.78(b)
+\rateditem{1} Gravel accumulates at $30$ ft$^3$/min in a conical pile whose diameter always equals its height. How fast is the height increasing when the pile is $10$ ft tall?
+% Collection 4.15
+\rateditem{1} An inverted conical tank is $4$ m deep and has radius $2$ m at the top. Water flows in at $2$ m$^3$/min. How fast is the water level rising when the water is $3$ m deep?
+% Collection 4.78(c)
+\rateditem{1} Two sides of a triangle are fixed at $4$ m and $5$ m. The angle between them increases at $0.06$ rad/s. How fast is the area changing when that angle is $\pi/3$?
+% Original F2 and Collection 4.16
+\rateditem{1} Two objects travel on perpendicular paths. Express the rate of change of their separation in terms of their distances from the intersection and their rates of motion. Use the same relation in both cases.
+\begin{enumerate}[label=(\alph*)]
+\item Two ships leave the same port at the same time. One heads north at $30$ m/s and the other east at $40$ m/s. How fast are they moving apart after $10$ minutes?
+\item Two cars approach an intersection. The westbound car is $0.3$ mi away and travels at $50$ mph. The northbound car is $0.4$ mi away and travels at $60$ mph. How fast is their separation decreasing?
 \end{enumerate}
-
-
-
-\subsection{For each of the following functions, find (a) the intervals on which they are increasing/decreasing, (b) the intervals on which they are concave up/down, (c) the coordinates of any local/global maxima or minima, (d) points of inflection. Then sketch the graph.}
-\begin{multicols}{2}
-\begin{enumerate}
-\item $f(x)=2x^2+3x$
-\item $f(x)=x^3+17x^2+2$
-\item $f(x)=\sin(x) - \cos(x)$ on $[-2\pi,2\pi]$
-\item $f(x)=e^{\cos(x)}$
+% Collection 4.68
+\rateditem{1} A particle moves to the right along $y=3$, with distances measured in meters. When it is $5$ m from the origin, its distance from the origin is increasing at $8$ m/s. How fast is the particle moving?
+% Collection 4.14 and original F6
+\rateditem{1} A $10$-ft ladder leans against a vertical wall. Its foot slides away from the wall. In each case, how fast are the height of the ladder's top and the area of the triangle beneath the ladder changing?
+\begin{enumerate}[label=(\alph*)]
+\item The foot moves at $1$ ft/s and is $6$ ft from the wall.
+\item The foot is $2t^2+5$ ft from the wall after $t\ge0$ seconds. Consider the instant when this distance is $7$ ft.
 \end{enumerate}
-\end{multicols}
-
-\subsection{Optimization}
-
-\begin{enumerate}
-\item A rectangle has its base on the $x$-axis and its top two vertices lie on the parabola given by $f(x)=16-x^2$. What is the maximum area of this rectangle?
-\item A movie company is trying to decide how many explosions they should put in their movie. The producers will allow anywhere between 0 and 100. The cost for $x$ explosions is $10+\sqrt{x}$ thousand dollars. Market research suggests that $x$ explosions will bring in $12+10\arctan(\sqrt{x})$ thousand dollars at the box office. How many explosions should the movie company use to maximize profits?
-\item We want to construct a box with no lid. What is the most volumetric box I can obtain with only 10 ft$^2$ of material if I insist the base of the box is a square?
-\item I want to make a cylindrical metal can that holds 1 Liter (1000 cm$^3$) of water. What are the proportions of the can that will minimize the amount of metal I need to use?
-\item The determinant of the matrix $\begin{pmatrix}a & b \\ c & d\end{pmatrix}$ is the quantity $D=ad-bc$. What is the largest possible determinant if both rows and both columns sum to 1, and all the entries are non-negative?
-\item If a clock's minute hand is twice as long as its hour hand, what time between 1 and 2 o'clock are the tips of the hands the furthest from each other? When are they closest?
-\item A rectangular grass field is 100m long in the North-South direction and 50m in the other. There is a sidewalk along its western side. You are standing on the South-West corner of the park and want to go to the North-East corner. You can walk 1m/s on the grass and 3m/s on the sidewalk. How far should you walk on the sidewalk before cutting across the field to minimize your travel time?
+% Collection 4.88 and original F7
+\rateditem{1} A camera tracks an object rising straight up. In each case, find the rate at which the camera's angle of elevation increases, in radians per second.
+\begin{enumerate}[label=(\alph*)]
+\item A balloon rises at $7$ m/s from a point $80$ m from the camera. Its height is $70$ m.
+\item A rocket rises from a launch pad $600$ m from the camera. At height $600$ m its speed is $100$ m/s.
 \end{enumerate}
-
-
-
-
-
+% Collection 4.11 (circle)
+\rateditem{1} A particle follows $x^2+y^2=25$. When $y=4$, its vertical velocity is $dy/dt=6$. Find $dx/dt$ at each of the two possible positions.
+% Collection 4.38, 4.35, 4.41, 4.44
+\rateditem{1} A particle moves along $Ax^2+Bxy+Cy^2=K$, with distances in meters and time in seconds. Find a formula for $dy/dt$ in terms of $dx/dt$. Use it to give the exact vertical velocity in each case.
+\par\nobreak\smallskip\nobreak
+\begin{tabular}{@{}lrrrrcr@{}}
+ & $A$ & $B$ & $C$ & $K$ & Position & $dx/dt$\\
+(a) & 2 & 1 & 1 & 8 & $(1,2)$ & $-7$\\
+(b) & 2 & 3 & 2 & 29 & $(1,3)$ & $-4$\\
+(c) & 4 & 3 & 1 & 14 & $(1,2)$ & $-5$\\
+(d) & 4 & 3 & 2 & 18 & $(1,2)$ & $-7$
+\end{tabular}
+% Original F1
+\rateditem{1} Let $c>0$ vary with time. If $r$ is the positive root of $x^2+2x-c=0$, express $dr/dt$ in terms of $c$ and $dc/dt$.
+% Collection 4.51
+\rateditem{1} A $1.70$-m-tall instructor walks away from a $3$-m streetlamp at $5.2$ km/h. How fast is the tip of the instructor's shadow moving along the level ground?
+% Original F4
+\rateditem{2} You hold a vertical ruler $0.5$ m in front of your eyes. From $100$ m away, a tree appears $10$ cm tall on the ruler. You walk straight toward it at $1.5$ m/s, holding the ruler the same distance from your eyes. How fast is the tree's apparent height on the ruler increasing after $10$ s? When you are $50$ m from the tree?
+% Collection 4.78(a)
+\rateditem{2} One walker leaves $P$ heading north at $4$ ft/s. Five minutes later a second walker starts $500$ ft east of $P$ and heads south at $5$ ft/s. How fast are they moving apart $15$ minutes after the second walker starts?
+% Collection 4.82
+\rateditem{2} A particle follows $xy=1$, with coordinates measured in centimeters. At $(\sqrt{3}/2,2/\sqrt{3})$, its $y$-coordinate increases at $2$ cm/s. How fast are its $x$-coordinate and its distance from the origin changing?
+% Collection 4.80
+\rateditem{2} A straight slide starts $6$ ft above a plaque and ends on level ground $8$ ft horizontally from the plaque. A child moves down the slide at $1/2$ ft/s. Draw a labeled diagram. At the halfway point, what is the exact rate at which the child's distance from the plaque is increasing?
+% Collection 4.52
+\rateditem{2} A $7$-m plank initially rests with its foot on the ground and its midpoint on top of a $3$-m fence. Its foot slides away from the fence while the plank stays in contact with the fence top. When the foot is $4$ m from the fence, the upper end is descending at $0.3$ m/s. How fast is the foot sliding?
+% Collection 4.2
+\rateditem{2} Two ladders lean against opposite parallel walls. Their feet slide together along the floor, always touching. At one instant the feet are $x_0$ and $z_0$ from their respective walls, and the tops are at heights $y_0$ and $w_0$. If the first top descends at speed $r$, how fast is the second top rising?
+% Collection 4.53
+\rateditem{3} Two ceiling hooks are $21$ cm apart. A weight slides along a $27$-cm wire hung between them. Both segments stay taut in the vertical plane through the hooks. When the weight is $10$ cm from the first hook, its distance from that hook increases at $1$ cm/s. How fast is it approaching the second hook? How far below the ceiling is it, and how fast is that distance changing?
+% Collection 4.54
+\rateditem{3} A car travels at $10$ km/h along a semicircular driveway of radius $10$ m. The driveway is tangent to a hotel's front wall at the entrance. The car approaches the entrance with its headlights aimed along the tangent to the driveway. How fast does the spot of light move along the wall when the radii to the car and the entrance form an angle of $\pi/3$?
+% Collection 4.1
+\rateditem{3} A melting conical icicle keeps a constant ratio of slant height $s$ to radius $r$. Its volume decreases at a rate proportional to its lateral surface area, so $dV/dt=-c\pi rs$ for a constant $c>0$. After $3$ hours, half its original volume remains. How much longer does it take to melt completely?
+\end{enumerate}
 
 \newpage
+\subsection{Critical points and extrema.}
+Identify the local and absolute extrema of each function on the stated interval or its natural domain. For functions given by a formula, sketch the graph and identify its critical points. Include endpoint values when comparing candidates for absolute extrema.
+{\setlength{\columnsep}{24pt}\begin{multicols}{2}
+\begin{enumerate}
+% Collection 4.17
+\rateditem{0} Give the domain of each graph. Write each extreme value in function notation and identify endpoint extrema separately.
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/applications-extrema}}
+% Collection 4.79(a)
+\rateditem{0} $f(x)=12+4x-x^2$ on $[0,5]$
+% Collection 4.18 (cubic and absolute value)
+\rateditem{1} $f(x)=x^3$ and $f(x)=|x|$. At $x=0$, must a zero derivative give a local extremum? Must a local extremum have a zero derivative? Use these graphs to explain.
+% Collection 4.23
+\rateditem{1} $f(x)=x^4-4x^3$. At which critical points does the second derivative test decide whether there is a local extremum?
+% Collection 4.20
+\rateditem{1} $f(x)=x-2\sin x$ on $[0,2\pi]$. Give the absolute extreme values to three decimal places.
+% Collection 4.79(c)
+\rateditem{1} $f(x)=xe^{-x^2/8}$ on $[-1,4]$
+% Collection 4.79(b)
+\rateditem{2} $f(x)=x\sqrt{4-x^2}$ on $[-1,2]$
+\end{enumerate}
+\end{multicols}}
 
+\subsection{Sketch a function from its derivatives.}
+Use the given derivative information to draw a possible graph of $f$.
+{\setlength{\columnsep}{24pt}\begin{multicols}{2}
+\begin{enumerate}
+% Collection 4.84(a)
+\rateditem{1} On $(-1,1)$, use a separate graph for each case. (a) $f'>0$, $f''>0$, (b) $f'>0$, $f''<0$, (c) $f'>0$, $f''=0$, and (d) $f'=0$.
+% Collection 4.6
+\rateditem{1} The curve below is $f'$. Use the same horizontal scale for $f$. Mark the intervals of increase, decrease, and concavity of $f$ and its local extrema and inflection points.
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/applications-derivative-bowl}}
+% Collection 4.26
+\rateditem{2} The curve below is $f'$ for $x\ge0$. Assume $f'$ keeps rising to the right and $f(0)=0$. Give the intervals of increase, decrease, and concavity of $f$, the locations of its local extrema, and the $x$-coordinates of its inflection points.
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/applications-derivative-turns}}
+% Collection 4.85
+\rateditem{2} Find $g'(x)$ for $g(x)=x/(x^2+1)$. Given $f'=g$ and $f(0)=0$, label the extrema and inflection points of $f$.
+% Collection 4.75
+\rateditem{2} $f'(0)=f'(2)=f'(4)=0$. The derivative is positive for $x<0$ and $2<x<4$, and negative for $0<x<2$ and $x>4$. The graph of $f$ is concave up on $(1,3)$ and concave down for $x<1$ and $x>3$.
+% Collection 4.7
+\rateditem{2} $f'>0$ for $x<1$ and $f'<0$ for $x>1$. Also $f''>0$ for $x<-2$ and $x>2$, and $f''<0$ for $-2<x<2$. The horizontal asymptotes are $y=-2$ as $x\to-\infty$ and $y=0$ as $x\to\infty$.
+% Collection 4.84(b)
+\rateditem{3} $f$ is odd, and $f(x)\to1$ as $x\to-\infty$. Its derivative is negative for $|x|<2$ and positive for $|x|>2$, with $f'(-2)=0$. Its graph is concave up for $x<-3$ and concave down for $-3<x<0$.
+\end{enumerate}
+\end{multicols}}
 
+\subsection{Curve sketching.}
+Sketch each function on the stated interval or its natural domain. Give its domain, symmetry, and end behavior. For logarithmic functions, describe what happens as $x$ approaches each excluded input. For periodic functions, give the period and show a full period unless an interval is specified. Find intervals of increase, decrease, and concavity, giving exact endpoints for rational functions. Label extrema, inflection points, and asymptotes. Classify any discontinuities.
+{\setlength{\columnsep}{24pt}\begin{multicols}{2}
+\begin{enumerate}
+% Collection 4.18 (quadratic), 4.61(a)
+\rateditem{0} $f(x)=x^2$ and $f(x)=x^2-4$
+% Existing worksheet G1
+\rateditem{0} $f(x)=2x^2+3x$
+% Existing worksheet G2
+\rateditem{1} $f(x)=x^3+17x^2+2$
+% Collection 4.46(a), 4.69
+\rateditem{1} $f(x)=x^3-x$ and $g(x)=2x^3-6x$ on the same axes. Compare their turning and inflection points. Find the absolute extrema of $g$ on $[-2,3]$.
+% Collection 4.46(b), 4.72(a)
+\rateditem{1} $f(x)=x^4-2x^2$ and $g(x)=2+2x^2-x^4=2-f(x)$. How do the coordinates of the extrema and inflection points change from $f$ to $g$?
+% Collection 4.22, 4.19
+\rateditem{1} $f(x)=3x^4-4x^3-12x^2+5$. Find the extrema of its translate $g(x)=f(x-1)=3x^4-16x^3+18x^2$ on $[-1,4]$. Include the endpoint values.
+% Collection 4.24
+\rateditem{1} $f(x)=3x^{2/3}$
+% Collection 4.61(f)
+\rateditem{1} $f(x)=\sin x\cos x$
+% Existing worksheet G3
+\rateditem{1} $f(x)=\sin x-\cos x$ on $[-2\pi,2\pi]$
+% Collection 4.61(g)
+\rateditem{1} $f(x)=e^{-x^2/2}$
+% Collection 4.46(h)
+\rateditem{2} $f(x)=\sqrt{1+x^{-2}}$.
+% Collection 4.61(b)
+\rateditem{2} $f(x)=1/(x^2-4)$
+% Collection 4.72(b)
+\rateditem{2} $f(x)=x^2/(x^2-1)$
+% Collection 4.93
+\rateditem{2} $f(x)=(x^2+1)/(x^2-1)$
+% Collection 4.61(c)
+\rateditem{2} $\displaystyle f(x)=\frac{1}{x+1}-2+\frac{1}{x-1}$
+% Collection 4.34
+\rateditem{2} $f(x)=12/x-1/x^3$.
+% Collection 4.43
+\rateditem{2} $f(x)=4/x-3/x^3$.
+% Collection 4.37
+\rateditem{2} $f(x)=25/x^2-18/x^4$.
+% Collection 4.40
+\rateditem{2} $f(x)=3/x^3-20/x^5$.
+% Collection 4.46(k)
+\rateditem{2} $g(x)=e^{2\cos(x)/3}$
+% Collection 4.25
+\rateditem{2} $f(x)=\sqrt{x}\,e^{-x}$
+% Collection 4.61(i)
+\rateditem{2} $f(x)=e^x/(1+e^x)$
+% Collection 4.46(c), 4.46(d), 4.46(e)
+\rateditem{2} $f(x)=e^x/x^n$ for $n=1,2,3$.
+% Collection 4.61(j)
+\rateditem{2} $f(x)=e^{-1/x^2}$
+% Collection 4.46(f)
+\rateditem{2} $f(x)=\ln(x^2)/x$.
+% Collection 4.46(g)
+\rateditem{2} $f(x)=\ln(x^2)/x^2$
+% Collection 4.66
+\rateditem{2} $f(x)=\ln(e x^2)/x$
+% Collection 4.61(h)
+\rateditem{2} $\displaystyle f(x)=\ln\!\left(\frac{(x+1)^2}{(x-1)^2}\right)$
+% Collection 4.87
+\rateditem{3} $\displaystyle f(x)=\frac{x^2}{x^3+4}$. Give both one-sided limits at the excluded input. Show that an inflection point lies between $x=0$ and $x=1$.
+% Collection 4.46(l)
+\rateditem{3} $f(x)=\cos u$ on $[-d,d]$, where $u=a-x^2$, $a=(1+\pi)/4$, and $d=\sqrt{1+5\pi}/2$. Give the coordinates of the inflection points to three decimal places.
+% Collection 4.46(i)
+\rateditem{3} $f(x)=u^e-u$, where $u=e^{x/(e-1)}$.
+% Collection 4.46(j)
+\rateditem{3} $f(x)=(e^u+e^{-u})/2$, where $u=bx^2-a$, $a=e/(e+1)$, and $b=2/(e^2-1)$.
+\end{enumerate}
+\end{multicols}}
 
-% \subsection*{Answers (in no particular order)}
+\subsection{Optimization}
+Find and justify each optimum. If a bound can only be approached, explain why.
+\begin{enumerate}
+% Collection 4.27(a)
+\rateditem{0} A rectangle has perimeter $100$ m. Find the dimensions that give the greatest area.
+% Collection 4.27(b)
+\rateditem{0} Two positive numbers have product $100$. Which pair has the smallest sum?
+% Collection 4.31 and original worksheet H1
+\rateditem{1} A rectangle has its base on the $x$-axis and its upper corners on $y=c-x^2$, where $c>0$. Find its dimensions and maximum area in terms of $c$. Give the values for $c=8$ and $c=16$.
+% Collection 4.28
+\rateditem{1} Cut equal squares from the four corners of a $3$ ft by $3$ ft sheet of cardboard and fold up the sides to make an open box. Find the maximum volume and the side length of the cutout squares that gives it.
+% Original worksheet H3
+\rateditem{1} An open box with a square base is made from $10$ ft$^2$ of material. Find its maximum volume and the dimensions that give it.
+% Collection 4.29 and original worksheet H4
+\rateditem{1} A closed cylindrical can must hold $1000$ cm$^3$. Find the radius and height that use the least material. What is the ratio of height to radius?
+% Collection 4.30
+\rateditem{1} A window consists of a rectangle topped by a semicircle whose diameter equals the rectangle's width. The window's outer perimeter is $30$ ft. What width and rectangular height give the greatest window area?
+% Original worksheet H5
+\rateditem{1} Each row and each column of the matrix $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ sums to $1$, and all entries are nonnegative. What is the largest possible value of its determinant $ad-bc$? Which matrix attains it?
+% Original worksheet H2
+\rateditem{1} A film can have anywhere from $0$ to $100$ explosions. With $x$ explosions, the cost is $10+\sqrt{x}$ and the expected revenue is $12+10\arctan(\sqrt{x})$, both in thousands of dollars. How many explosions maximize the expected profit?
+% Collection 4.70
+\rateditem{1} A right triangle has a hypotenuse of length $1$ m. Find its largest possible area and the leg lengths that give this area.
+% Collection 4.56
+\rateditem{1} What is the greatest fraction of a circle's area that an inscribed rectangle can cover? Identify the rectangle that attains it.
+% Collection 4.90
+\rateditem{1} A rectangle has all four vertices on the ellipse $x^2/4+y^2=1$ and sides parallel to the coordinate axes. Find its dimensions and maximum area.
+% Collection 4.67
+\rateditem{2} A point $P$ lies on the unit circle in the first quadrant. Reflect $P$ across the $y$-axis to get $Q$. For the quadrilateral with consecutive vertices $(1,0),P,Q,(-1,0)$, find the maximum area and the coordinates of $P$ that give it.
+% Collection 4.73 and 4.55
+\rateditem{2} Which isosceles triangle inscribed in a unit circle has the largest area? Could any other inscribed triangle have a larger area? Find the greatest fraction of the circle covered by an inscribed triangle.
+% Collection 4.64
+\rateditem{2} Cut one square from a corner of a $10$ ft by $10$ ft metal sheet. Fold the two rectangular flaps down from the remaining square to make a box with a square top. Two walls and the floor of a room complete the box. Find the cut size that maximizes its volume and the resulting volume.
+% Collection 4.59 and 4.60
+\rateditem{2} A right circular cylinder is inscribed in a sphere. What is the greatest fraction of the sphere's volume it can occupy? Find the cylinder's dimensions in terms of the sphere's radius. How small can the fraction become? Is its greatest lower bound attained by a cylinder of positive radius and height?
+% Collection 4.65
+\rateditem{2} A solid hemisphere of radius $r$ rests flat side down. An upright box with a square base fits inside, with its base on the hemisphere's flat face. Find the largest possible box volume and the ratio of its height to its base edge length.
+% Collection 4.58
+\rateditem{2} A right circular cone is inscribed in a sphere of radius $R$. Find the cone's dimensions at maximum volume. What fraction of the sphere's volume does it occupy?
+% Collection 4.63
+\rateditem{2} A right circular cone has fixed lateral area $A=\pi r s$, where $r$ is its base radius and $s$ its slant height. Find its greatest possible volume and the corresponding ratio of radius to height.
+% Original worksheet H7
+\rateditem{2} A field measures $100$ m north to south and $50$ m east to west. From the southwest corner, you can walk north on a sidewalk at $3$ m/s, then cross the grass at $1$ m/s to the northeast corner. How far should you follow the sidewalk to minimize your travel time?
+% Original worksheet H6
+\rateditem{2} On a clock, the minute hand is twice as long as the hour hand. Between 1:00 and 2:00, when are their tips farthest apart? When are they closest?
+% Collection 4.62
+\rateditem{3} Two squares share a center. The first has diagonal length $2$ and is rotated $45^\circ$ relative to the second. The side length $s$ of the second square can vary as long as their boundaries meet. What is the greatest possible area inside exactly one square (shaded below), and what value of $s$ gives that area?
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/applications-rotated-squares}}
+% Collection 4.3 and 4.4
+\rateditem{3} An open trough has two identical isosceles triangular ends and two rectangular sides. Let $w$ be the open width of an end, $s$ its sloping edge length, and $L$ the trough length.
+\begin{enumerate}[label=(\alph*)]
+\item The total area of the four panels is fixed. Find $w/s$ and $L/s$ for the trough of greatest volume.
+\item Now fix the volume. Find the same two ratios for the trough that uses the least material. Compare them with your ratios from (a).
+\end{enumerate}
+% Collection 4.57
+\rateditem{3} A tower consists of $n\ge2$ upward-facing hemispherical domes on the same vertical axis. The lowest dome has radius $R$ and its rim rests on the ground. The horizontal rim of each higher dome lies on the curved surface of the dome below it. Give the maximum height as a multiple of $R$ for every integer $n\ge2$.
+\end{enumerate}
 
-% \begin{itemize}
-% \item increasing: $x>\frac{-3}{4}$, decreasing: $x<\frac{-3}{4}$, concave up: all of $\R$, concave down: nowhere
-% \item increasing: $x>0$ and $x<\frac{-3}{4}$, decreasing: $\frac{-3}{4}<x<0$, concave up: $x>\frac{-17}{3}$, concave down: $x<\frac{-17}{3}$
-% \end{itemize}
-
-
-
-
+\subsection{Newton’s method.}
+\begin{enumerate}
+% Collection 4.74
+\rateditem{0} For $x^3+2x-4=0$, start with $x_1=1$ and find $x_2$.
+% Collection 4.91
+\rateditem{1} For $\ln x+10=x^2$, write the next approximation $x_2$ in terms of a starting value $x_1>0$ for which the step is defined.
+% Collection 4.33(a)
+\rateditem{1} Write the Newton update for approximating $\sqrt[6]{2}$. Starting with $x_1=1$, find the root to eight decimal places.
+% Collection 4.33(b)
+\rateditem{1} Write the Newton update for solving $\cos x=x$. Starting with $x_1=1$, find the solution to six decimal places.
+% Collection 4.32
+\rateditem{2} At a current estimate $x_n$, write the tangent line to $y=f(x)$. Use its $x$-intercept to derive the formula for $x_{n+1}$. For $f(x)=x^3-2x-5$, start with $x_1=2$. Give the tangent lines for the first two steps and find $x_3$ to four decimal places.
+\end{enumerate}
 
 \end{document}

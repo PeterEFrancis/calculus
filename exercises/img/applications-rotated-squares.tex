@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.6cm,y=1.6cm]
+  \def\halfside{0.65}
+  \def\diamond{(-1,0) -- (0,1) -- (1,0) -- (0,-1) -- cycle}
+  \def\squarepath{(-\halfside,-\halfside) rectangle (\halfside,\halfside)}
+  \path[fill=worksheetteal!22,even odd rule] \diamond \squarepath;
+  \draw[worksheet curve] \diamond;
+  \draw[worksheet curve,draw=worksheetink] \squarepath;
+
+  \draw[worksheetmuted,{Stealth[length=3pt]}-{Stealth[length=3pt]},thin,
+        shorten <=1pt,shorten >=1pt]
+    (-1,0) -- (1,0) node[midway,fill=white,inner sep=1pt] {$2$};
+  \foreach \y in {-\halfside,\halfside}
+    \draw[worksheetmuted,thin] (\halfside,\y) -- (1.18,\y);
+  \draw[worksheetmuted,{Stealth[length=3pt]}-{Stealth[length=3pt]},thin]
+    (1.12,-\halfside) -- (1.12,\halfside) node[midway,right] {$s$};
+
+  \begin{scope}[shift={({\halfside-1},\halfside)}]
+    \draw[worksheetmuted,thin] (0.20,0) arc[start angle=0,end angle=45,radius=0.20];
+    \node[font=\scriptsize,inner sep=0pt] at (20:0.42) {$45^\circ$};
+  \end{scope}
+\end{tikzpicture}

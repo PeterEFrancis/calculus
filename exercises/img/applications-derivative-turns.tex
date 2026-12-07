@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.43cm,y=.36cm]
+  \draw[step=1,draw=worksheetrule!55,line width=.25pt] (0,-3) grid (9,4);
+  \draw[worksheet axis] (0,0) -- (9.5,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-3) -- (0,4.35);
+  \foreach \x in {1,...,8}
+    \draw[worksheet axis,-] (\x,.08) -- (\x,-.08) node[below,font=\scriptsize,inner sep=1.2pt,fill=white] {$\x$};
+  \foreach \y in {-2,2,4}
+    \node[left,font=\scriptsize,inner sep=2pt] at (0,\y) {$\y$};
+  \draw[worksheet curve,-{Stealth[length=3.5pt]}] (0,-2.5)
+    .. controls (.63,-1.03) and (.76,-.72) .. (1,0)
+    .. controls (1.38,1.07) and (1.70,2.52) .. (2,2.52)
+    .. controls (2.27,2.52) and (2.54,1.20) .. (3,1.20)
+    .. controls (3.55,1.20) and (4.49,3.02) .. (5,3.02)
+    .. controls (5.56,3.02) and (5.72,1.02) .. (6,0)
+    .. controls (6.23,-.84) and (6.60,-1.5) .. (7,-1.5)
+    .. controls (7.36,-1.5) and (7.67,-.73) .. (8,0)
+    .. controls (8.41,.93) and (8.69,1.84) .. (9,2.50);
+  \node[above] at (5,3.02) {$f'$};
+\end{tikzpicture}
