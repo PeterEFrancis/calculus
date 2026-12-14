@@ -43,9 +43,30 @@
   leftmargin=22pt,labelwidth=20pt,labelsep=8pt,itemindent=0pt,
   topsep=3pt,itemsep=8pt,parsep=0pt,partopsep=0pt}
 \setlist[enumerate,2]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.7em}
+\newcommand{\worksheetstar}{\ensuremath{\scriptscriptstyle\bigstar}}
+\newcommand{\starpoint}[2]{\put(#1,#2){\makebox(0,0){\worksheetstar}}}
+% Plot the larger ratings in points, without affecting line spacing.
+\newcommand{\ratingstars}[1]{%
+  \setlength{\unitlength}{1pt}%
+  \ifcase#1\relax
+  \or\raisebox{.22ex}{\worksheetstar}%
+  \or\raisebox{.22ex}{\worksheetstar\worksheetstar}%
+  \or\begin{picture}(10.7,0)
+    \starpoint{5.35}{5.6}\starpoint{2.7}{1}\starpoint{8}{1}
+  \end{picture}%
+  \or\begin{picture}(10.7,0)
+    \starpoint{2.7}{5.9}\starpoint{8}{5.9}
+    \starpoint{2.7}{.65}\starpoint{8}{.65}
+  \end{picture}%
+  \or\begin{picture}(13,0)
+    \starpoint{6.5}{6.9}
+    \starpoint{2.65}{4.1}\starpoint{10.35}{4.1}
+    \starpoint{4.12}{-.43}\starpoint{8.88}{-.43}
+  \end{picture}%
+  \fi
+}
 \newcommand{\ratedlabel}[2]{%
-  \llap{\raisebox{.12ex}{\ensuremath{\scriptstyle
-    \ifcase#1\relax\or\bigstar\or\bigstar\bigstar\or\bigstar\bigstar\bigstar\fi}}\hspace{.18em}}#2%
+  \llap{\ratingstars{#1}\hspace{.18em}}#2%
 }
 % Decorate the label while \item advances the active enumerate counter.
 \newcommand{\rateditem}[1]{%

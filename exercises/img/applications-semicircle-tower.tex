@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.85cm,y=1.85cm]
+  \def\topRadius{0.8}
+  \pgfmathsetmacro{\topBase}{sqrt(1-\topRadius^2)}
+  \pgfmathsetmacro{\towerHeight}{\topBase+\topRadius}
+
+  \draw[worksheet guide] (0,0) -- (0,\towerHeight);
+  \foreach \r/\base in {1/0,\topRadius/\topBase}{
+    \draw[worksheet curve] (\r,\base) arc[start angle=0,end angle=180,radius=\r];
+    \draw[worksheetink,thin] (-\r,\base) -- (\r,\base);
+  }
+  \foreach \side in {-1,1}{
+    \fill[worksheetteal] ({\side*\topRadius},\topBase) circle[radius=1.75pt];
+  }
+  \fill[worksheetink] (0,0) circle[radius=1pt];
+  \node[above] at (0.5,0) {$R$};
+  \draw[worksheetmuted,thin] (1,0) -- (1.28,0) (0,\towerHeight) -- (1.28,\towerHeight);
+  \draw[worksheetmuted,thin,{Stealth[length=3pt]}-{Stealth[length=3pt]}]
+    (1.2,0) -- (1.2,\towerHeight) node[midway,right] {height};
+\end{tikzpicture}

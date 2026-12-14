@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  % All three sides are tangent to the unit circle centered at (0,1).
+  \draw[worksheet curve,draw=worksheetink] (-2,0) -- (2,0) -- (0,{8/3}) -- cycle;
+  \foreach \side in {-1,1}{
+    \draw[worksheetink,thick] ({\side*1.32},.74) -- ({\side*1.48},.86);
+  }
+  \draw[worksheet curve,fill=worksheetteal!6] (0,1) circle[radius=1];
+  \begin{scope}[shift={(0,1)},rotate={atan(3/4)}]
+    \draw[worksheetteal,line width=.8pt] (0,0) -- (1,0);
+    \node at (.47,.2) {$1$};
+    \draw[worksheetink,thin] (.81,0) -- (.81,-.19) -- (1,-.19);
+    \fill[worksheetink] (0,0) circle[radius=1.4pt];
+  \end{scope}
+\end{tikzpicture}
