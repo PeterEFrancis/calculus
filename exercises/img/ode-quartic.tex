@@ -1,0 +1,14 @@
+\par\centering
+\begin{tikzpicture}[x=1.08cm,y=1.08cm]
+  \draw[worksheet axis] (-3.2,0) -- (3.2,0) node[right] {\scriptsize $x$};
+  \draw[worksheet axis] (0,-2.35) -- (0,2.35) node[above] {\scriptsize $y$};
+  \foreach \y in {-2,-1,1,2} \node[fill=white,inner sep=1pt,left] at (0,\y) {\tiny $\y$};
+  \foreach \i in {-10,...,10} {
+    \foreach \j in {-8,...,8} {
+      \ifnum\i=0\else
+        \pgfmathsetmacro{\angle}{atan(1-(\j/4)^4)}
+        \draw[worksheetteal,line width=.5pt,shift={(\i*.29,\j*.25)},rotate=\angle] (-.10,0) -- (.10,0);
+      \fi
+    }
+  }
+\end{tikzpicture}\par

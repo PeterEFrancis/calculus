@@ -2,7 +2,7 @@
 \usepackage{worksheet-figures}
 \linespread{0.95}
 \titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
-\setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=2pt plus .2pt minus .7pt}
 \setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
 \setlength{\parskip}{1.5pt}
 \setlength{\columnsep}{24pt}
@@ -14,9 +14,26 @@
 
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
+\usepackage{needspace}
+% A graph used as data for a definite integral or accumulation function.
+% Arguments are horizontal scale, axis limits, function name, and path.
+\newcommand{\integralgraph}[7][.72cm]{%
+  \par\nobreak\smallskip\nobreak
+  \makebox[\linewidth]{%
+    \begin{tikzpicture}[x=#1,y=.48cm,font=\scriptsize]
+      \draw[worksheetrule,thin] (#2,#4) grid[xstep=#1,ystep=.48cm] (#3,#5);
+      \draw[worksheet axis] (#2-.2,0)--(#3+.4,0) node[right] {$x$};
+      \draw[worksheet axis] (0,#4-.2)--(0,#5+.5) node[above] {$#6(x)$};
+      \foreach \k in {#2,...,#3} \node[below] at (\k,#4) {$\k$};
+      \foreach \k in {#4,...,#5} \node[left] at (#2,\k) {$\k$};
+      \draw[worksheet curve] #7;
+    \end{tikzpicture}%
+  }%
+}
 \begin{document}
 \worksheettitle{Integration}
 
+\Needspace{110pt}
 \subsection{Evaluate definite integrals using geometry.}
 Treat area below the $x$-axis as negative.
 \begin{multicols}{2}
@@ -27,20 +44,69 @@ Treat area below the $x$-axis as negative.
 \rateditem{0} $\displaystyle\int_0^3 x\,dx$
 % Collection 6.1(c)
 \rateditem{0} $\displaystyle\int_0^3 (x+1)\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int_0^3 h(x)\,dx$, where $h(x)=2-x$ for $x\le1$ and $h(x)=1$ for $x>1$.
 % Original worksheet A3
 \rateditem{1} $\displaystyle\int_{-2}^4 |x|\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int _{-2}^3|x|\,dx$
 % Collection 5.10(a)
 \rateditem{1} $\displaystyle\int_{-1}^1\sqrt{1-x^2}\,dx$
 % Collection 5.10(a)
 \rateditem{1} $\displaystyle\int_0^1\sqrt{1-x^2}\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int _0^3 |2x-1|\,dx$
 % Original worksheet A1; Collection 5.6(a) uses the same signed-triangle calculation
 \rateditem{1} $\displaystyle\int_{-4}^{10}(6x+4)\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int _0^2\sqrt{4-x^2}\,dx$
+% MAT 126, Summer 2014 exams
+\rateditem{1} $\displaystyle\int _0^5(2+\sqrt{25-x^2})\,dx$
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int _0^2 (3-\sqrt{4-x^2})\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} \label{int:linear-pair}Use the graphs below to evaluate $\int_0^5f(x)\,dx$, $\int_0^5g(x)\,dx$, and $\int_2^4(2f(x)-3g(x))\,dx$.
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/integration-linear-pair}}
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{1} $\displaystyle\int _{-2}^0(2x+\sqrt{4-x^2})\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int_0^5 f(x)\,dx$, where $f(x)=x$ for $0\le x\le1$ and $f(x)=1$ for $1<x\le5$.
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} $\displaystyle\int_0^5 f(x)\,dx$, where $f(x)=3$ for $0\le x\le3$ and $f(x)=x$ for $3<x\le5$.
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int _0^3 (x+\sqrt{9-x^2})\,dx$
+% MAT 131, Fall 2016 quiz 9
+\rateditem{1} $\displaystyle\int _0^1(\sqrt{1-x^2}+x-1)\,dx$
+% MAT 127, Spring 2018 early exam
+\rateditem{1} $\displaystyle\int_{-2}^3 g(x)\,dx$
+\integralgraph{-2}{3}{-1}{2}{g}{(-2,-1)--(-1,-1)--(2,2)--(3,2)}
+% MAT 126, written homework
+\rateditem{1} Evaluate $\int_{-2}^2 f(x)\,dx$, $\int_0^5f(x)\,dx$, and $\int_0^8f(x)\,dx$.
+\integralgraph[.47cm]{-2}{10}{-2}{6}{f}{(-2,6)--(0,2)--(2,2)--(6,-2)--(10,2)}
+% MAT 127, Fall 2017 early exam
+\rateditem{1} $\displaystyle\int_{-2}^3g(x)\,dx$
+\integralgraph{-2}{3}{-2}{1}{g}{(-2,-2)--(-1,-2)--(2,1)--(3,1)}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{2} A warehouse charges $\$2$ per cubic foot per day. A company uses $4000$, $2000$, $2000$, and $1000$ cubic feet on days $0$, $10$, $20$, and $30$, respectively. If usage changes linearly between these dates, what is the bill for the month?
+% MAT 126, Spring 2019 quizzes
+\rateditem{2} $\displaystyle\int _{-2}^2 (\sqrt{4-x^2}+|x-1|)\,dx$
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{2} The curved segment is a semicircle. Find $\int_0^2f(x)\,dx$, $\int_2^6f(x)\,dx$, and $\int_0^7f(x)\,dx$.
+\integralgraph[.48cm]{0}{7}{-2}{4}{f}{(0,4)--(2,0) arc[start angle=180,end angle=360,radius=2]--(7,1)}
+% MAT 126, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int_0^8f(x)\,dx$. The curved segment is a semicircle. Compare the integral with the estimate from four right rectangles.
+\integralgraph[.48cm]{0}{8}{-2}{4}{f}{(0,-2)--(4,2) arc[start angle=180,end angle=0,radius=2]}
 % Collection 5.36(d)
 \rateditem{2} $\displaystyle\int_{-1}^1\frac{\sin(3x)}{1+x^2}\,dx$
 % Collection 5.38(a)
 \rateditem{2}\label{int:geometric-graph} $\displaystyle\int_0^2 f(x)\,dx$. The graph of $f$ consists of the upper half of the unit circle and two rays of slope $-1$.
 \par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/integration-semicircle-rays}}
 \rateditem{2} $\displaystyle\int_{-5}^{3}\bigl(2-\sqrt{15-2x-x^2}\bigr)\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{2} For which integer $k$ from $0$ to $5$ is $\int_k^{k+1} f(x)\,dx$ greatest?
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/integration-unit-intervals}}
+% MAT 131, Spring 2019 final
+\rateditem{2} $\displaystyle\int_{-3}^4 f(x)\,dx$, where $f$ has period $2$ and $f(x)=x-1$ for $0\le x<2$.
 \rateditem{3} $\displaystyle\int_0^1\sqrt{4-x^2}\,dx$
 % Original worksheet A2
 \rateditem{4} $\displaystyle\int_1^6\bigl(2+\sqrt{6x-x^2}\bigr)\,dx$
@@ -49,40 +115,310 @@ Treat area below the $x$-axis as negative.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
+\subsection{Finite sums.}
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{0} Evaluate $\displaystyle\sum_{k=0}^4 2^k$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{0} Evaluate $\displaystyle\sum_{k=1}^{10}k$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{0} Write $1+\dfrac12+\dfrac13+\cdots+\dfrac1n$ in sigma notation.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Write $1+2+\cdots+20$ in sigma notation.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Evaluate $\displaystyle\sum_{k=1}^3k^2$.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Evaluate $\displaystyle\sum_{k=3}^{10}k$.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Write $1+3+5+\cdots+101$ in sigma notation.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Write $\tfrac12+\tfrac14+\cdots+\tfrac1{2^n}$ in sigma notation.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Write $1+\tfrac14+\tfrac19+\cdots+\tfrac1{n^2}$ in sigma notation.
+% MAT 126, Fall 2020 class exercises
+\rateditem{0} Evaluate $\displaystyle\sum_{k=1}^{100}k$.
+% MAT 127, Spring 2018 early exam
+\rateditem{0} Write $5+7+9+\cdots+47$ in sigma notation.
+% MAT 132, Fall 2025 midterm 1
+\rateditem{2} Estimate $\displaystyle\sum_{k=1}^{100}\sqrt{k}$ using a definite integral.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
 \subsection{Approximate and evaluate integrals using Riemann sums.}
 Let $L_n$, $R_n$, and $M_n$ denote the left-endpoint, right-endpoint, and midpoint sums with $n$ subintervals.
 \begin{multicols}{2}
 \begin{enumerate}
+% MAT 126, 1998–99 exam and review
+\rateditem{0} $\displaystyle\int_1^2 t\,dt$. Compute $R_2$.
 % Original worksheet B3
 \rateditem{0} Compute $\displaystyle\int_{-1}^7\pi\,dx$ with a limit of Riemann sums.
+% MAT 131, Summer 2019 final
+\rateditem{1} Estimate the area of the triangle with vertices $(0,0)$, $(4,0)$, and $(4,1)$ using $L_4$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle\int_0^{12}x^2\,dx$. Write $L_2$ and $R_4$ in sigma notation and evaluate both sums.
 % Collection 5.6(b), 5.7(a)
 \rateditem{1} $\displaystyle\int_0^{3\pi/2}\sin x\,dx$. Write $L_6$. Draw the three rectangles for $M_3$ and write the corresponding sum.
 % Collection 5.7(b), 5.9(b), 6.3
 \rateditem{1} $\displaystyle\int_0^{\pi/2}\cos x\,dx$. List the sample points for $L_4$, $R_4$, and $M_4$. Write $R_n$ in sigma notation and express the area under the curve as its limit. Find the exact area.
 % Collection 5.8
 \rateditem{1} Divide $[a,b]$ into $n$ equal subintervals. Give their width, the partition points, and the sample points for $L_n$, $R_n$, and $M_n$. Express $\int_a^b f(x)\,dx$ as a limit of sums using an arbitrary sample point $x_k^*$ in each subinterval.
+% MAT 131, Fall 2019 final
+\rateditem{1} $\displaystyle\int_0^1 e^{-2x}\,dx$. Express the area as a limit of sums in sigma notation. Find its exact value.
+% MAT 126, Spring 2019 final
+\rateditem{1} $\displaystyle\int_{-4}^1(x^2-1)\,dx$. Sketch the graph and the four rectangles for $L_4$. Compute $L_4$.
 % Original worksheet B1; Collection 5.21
 \rateditem{1} $\displaystyle\int_{-4}^{10}(6x+4)\,dx$. Simplify $R_n$.
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int_1^2\frac{dx}{1+x^2}$. Write $L_n$ in sigma notation.
+% MAT 131, Spring 2019 final
+\rateditem{1} $\displaystyle\int_0^3 2^x\,dx$. Write the integral as a limit of $R_n$ and explain what $R_n$ represents geometrically.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int_0^4(16-x^2)\,dx$. Draw the rectangles for $L_4$ and $R_4$. Which sum overestimates the integral?
+% MAT 126, Spring 2014 midterm
+\rateditem{1} Write $\int_0^1 5\cos x\,dx$ as a limit of midpoint sums in terms of $k$ and $n$.
+% MAT 126, Fall 2007 midterm
+\rateditem{1} Compute $\int_1^2(3+2x)\,dx$ with a limit of Riemann sums.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} For the graphs in A\ref{int:linear-pair}, find $R_3$ for $\int_1^4 f(x)\,dx$ and $\int_1^4 g(x)^2\,dx$.
+% MAT 126, Fall 2020 class exercises
+\rateditem{1} $\displaystyle\int_2^4 x^3\,dx$. Write $L_4$.
+% MAT 126, Spring 2013 quizzes 2–5
+\rateditem{1} Estimate $\int_0^{12}f(x)\,dx$ using $L_6$.
+\integralgraph[.47cm]{0}{12}{0}{8}{f}{plot[domain=0:12,samples=48] (\x,{8*exp(-\x/8)})}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} For the graphs in A\ref{int:linear-pair}, find $R_3$ for $\int_2^5\sqrt{f(x)}\,dx$ and $L_4$ for $\int_0^4(4-f(x))\,dx$.
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} $\displaystyle\int_1^4(\ln x-1)\,dx$. Sketch the graph and the rectangles for $L_6$. Compute $L_6$.
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} $\displaystyle\int_1^5 x^2e^{-x}\,dx$. Compute $M_4$.
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{1} $\displaystyle\int_1^5\frac{12}x\,dx$. Draw the rectangles for $L_4$ and $R_4$. Which sum overestimates the integral?
+% MAT 126, Spring 2008 quizzes 2–3
+\rateditem{1} $\displaystyle\int_2^5\frac{dx}x$. Draw the four rectangles for $R_4$. Compute $R_4$ and decide whether it overestimates or underestimates.
+% MAT 126, Fall 2018 midterm 1
+\rateditem{1} A plane slows continuously after landing. At $0,2,4,6$, and $8$ seconds its speeds are $200,160,100,40$, and $30$ ft/s, respectively. Give lower and upper bounds for the distance traveled in those eight seconds.
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int_0^5(4x-x^2)\,dx$. Draw the rectangles for $R_5$. Compare $R_5$ with the exact value.
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int_1^3(x^3-3x)\,dx$. Draw the rectangles for $L_4$. Compare $L_4$ with the exact value.
+% MAT 126, Fall 2015 exams
+\rateditem{1} $\displaystyle\int_{-2}^3(x^2+6)\,dx$. Compute $L_5$ and $R_5$ and compare each with the exact value.
+% MAT 126, Fall 2007 midterm
+\rateditem{1} A leak slows steadily. At $0$, $2$, $4$, and $6$ hours the flow rates are $9$, $7.5$, $7$, and $6$ liters per hour. Give an upper estimate for the amount lost over six hours.
+% MAT 126, Spring 2015 exams
+\rateditem{1} $\displaystyle\int_0^2(1-x^2)\,dx$. Draw the rectangles for $L_4$. Compare $L_4$ with the exact value.
+% MAT 126, 1998–99 exam and review
+\rateditem{1} Bound $\int_0^2 e^{-x^2}\,dx$ above and below using $L_4$ and $R_4$.
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int_1^4(x^2+4)\,dx$. Find $L_3$, $M_3$, and $R_3$.
+% MAT 126, Spring 2008 quizzes 2–3
+\rateditem{1} An increasing function $f$ has the values shown. Give the best lower and upper bounds for $\int_0^{30} f(x)\,dx$ that follow from the table.
+\[\begin{array}{c|rrrr}x&0&10&20&30\\ \hline f(x)&-22&-6&14&27\end{array}\]
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int_1^4 x\ln x\,dx$. Compute $L_3$ and $R_3$. Which is larger than the integral?
+% MAT 126, Fall 2022 midterms
+\rateditem{1} A solar array produces $2,6,13,14,12,7,4$ kilowatts at hourly readings from 8 a.m.\ through 2 p.m. Estimate its energy output in kilowatt-hours with $R_3$ and $M_3$.
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{1} Estimate the area under $f$ on $[2,7]$ and the signed integral $\int_0^7 f(x)\,dx$.
+\integralgraph{0}{7}{-1}{4}{f}{(0,-1)..controls(1,-1) and (1.4,-.75)..(2,0)..controls(3,1.5) and (2.8,4)..(4,4)..controls(5,3.95) and (6,3)..(7,1.5)}
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int_7^8\frac{dx}{\ln x}$. Find $L_3$ and $R_3$ and decide which overestimates the integral.
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int_7^8 e^{x^3}\,dx$. Write $L_3$ and $R_3$ without simplifying. Which one overestimates the integral?
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int_1^5(\tfrac12x^2+\tfrac12)\,dx$. Compute $L_4$. Which of $L_4$ and $R_4$ overestimates the integral?
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int_0^{1.17}\cos(x^2)\,dx$. Find $L_3$. Explain whether it overestimates or underestimates.
+% MAT 131, Fall 2016 quiz 9
+\rateditem{1} Compute $\displaystyle\int_0^2(24x+6)\,dx$ as the limit of $R_n$.
+% MAT 126, Spring 2008 midterm
+\rateditem{2} For the graph below, estimate $\int_0^5 f(x)\,dx$ with $L_5$. Shade the regions accounting for the error and mark where the rectangles overestimate or underestimate.
+\integralgraph{0}{5}{0}{3}{f}{(0,0)..controls(.65,1.5) and (1.3,2.6)..(2,2.6)..controls(2.7,2.6) and (3.2,1.6)..(3.85,1.6)..controls(4.5,1.6) and (4.8,2.3)..(5,3)}
+% MAT 131, Fall 2016 quiz 9
+\rateditem{2} Compute $\displaystyle\int_0^2(9x^2+4)\,dx$ as the limit of $R_n$.
 % Collection 5.5, 5.14(a)
 \rateditem{2} $\displaystyle\int_0^1 x^2\,dx$. Compare $L_4$ with $R_4$, then $L_8$ with $R_8$. Which sums overestimate the integral? Evaluate the integral by taking the limit of $R_n$.
 % Original worksheet B2
 \rateditem{2} Compute $\displaystyle\int_0^3 (x^2+3x-4)\,dx$ with a limit of Riemann sums.
 % Collection 5.11
 \rateditem{2} Compute $\displaystyle\int_0^3 (x^3-6x)\,dx$ with a limit of Riemann sums.
+% MAT 126, Fall 2018 midterm 1
+\rateditem{2} $\displaystyle\int_{-4}^2(x^2+2x+2)\,dx$. Find $R_3$. Express the integral as the limit of $R_n$ in terms of $k$ and $n$, then find its exact value.
+% MAT 126, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int_{-1}^5(1+x^3)\,dx$. Find $R_3$. Write the integral as the limit of $R_n$ and evaluate it.
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} $\displaystyle\int_2^6(1+e^x)\,dx$. Find $R_4$. Write the integral as the limit of $R_n$ and evaluate it.
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} Find the area between $y=x^2-16$ and the $x$-axis on $[1,3]$. Estimate it with four left rectangles, then write it as a limit of right sums and evaluate.
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} For the graphs in A\ref{int:linear-pair}, find $L_4$ for $\int_0^4 f(x)g(x)\,dx$ and $L_2$ for $\int_1^5 f(g(x))\,dx$.
+% MAT 126, Spring 2000 final
+\rateditem{2} The graph of $f$ consists of line segments through the indicated points. Find $L_6$ for $\int_0^6 f(x)\,dx$. Does this sum overestimate or underestimate the integral? Explain.
+\[\begin{array}{c|rrrrrrr}x&0&1&2&3&4&5&6\\ \hline f(x)&0&2&4&6&5&4&3\end{array}\]
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} For the graphs in A\ref{int:linear-pair}, find $L_4$ for $\int_0^4g(x)^2\,dx$ and $L_2$ for $\int_1^5g(f(x))\,dx$.
+% MAT 126, 1998–99 exam and review
+\rateditem{2} For $\ln 2=\int_1^2\frac{dx}x$, compute $L_4$ and $R_4$. Explain why they bound $\ln2$ and find $|L_n-R_n|$.
+% MAT 126, Spring 2018 midterm
+\rateditem{2} Given $f'(x)=\sqrt{9-x^2}$ and $f(0)=5$, sketch $f'$ and $f$. Express the area under $f'$ over $[0,3]$ as a limit of sums in sigma notation and find its exact value.
+% MAT 131, Spring 2006 final
+\rateditem{2} Use the definition of the integral to prove that $\int_0^b(3x^2-4x)\,dx=b^3-2b^2$ for every real $b$.
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int_1^2\frac{dx}{x^2}$. Could $M_{100}$ be $1/7$? Could it be $1/5$? Explain.
+% MAT 126, Fall 2009 review exams
+\rateditem{2} For an increasing function $f$ on $[0,1]$, arrange $f(0)$, $f(1)$, $L_5$, $R_5$, and the average value of $f$ in increasing order.
+% MAT 131, Fall 2019 final
+\rateditem{3} Let $f'(x)=\sqrt{x^3+1}$ and $f(-1)=2$. Use $L_2$ on $[-1,5]$ to estimate the change in $f$. Sketch $f$ on this interval and mark your estimate of $f(5)$.
 % Collection 5.2
 \rateditem{3} $\displaystyle\int_1^b x^{p-1}\,dx$, where $b>1$. Find $L_n$ and $R_n$ and evaluate their limits, first for $p=3$ and then for $p=4$.
 % Collection 5.22
 \rateditem{3} $\displaystyle\int_0^1 3^x\,dx$. Simplify $L_n$.
 % Collection 6.5
 \rateditem{3} For $y=ax^2+c$ with $a<0<c$, write a definite integral for the area enclosed by the parabola and the $x$-axis. Write a Riemann sum and evaluate its limit to find the area.
+% MAT 132, Spring 2000 final and midterm
+\rateditem{3} For $\pi=\int_0^1\frac4{1+x^2}\,dx$, order $L_n$, $R_n$, and $\pi$. Find $|R_n-L_n|$. How large must $n$ be for this difference to guarantee both estimates are within $0.005$ of $\pi$?
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{3} Can $\int_1^3\tan(x^2+7)\,dx$ be represented as a limit of Riemann sums? Explain.
 % Collection 5.26
 \rateditem{4} $\displaystyle\int_1^b\frac{dx}{x}$, where $b>1$. Use the partition $x_k=b^{k/n}$ for $k=0,\ldots,n$. Find $L_n$ and $R_n$. Evaluate their limits and explain why they agree.
+% MAT 132, paper homework
+\rateditem{4} Suppose $1<f'(x)<3$ on $[a,b]$. With $x_k=a+k\Delta x$ and $\Delta x=(b-a)/n$, prove that the error in the $k$th rectangle of $R_n$ is less than $3(\Delta x)^2$. Show that $\left|\int_a^b f(x)\,dx-R_n\right|<3(b-a)^2/n$.
 % Collection 5.1 and 5.19: common geometric partition; real exponents cover the positive integer cases
 \rateditem{5} $\displaystyle\int_1^b x^r\,dx$, where $b>1$ and $r\ge0$. Use the partition $x_k=b^{k/n}$ for $k=0,\ldots,n$. Find $L_n$ and $R_n$. Use their limits to evaluate the integral.
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{110pt}
+\subsection{Write each integral as a limit of right-endpoint sums.}
+Use sigma notation and express each sum in terms of $k$ and $n$.
+\begin{multicols}{3}
+\begin{enumerate}
+% MAT 126, Fall 2018 final
+\rateditem{1} $\displaystyle\int _{-2}^3(x^2+2x)\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int _1^3\sqrt{1+x^3}\,dx$
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} $\displaystyle\int _1^{16}\sqrt[4]x\,dx$
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} $\displaystyle\int _3^{10}\frac{\ln x}x\,dx$
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} $\displaystyle\int _1^{10}(x-4\ln x)\,dx$
+% MAT 126, Fall 2007 midterm
+\rateditem{1} $\displaystyle\int _2^{12}\frac{\sqrt[3]x}{2+3x}\,dx$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
+\subsection{Numerical integration.}
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 126, Fall 2018 final
+\rateditem{1} Approximate $\displaystyle\ln 5=\int_1^5\frac{dx}{x}$ with Simpson's rule using four subintervals. Give your estimate as a fraction.
+% MAT 126, Fall 2018 midterm 2
+\rateditem{1} Approximate $\displaystyle\ln 3=\int_1^3\frac{dx}{x}$ with the trapezoidal rule using four subintervals.
+% MAT 126, Spring 2018 final and midterm
+\rateditem{1} Estimate $\int_0^2 x^3\,dx$ with two subintervals and the trapezoidal rule.
+% MAT 132, Spring 2014 final
+\rateditem{1} Estimate $\int_0^3(x+2)^2\,dx$ with six subintervals and Simpson's rule.
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{1} The values of $f$ at $2$, $4$, $6$, $8$, and $10$ are $4$, $6$, $7$, $3$, and $0$. Estimate $\int_2^{10}f(x)\,dx$ using four subintervals and the trapezoidal rule.
+% MAT 132, practice midterm and final exams
+\rateditem{1} The values of $f$ at $0,10,20,30,40$ are $2,2.5,4.5,5,0$, respectively. Estimate $\int_0^{40}f(x)\,dx$ with the midpoint and trapezoidal rules using two subintervals.
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{1} Estimate $\int_0^4\frac{x^2}{x+1}\,dx$ with Simpson's rule and four subintervals.
+% MAT 126, Spring 2003 exams
+\rateditem{1} Estimate $\int_1^4\frac{dx}x$ with four subintervals and the trapezoidal rule. Is this an overestimate or an underestimate?
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{1} Estimate $\int_0^1 e^{-x^2}\,dx$ using Simpson's rule with four subintervals.
+% MAT 132, Spring 2000 final and midterm
+\rateditem{1} A shuttle's vertical speeds at $0$, $10$, $20$, $30$, and $40$ seconds are $0$, $530$, $1100$, $1600$, and $2300$ ft/s. Estimate its altitude above the launch pad after $40$ seconds with the trapezoidal rule and Simpson's rule.
+% MAT 132, practice midterm and final exams
+\rateditem{1} Estimate $\int_0^6\frac{dx}{1+x^2+x^4}$ with the midpoint and trapezoidal rules using six subintervals.
+% MAT 126, Fall 2009 review exams
+\rateditem{1} Estimate $\int_0^1x^5\,dx$ with four subintervals and Simpson's rule. Find the exact error.
+% MAT 132, practice midterm and final exams
+\rateditem{2} For $f(x)=\dfrac{8x+3}{x^2-5x+9}$, estimate $\int_2^{12} f(x)\,dx$ with $L_5$, $R_5$, $M_5$, and the trapezoidal rule with five subintervals. Estimate $\int_2^{10} f(x)\,dx$ with four subintervals and Simpson's rule.
+% MAT 126, Fall 2009 midterm
+\rateditem{2} Bound the error of the trapezoidal rule with five subintervals for $\int_0^\pi\sin x\,dx$.
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{2} At $x=0,0.5,1,1.5,2,2.5,3$, the values of $f(x)$ are $1,0.96,0.84,0.66,0.45,0.24,0.05$. Estimate $\int_0^3 f(x)\,dx$ with $L_3$, three trapezoids, and Simpson's rule with six subintervals.
+% MAT 132, Summer 2019 quiz
+\rateditem{2} Estimate $\int_1^4\frac{e^x}x\,dx$ with five subintervals using the midpoint and trapezoidal rules. Use ten subintervals for Simpson's rule.
+% MAT 126, Fall 2013 midterm 2
+\rateditem{2} Estimate $\int_0^3 f(x)\,dx$ to the nearest tenth with six subintervals using the trapezoidal rule and Simpson's rule.
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/integration-quadrature}}
+% MAT 132, Spring 2000 final and midterm
+\rateditem{2} For $\int_0^1\cos x\,dx$, which of the left, right, midpoint, and trapezoidal sums are overestimates? Which are underestimates?
+% MAT 126, Fall 2009 review exams
+\rateditem{2} Estimate $\int_0^\pi\sin^2 x\,dx$ with four subintervals and the trapezoidal rule. Give an error bound.
+% MAT 126, Fall 2014 exams
+\rateditem{2} Estimate $\int_1^3(2x^2+5)\,dx$ with four subintervals using right endpoints, the trapezoidal rule, and Simpson's rule. Which is closest? How large is its error?
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{2} For $\int_{-5}^0 e^x\,dx$ and $n=1000$, order the left, midpoint, and trapezoidal estimates and the exact value. How does each estimate change when $n$ doubles?
+% MAT 132, Spring 1998 exams
+\rateditem{2} Suppose $f$ is increasing and concave down on $[a,b]$, and $L_5=8$ and $R_5=10$ for $\int_a^b f(x)\,dx$. Is $M_5$ greater than, less than, or equal to $9$?
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} By what factor must $n$ increase to reduce the Simpson error bound by a factor of $10^4$?
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} The midpoint error bound with five subintervals is $10^{-2}$. How many subintervals reduce that bound to $10^{-6}$?
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} How many subintervals guarantee that the midpoint estimate of $\int_0^1e^{-x}\,dx$ is within $0.01$ of its exact value?
+% MAT 132, Spring 1998 exams
+\rateditem{2} How large should $n$ be to guarantee that $L_n$ is within $0.005$ of $\int_0^{0.9}\arctan x\,dx$?
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} Let $T_n$ denote the trapezoidal approximation. Put $L_n$, $R_n$, $M_n$, $T_n$, and the exact integral in increasing order for $\int_0^4e^{x^2}\,dx$. Repeat for $\int_0^{1/\sqrt2}e^{-x^2}\,dx$.
+% MAT 132, paper homework
+\rateditem{3} A car's speed in km/h is recorded every six minutes for one hour. In order, the values are $30,60,81,93,94,80,70,40,52,20,0$. Estimate the distance with $M_5$. What is the error bound for this rule over one hour in terms of $\max|v''(t)|$, with $t$ in hours?
+% MAT 132, Spring 2013 midterm
+\rateditem{3} Given $f(0)=0$, $f(0.5)=3$, $f(1)=2$, $f(1.5)=3$, and $f(2)=-1$, estimate $\int_0^2 f(x)\,dx$ with Simpson's rule. For any $g$ with $|g^{(4)}(x)|\le5x^2$, bound the error of the same rule on $[0,2]$.
+% MAT 126, Spring 2003 exams
+\rateditem{3} Estimate $\int_0^2\frac{dy}{1+y}$ with four subintervals using the midpoint and trapezoidal rules. Which is an overestimate? How many subintervals guarantee that the midpoint error is below $0.01$?
+% MAT 126, Fall 2016 midterm 2
+\rateditem{3} Estimate $\ln 3=\int_1^3\frac{dx}x$ with Simpson's rule and four subintervals. Bound the error. How many subintervals guarantee an error below $0.001$?
+% MAT 132, Spring 1998 exams
+\rateditem{3} Compute $L_3$ for $\int_0^{0.3}\sin(x^2)\,dx$. Find $n$ that guarantees the error in $L_n$ is below $0.0001$.
+% MAT 132, Fall 1998 review and exams
+\rateditem{3} For $\int_0^2e^x\sin x\,dx$, compute $L_4$ and the trapezoidal estimate with four subintervals. How many subintervals guarantee errors below $0.005$ for the trapezoidal rule and $0.0005$ for Simpson's rule?
+% MAT 132, Fall 1998 review and exams
+\rateditem{3} Suppose $f'$ is increasing on $[0,5]$ and $-40\le f'(x)\le-5$. Compare the left, right, and trapezoidal sums with $\int_0^5 f(x)\,dx$. Find $n$ that guarantees an error of at most $0.001$ for $L_n$.
+% MAT 126, Spring 2010 exams
+\rateditem{3} Estimate $\pi=\int_0^1\frac4{1+x^2}\,dx$ using Simpson's rule with two subintervals. How many subintervals guarantee an error below $0.0001$ with the trapezoidal rule?
+% MAT 126, Fall 2022 midterms
+\rateditem{3} For $f(x)=\frac{\sin(\pi x)}{x}$ if $x\ne0$ and $f(0)=\pi$, approximate $\int_{-1}^1 f(x)\,dx$ with four subintervals and the trapezoidal rule. Given $|f''(x)|\le13$, bound the error. How many subintervals guarantee an error below $0.01$?
+% MAT 132, Fall 1998 review and exams
+\rateditem{3} For $\int_0^3e^{x^2}\,dx$, write $L_4$, $R_4$, and the trapezoidal estimate with four subintervals. How many subintervals ensure an error below $0.01$ for the left and trapezoidal rules?
+% MAT 126, written exercises on techniques of integration
+\rateditem{3} Estimate $\int_0^1\cos(x^2)\,dx$ with $M_8$ and the trapezoidal rule using eight subintervals. Bound both errors. How many subintervals guarantee each error is less than $10^{-5}$?
+% MAT 132, paper homework
+\rateditem{4} Estimate $\int_0^1\ln(x)\cos x\,dx$ with Simpson's rule and four subintervals. First rewrite it with an integrand continuous on $[0,1]$. Give an error bound.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
+\subsection{Write each limit as a definite integral.}
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 131, Fall 2016 quiz 9
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{16}{x_k}\,\Delta x$, where $\Delta x=1/n$ and $x_k=3+k\Delta x$.
+% MAT 131, Fall 2016 quiz 9
+\rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\sqrt{1+e^{x_k}}\,\Delta x$, where $\Delta x=1/n$ and $x_k=k\Delta x$.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{e^{x_k}}{1+x_k}\Delta x$, where $x_k=4k/n$ and $\Delta x=4/n$.
+% MAT 126, Spring 2010 exams
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\sqrt{x_k^2+e^{x_k}}\Delta x$, where $\Delta x=1/n$ and $x_k=2+k\Delta x$.
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{\cos^4x_{k-1}}{1+x_{k-1}^3}\Delta x$, where $x_k=1+5k/n$ and $\Delta x=5/n$.
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{\sin x_k}{x_k}\Delta x$, where $\Delta x=2\pi/n$ and $x_k=3\pi+k\Delta x$.
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^n\sin(4x_k^2+6x_k)$, where $x_k=2+k/n$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
 \subsection{Express limits of Riemann sums as definite integrals and evaluate them.}
 \begin{multicols}{2}
 \begin{enumerate}
@@ -92,43 +428,427 @@ Let $L_n$, $R_n$, and $M_n$ denote the left-endpoint, right-endpoint, and midpoi
 \rateditem{1} $\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^n\left(1-\frac{2k}{n}\right)$
 % Collection 5.9(a)
 \rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\left(5+\frac{2k}{n}\right)^{10}\frac{2}{n}$
+% MAT 126, Summer 2017 midterm
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\frac4n\left(3-\frac{2k}n\right)$
 % Collection 5.24(d)
 \rateditem{1} $\displaystyle\lim_{n\to\infty}\sum_{k=0}^{n-1}\frac{2^{k/n}}{n}$
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\sqrt{4+\frac{5k}{n}}\,\frac5n$
+% MAT 126, Spring 2016 quiz
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\frac1n\left(\frac kn-1\right)$
+% MAT 126, Summer 2015 final
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\frac2n\sum_{k=1}^ne^{2k/n}$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\frac\pi n\sum_{k=1}^n\sin\frac{k\pi}n$
+% MAT 126, Summer 2016 final
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\sqrt{16-\left(\frac{4k}n\right)^2}\,\frac4n$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\frac2n\left(\frac{2k}n\right)^3$
+% MAT 132, Fall 2015 midterm
+\rateditem{2} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\left[\left(\frac{3k}n-1\right)^2+\frac{3k}n-1\right]\frac3n$
 % Original worksheet C1
 \rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\left(2+\frac{3k}{n}\right)^2\frac{6}{n}$
+% MAT 131, practice final and review
+\rateditem{2} $\displaystyle \lim_{n\to\infty}\frac1n\sum_{k=1}^n\frac{k}{n}\left(1-\frac{k^2}{n^2}\right)$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\frac\pi{4n}\tan\frac{k\pi}{4n}$
 % Collection 5.30
 \rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+2k}$
 % Collection 5.24(e)
 \rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$
 % Collection 5.33
 \rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+2nk+k^2}$
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n(4-3x_k^2+6x_k^5)\,\Delta x$, where $\Delta x=2/n$ and $x_k=k\Delta x$.
 % Collection 5.10(b)
 \rateditem{2} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n (x_k^3+x_k\sin x_k)\,\Delta x$, where $x_k$ are the right endpoints of $n$ equal subintervals of $[0,3\pi]$.
+% MAT 126, Fall 2022 midterms
+\rateditem{2} $\displaystyle\lim_{n\to\infty}\frac3n\sum_{k=1}^n\ln\!\left(2+\frac{6k}n\right)$. Is the sum for $n=10$ larger or smaller than its limit?
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle \lim_{n\to\infty}\frac2n\sum_{k=1}^n\sqrt{4-\frac{4k^2}{n^2}}$
+% MAT 126, written homework
+\rateditem{2} $\displaystyle \lim_{n\to\infty}\frac2n\sum_{k=1}^n\left(2+\frac kn\right)\ln\!\left(2+\frac kn\right)$
+% MAT 132, Fall 2015 midterm
+\rateditem{3} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\left(\frac{4k}n-\frac12\right)\cos\!\left(\frac{16k}n-2\right)\frac8n$
+% MAT 132, Fall 2017 midterm
+\rateditem{3} $\displaystyle \lim_{n\to\infty}\sum_{k=1}^n\frac{kt^2}{n^2}e^{k^2t^2/n^2},\quad t\in\mathbb R$
 % Original worksheet C2; write the square of cosine unambiguously
 \rateditem{4} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\cos^2\!\left(-2+\frac{2k}{n}\right)\frac{8k^2}{n^3}$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
+\subsection{Use the properties of definite integrals.}
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 126, Spring 2018 final and midterm
+\rateditem{1} For $f(x)=\sin x+2x$, evaluate $\int_{-2\pi}^{2\pi}f(x)\,dx$ and $\int_{2\pi}^0 f(x)\,dx$.
+% MAT 126, Spring 2017 exams
+\rateditem{1} Given $\int_1^3g(x)\,dx=5$, $\int_3^2g(x)\,dx=-2$, and $\int_2^5g(x)\,dx=7$, find $\int_1^5g(x)\,dx$.
+% MAT 126, written exercises on Riemann sums and signed area
+\rateditem{1} If $\int_1^5 f(x)\,dx=12$ and $\int_4^5 f(x)\,dx=3.6$, find $\int_1^4 f(x)\,dx$.
+% MAT 126, 1998–99 exam and review
+\rateditem{1} What does $\int_{t_1}^{t_2}r(t)\,dt$ measure if water enters a reservoir at $r(t)$ gallons per minute?
+% MAT 126, Fall 2007 midterm
+\rateditem{1} If $\int_2^3 f(x)\,dx=1/3$, $\int_3^5 f(x)\,dx=6$, and $\int_2^5g(x)\,dx=4/5$, find $\int_2^5(g(x)+4f(x)+5)\,dx$.
+% MAT 126, Spring 2016 midterms
+\rateditem{1} Given $\int_1^3 g(x)\,dx=6$, $\int_1^0g(x)\,dx=-5$, and $\int_2^3g(x)\,dx=1$, find $\int_0^2(2g(x)+5)\,dx$.
+% MAT 132, Fall 2020 quizzes
+\rateditem{1} If $\int_0^2 f(x)\,dx=5$, find $\int_0^4 f(x/2)\,dx$ and $\int_0^1f(2x)\,dx$.
+% MAT 132, Fall 2020 quizzes 1–2
+\rateditem{1} If $\int_0^2 f(x)\,dx=5$, find $\int_0^2 f(2-x)\,dx$.
+% MAT 126, Spring 2010 exams
+\rateditem{1} A continuous function $f$ has maximum $-2$ and minimum $-5$ on $[-3,3]$. Give upper and lower bounds for $\int_{-2}^2f(x)\,dx$.
+% MAT 126, Fall 2000 exams
+\rateditem{1} Suppose $\int_0^1f(x)\,dx=2$, $\int_0^2f(x)\,dx=7$, $\int_0^2 g(x)\,dx=4$, and $\int_1^2 g(x)\,dx=1$. Find $\int_0^2(f+2g)\,dx$ and $\int_0^{1}4g(x)\,dx$.
+% MAT 132, Fall 2016 midterm and final
+\rateditem{1} Give upper and lower bounds for $\int_0^2\sqrt{1+x^3}\,dx$.
+% MAT 126, Fall 2000 exams
+\rateditem{1} Prove that $6\le\int_0^2 3e^{x^2}\,dx\le6e^4$.
+% MAT 131, Spring 2019 final
+\rateditem{2} Give upper and lower bounds for $\displaystyle\int_0^2e^{x^2-x}\,dx$.
+% MAT 126, Fall 2009 review exams
+\rateditem{2} Given $\int_{-1}^2(f+g)\,dx=3$, $\int_{-1}^2(f-2g)\,dx=1$, and $\int_{-1}^0 f(x)\,dx=-1$, find $\int_0^2 f(x)\,dx$.
+% MAT 132, Fall 2015 midterm
+\rateditem{2} Prove that $1/e<\int_0^1e^{-x^2}\,dx<1$.
+% MAT 126, Spring 2010 exams
+\rateditem{2} Give upper and lower bounds for $\int_{-1}^2(1+2e^{x^2})\,dx$.
+% MAT 132, Fall 2016 quizzes
+\rateditem{2} Prove that $\int_0^1 e^{-x^5}\,dx<1$ without evaluating the integral.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} Given $\int_0^3 f(x)\,dx=5$, $\int_0^5 f(x)\,dx=7$, $\int_3^5 g(x)\,dx=1$, and $\int_0^5 g(x)\,dx=9$, find $\int_3^5 (3f-g)\,dx$ and $\int_0^3(f+2g)\,dx$.
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} If $f$ is continuous and $\int_1^9f(u)\,du=4$, find $\int_1^3xf(x^2)\,dx$.
+% MAT 131, Fall 1999 final
+\rateditem{2} Let $F(x)=\frac{x\ln x}{1+\cos x}$. Evaluate $\int_1^e\frac{(1+\cos x+x\sin x)\ln x+1+\cos x}{1+2\cos x+\cos^2x}\,dx$, given that the integrand is $F'(x)$.
+% MAT 126, 1998–99 exam and review
+\rateditem{2} Find all real $k$ such that $\int_0^k\sin x\,dx=0$.
+% MAT 132, Spring 2002 exam and review
+\rateditem{2} Which of $\int_0^1\frac{3x-4}{x^2-x-6}\,dx$ and $\int_3^4\frac{3x-4}{x^2-x-6}\,dx$ is improper? Explain.
+% MAT 126, 1998–99 exam and review
+\rateditem{2} For continuous $f$ and a real constant $c$, prove that $c\int_a^bf(cx)\,dx=\int_{ca}^{cb}f(u)\,du$.
+% MAT 126, written homework
+\rateditem{2} Prove that $\int_0^1x^a(1-x)^b\,dx=\int_0^1x^b(1-x)^a\,dx$ for all $a,b>0$.
+% MAT 132, paper homework
+\rateditem{3} For continuous $f$, prove that $\int_0^{\pi/2}f(\sin x)\,dx=\int_0^{\pi/2}f(\cos x)\,dx$. Evaluate both integrals when $f(x)=x^2$.
+% MAT 126, written exercises on techniques of integration
+\rateditem{4} Let $f$ be strictly increasing with continuous derivative on $[a,b]$. Prove $\int_a^b f(x)\,dx+\int_{f(a)}^{f(b)}f^{-1}(y)\,dy=bf(b)-af(a)$. Interpret the formula geometrically.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
+\subsection{True or false?}
+Justify each answer. Assume all stated integrals exist.
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{0} $L_n$ is a lower bound for $\int_0^4e^x\,dx$ for every positive integer $n$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{0} If $a<b<c$, $\int_a^c f(x)\,dx=10$, and $\int_b^c f(x)\,dx=5$, then $\int_a^b f(x)\,dx=5$.
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{0} $L_n$ is a lower bound for $\int_1^4\frac{dx}{x}$ for every positive integer $n$.
+% MAT 126, Fall 2020 quizzes 2–3
+\rateditem{0} For $a<b<c$, $\int_a^cf(x)\,dx+\int_c^bf(x)\,dx=\int_a^bf(x)\,dx$.
+% MAT 126, Fall 2020 quizzes 2–3
+\rateditem{0} For $a<b$, $\int_a^b f(x)\,dx+\int_b^a f(x)\,dx=0$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle \int_0^1\sqrt{1+x}\,dx\le\int_0^1\sqrt{1+x^2}\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle \int_{-1}^1 x^2 e^{1000x}\,dx>0$
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{1} $\displaystyle \int_{-1}^1 x^3\sin x\,dx>0$
+% MAT 131, Spring 2017 final
+\rateditem{1} If $F$ is an antiderivative of $f$ on $(0,1)$, then $F$ is continuous on $(0,1)$.
+% MAT 131, Spring 2018 final
+\rateditem{1} If $f$ is odd and continuous on $[-10,10]$, then $\int_{-1}^1 f(|x|)\,dx=0$.
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{1} For continuous functions $f$ and $g$ on $[a,b]$, the area between their graphs is $\int_a^b(f(x)-g(x))\,dx$.
+% MAT 126, Spring 2016 midterms
+\rateditem{1} $\displaystyle\int_0^1f(x)g(x)\,dx=\int_0^1 f(x)\,dx\int_0^1g(x)\,dx$.
+% MAT 126, Spring 2016 midterms
+\rateditem{1} The area between $y=f(x)$ and the $x$-axis on $[a,b]$ equals $\int_a^bf(x)\,dx$.
+% MAT 126, Fall 2020 quizzes
+\rateditem{1} $R_n$ is a lower bound for $\int_0^4e^{-x}\,dx$ for every positive integer $n$.
+% MAT 126, Fall 2020 quizzes
+\rateditem{1} If $a<b<c$, then $\int_a^bf(x)\,dx+\int_b^c f(x)\,dx=2\int_a^cf(x)\,dx$.
+% MAT 126, Fall 2020 quizzes
+\rateditem{1} $\displaystyle \int_0^1\frac{dx}{\sqrt{1+x}}\le\int_0^1\frac{dx}{\sqrt{1+x^2}}$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $L_n$ is a lower bound for $\int_0^\pi\cos x\,dx$ for every positive integer $n$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle \int_0^1\sqrt{1-x}\,dx\le\int_0^1\sqrt{1-x^2}\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle \int_{-1}^1 x^3\cos x\,dx>0$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} $\displaystyle \int_{-1}^1 \sin^{100}x\,dx>0$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} $\displaystyle \int_{-1}^1 x^{100}\sin x\,dx>0$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} $\displaystyle \int_{-1}^1 \sin x\cos x\,dx>0$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} $\displaystyle \int_2^3 \sqrt{x-1}\,dx\le\int_2^3 \sqrt{x^2-1}\,dx$
+% MAT 126, Fall 2020 quizzes 2–3
+\rateditem{1} $\displaystyle \int_0^\pi x^3\,dx\ge\int_0^\pi \sin^3x\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} If $F'=f$ and $G'=g$, then $(FG)'=fg$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{2} $\displaystyle \int_{-1}^1 x^3e^x\,dx>0$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle \int_{-1}^1 x^{1001}e^{-x}\,dx>0$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{2} $\displaystyle \int_{-1}^1 e^x\sin x\,dx>0$
+% MAT 126, Fall 2020 quizzes 2–3
+\rateditem{2} $\displaystyle \int_0^\pi x^{100}\,dx\le\int_0^\pi x^{1000}\,dx$
+% MAT 126, Fall 2020 quizzes 2–3
+\rateditem{2} $\displaystyle \int_{-1}^1 x(x+1)^{999}\,dx>0$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} If $f$ is continuous on $[a,b]$, $a<b$, and $\int_a^bf(x)\,dx=0$, then $f(c)=0$ for some $c\in(a,b)$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
+\subsection{Interpret accumulation functions.}
+\begin{multicols}{2}
+\begin{enumerate}[ref=\arabic*]
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} If $f(x)=\int_3^{x^4}\sin(t^2)\,dt$, find $f'(2)$.
+% MAT 126, Spring 2016 midterms
+\rateditem{1} For $h(y)=\int_2^y\sqrt{t^3+1}\,dt$, find $h(2)$ and $h'(2)$.
+% MAT 126, Spring 2010 exams
+\rateditem{1} If $f(x)=\int_0^{x^2}\sqrt{t+\sqrt t}\,dt$, find $f'(1)$.
+% MAT 131, Summer 2019 final
+\rateditem{1} For $g(x)=\int_0^x\sqrt{1-t^2}\,dt$, find $g(0)$, $g(1)$, and the absolute maximum of $g$ on $[0,1]$.
+% MAT 126, written homework
+\rateditem{1} If $f(x)=\int_1^{1/x}\arctan t\,dt$, find $f'(1/\sqrt2)$.
+% MAT 132, Fall 2016 quizzes
+\rateditem{1} If $f(x)=\int_1^{\ln x}\sin^5 t\,dt$, find $f'(1)$.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} For $f(x)=\int_1^{x^2}\sin(t^3)\,dt+x^3$, find $f(1)$ and $f'(x)$.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} For $f(x)=\int_2^{\sqrt x}\frac{\sin t}{t}\,dt+x^2$, find $f(4)$ and $f'(x)$.
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} \label{int:accum-linear}Let $F(x)=\int_0^x f(t)\,dt$. Find $F'(4)$, the maximum of $F$ on $[0,6]$, and the average value of $f$ on $[0,6]$. At which $x$ does the maximum occur?
+\integralgraph{0}{6}{-1}{3}{f}{(0,3)--(4,-1)--(6,-1)}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{2} For $f$ in J\ref{int:accum-linear}, let $G(x)=\int_0^{x^2}f(t)\,dt$. Find $G'(2)$.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} For $f(x)=\int_{\sqrt x}^{x-2}\tan^2 t\,dt$, find $f(4)$ and $f'(x)$ near $4$.
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{2} For $F(x)=\int_9^{x^2}\frac{e^{-t^3}}{t}\,dt-e^{x^2}$, find $F(3)$ and $F'(x)$.
+% MAT 126, Fall 2020 quizzes 2–3
+\rateditem{2} Let $F(x)=\int_0^x f(t)\,dt$. Find $F'(4)$, $F(6)-F(0)$, and the minimum of $F$ on $[0,6]$. At which $x$ does the minimum occur?
+\integralgraph{0}{6}{-1}{2}{f}{(0,-1)--(2,-1)--(5,2)--(6,2)}
+% MAT 126, Fall 2018 midterm 1
+\rateditem{2} Let $F(x)=\int_{-2}^x g(t)\,dt$. Find $F(3)$, $F'(0)$, and $F''(4)$, then determine where $F(x)\le0$.
+\integralgraph{-2}{5}{-2}{2}{g}{(-2,-2)--(0,2)--(3,2)--(5,-2)}
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} Let $F(x)=\int_0^x f(t)\,dt$ and $G(x)=\int_0^{x^2}f(t)\,dt$. Find $F(3)$, $F(6)-F(0)$, and $G'(1)$. Find the maximum of $F$ and where it occurs.
+\integralgraph{0}{6}{-1}{3}{f}{(0,3)--(2,1)--(4,1)--(6,-1)}
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} For $F(x)=\int_{-3}^x f(t)\,dt$, find $F(-3)$, $F(1)$, and $F(4)$. Where does $F$ attain its maximum? Describe its monotonicity and concavity.
+\integralgraph{-3}{4}{-3}{2}{f}{(-3,-2)--(-1,2)--(4,-3)}
+% MAT 126, 1998–99 exam and review
+\rateditem{2} The graph shows $f=F'$ and $F(0)=2$. Find $\int_{-5}^5f(t)\,dt$, $F(3)$, and $F(-3)$. Identify the intervals where $F$ is increasing, decreasing, constant, or linear.
+\integralgraph[.55cm]{-5}{5}{-1}{3}{f}{(-5,0)--(-4,-1)--(-3,-1)--(-1,1)--(1,1)--(3,3)--(4,3)--(5,2)}
+% MAT 126, Spring 2019 final
+\rateditem{2} For $g(x)=\int_0^x f(t)\,dt$, find $g(0)$, $g(3)$, $g(4)$, $g(6)$, $g(7)$, and $g'(3)$. Where does $g$ attain its minimum and maximum on $[0,7]$?
+\integralgraph{0}{7}{-3}{4}{f}{(0,4)--(2,3)--(3,3)--(5,-3)--(7,0)}
+% MAT 126, Spring 2015 exams
+\rateditem{2} For $g(x)=\int_0^x f(t)\,dt$, find $g(2)$, $g(5)$, $g(6)$, and $g'(3)$. Where does $g$ attain its maximum?
+\integralgraph{0}{6}{-2}{5}{f}{(0,5)--(2,4)--(3,4)--(6,-2)}
+% MAT 126, Fall 2013 final
+\rateditem{2} Let $g(x)=\int_0^xf(t)\,dt$. Find $g(4)$, $g(7)$, and the value of $x$ where $g$ attains its maximum.
+\integralgraph{0}{7}{-2}{4}{f}{(0,0)--(2,4)--(3,4)--(6,-2)--(7,0)}
+% MAT 131, Fall 2000 final
+\rateditem{2} Let $f(t)=0$ for $t<0$, $f(t)=t$ for $0\le t\le2$, and $f(t)=2$ for $t>2$. Find a formula for $\Phi(x)=\int_0^x f(t)\,dt$ and sketch it on $[-1,3]$.
+% MAT 126, Fall 2016 midterm and final
+\rateditem{2} Let $G(x)=\int_{-1}^x f(t)\,dt$. Find $G(-2)$, $G(-1)$, and $G(2)$. Describe the monotonicity and concavity of $G$.
+\integralgraph{-2}{2}{-2}{2}{f}{(-2,-2)--(-1,-2)--(0,2)--(1,0)--(2,0)}
+% MAT 126, Spring 2017 exams
+\rateditem{2} For $g(x)=\int_0^x f(t)\,dt$, find $g(5)$, $g(7)$, and the absolute extrema of $g$.
+\integralgraph{0}{7}{-2}{4}{f}{(0,0)--(2,-2)--(5,4)--(6,4)--(7,0)}
+% MAT 126, Fall 2016 midterm and final
+\rateditem{2} For $g(x)=\int_{-5}^xf(t)\,dt$, find $g(2)$ and the absolute extrema of $g$. Where is $g$ concave down?
+\integralgraph{-5}{3}{-2}{2}{f}{(-5,-1)--(-2,2)--(1,2)--(3,-2)}
+% MAT 126, Spring 2018 final and midterm
+\rateditem{2} Sketch $F(x)=\int_0^x|t-3|\,dt$. Indicate where the graph is concave up or down.
+% MAT 131, Spring 2019 final
+\rateditem{2} Find and classify the local extrema of $f(x)=\int_0^{4x}(t-1)^2(t-2)^3\,dt$.
+% MAT 132, Fall 2016 midterm and final
+\rateditem{2} Find and classify the critical points of $f(x)=\int_0^{\sin x}e^{t^2}\,dt$ on $[0,\pi]$.
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{2} For $F(x)=\int_0^x\frac{\sin t}t\,dt$, take the integrand to be $1$ at $t=0$. Find the $y$-intercept and all points in $[0,3\pi]$ where $F'(x)=0$.
+% MAT 131, Fall 2017 final
+\rateditem{2} For $g(x)=\int_x^1 t\ln t\,dt$ with $x>0$, find $g'$ and $g''$ and classify all local extrema.
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{2} For $F(x)=\int_x^{10}\tan t\,dt$, on what interval containing $10$ does $F'(x)=-\tan x$?
+% MAT 131, Fall 1998 practice final
+\rateditem{2} Sketch $f'(x)$ and $\int_0^x f(t)\,dt$ on separate sets of axes. Indicate any points where $f'$ is undefined.
+\integralgraph[.47cm]{0}{12}{-2}{3}{f}{(0,0)--(2,2) .. controls (2,.4) and (3.7,-1) .. (5,-1)--(7,-1) .. controls (7.7,-1) and (8.3,0) .. (9,0)--(12,0)}
+% MAT 131, Fall 2019 final
+\rateditem{3} Sketch $F(x)=\int_1^x (|t+2|-1)\,dt$ on scaled axes. Show the concavity and label at least three points.
+% MAT 126, Fall 2022 midterms
+\rateditem{3} Let $F(x)=\int_0^xg(t)\,dt$. The curved segment is a semicircle. Find $F(1)$, $F'(2)$, and $F''(1)$. Where on $[0,5]$ is $F(x)\le0$?
+\integralgraph[.48cm]{0}{5}{-1}{1}{g}{(0,-1)--(2,1) arc[start angle=180,end angle=360,radius=1]--(5,-1)}
+% MAT 131, Fall 2003 final
+\rateditem{3} Let $A(x)=\int_1^x\frac{10t}{2+t^3}\,dt$. Estimate $A(3)$ with two circumscribed rectangles of equal width. Sketch $A$ on $[-1,6]$.
+% MAT 126, 1998–99 exam and review
+\rateditem{3} For $F(x)=\int_0^xf(t)\,dt$, estimate $F(k)$ for each integer $k$ from $0$ to $8$. Sketch $F$, labeling its extrema and inflection points.
+\integralgraph{0}{8}{-2}{3}{f}{(0,3)..controls(1,2.4) and (1.75,1)..(2,0)..controls(2.4,-1.6) and (2.55,-2)..(3,-2)..controls(4,-2) and (4,-1)..(5,-1)..controls(6,-1) and (6.5,-.5)..(7,0)..controls(7.5,.5) and (7.9,1.4)..(8,2)}
+% MAT 132, Spring 2018 midterm and final
+\rateditem{3} For $F(x)=\int_{x^3}^{x^4}(\ln t)^{-2}\,dt$, $x>1$, find $F'(x)$ and the interval where $F$ is increasing.
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{3} Let $E(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,dt$. Show that $E(b)-E(a)=\frac2{\sqrt\pi}\int_a^b e^{-t^2}\,dt$. For $y=e^{x^2}E(x)$, find $y'-2xy$.
+% MAT 132, paper homework
+\rateditem{3} Let $f$ and $g$ be continuous rates. A machine costs $f(t)$ per year to maintain and loses value at a rate $g(t)$ per year. Its average annual cost through year $t>0$ is $C(t)=\frac1t\int_0^t(f(x)+g(x))\,dx$. Show that $C'(t)=0$ exactly when $C(t)=f(t)+g(t)$.
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{3} Find a continuous function $f$ and a number $a$ such that $1+\int_a^x tf(t)\,dt=x^3$ for all real $x$.
+% MAT 131, Summer 2019 final
+\rateditem{3} Find a continuous function $f$ and a number $a>0$ such that $6+\int_a^x\frac{f(t)}{t^2}\,dt=2\sqrt{x}$ for all $x>a$.
+% MAT 132, practice midterm and final exams
+\rateditem{4} Let $h(t)=\dfrac{\sin^3(\pi t)+e^{\sqrt t}}{\arctan(1-t^2)-t}$ and $G(x)=\int_0^x h(t)\,dt$. Find the right derivative of $G$ at $0$. Does $\int_0^1h'(t)\,dt=h(1)-h(0)$ hold? Explain.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{440pt}
+\subsection{Graphs of accumulation functions.}
+For each graph of $f$, sketch $F(x)=\int_0^x f(t)\,dt$. Mark all local extrema and inflection points.
+\begin{multicols}{3}
+\begin{enumerate}
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{3}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{6}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{8}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{9}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{10}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{11}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{0}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{1}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterm 1
+\rateditem{2} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{2}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{2} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{4}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{2} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{5}\input{img/integration-accumulation}}
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{2} \raisebox{\dimexpr.8em-\height\relax}{\def\accumcurve{7}\input{img/integration-accumulation}}
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
 \subsection{Derivatives of accumulation functions.}
 Find the derivative with respect to $x$ wherever it exists.
-\begin{multicols}{2}
+\begin{multicols}{3}
 \begin{enumerate}
 % Collection 5.16(a)
 \rateditem{0} $\displaystyle\int_1^x t^2\,dt$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{0} $\displaystyle\int _0^x\cos^{20}t\,dt$
+% MAT 126, Spring 2000 final
+\rateditem{0} $\displaystyle\int _3^x t\cos t\,dt$
 % Collection 5.16(b)
 \rateditem{0} $\displaystyle\int_0^x\sqrt{1+t^2}\,dt$
+% MAT 126, Fall 2014 exams
+\rateditem{0} $\displaystyle\int _4^x\frac{2}{t^3+1}\,dt$
+% MAT 126, Summer 2010 exams
+\rateditem{0} $\displaystyle\int _1^x\sin(e^{-t^2})\,dt$
 % Original worksheet D2
 \rateditem{0} $\displaystyle\int_0^1\cos(3t+4)\,dt$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{0} $\displaystyle\int _0^x(1+\sqrt t)\,dt$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int _x^1\sin(t^2+1)\,dt$
+% MAT 126, Fall 2000 exams
+\rateditem{1} $\displaystyle\int _{2x}^4\cos t\,dt$
+% MAT 131, Summer 2019 final
+\rateditem{1} $\displaystyle\int _0^{\ln x}e^t\,dt$
+% MAT 131, Fall 2018 final
+\rateditem{1} $\displaystyle\int _1^{x^2}\frac{dt}{1+t^2}$
 % Original worksheet D1
 \rateditem{1} $\displaystyle\int_0^{x^2}e^{t^2}\,dt$
 % Collection 5.31
 \rateditem{1} $\displaystyle\int_0^{\sqrt{x}}e^{-t^2}\,dt$
+% MAT 126, Spring 2019 final
+\rateditem{1} $\displaystyle\int _\pi^{x^2}\sin t\,dt$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int _3^{\sin x}\ln t\,dt$
 % Collection 5.17(b), 5.35(b) (same lower endpoint and task with a different integrand)
 \rateditem{1} $\displaystyle\int_{x^2}^1\arctan t\,dt$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int _3^{x^2}(t+\sqrt t)\,dt$
+% MAT 126, Summer 2017 midterm
+\rateditem{1} $\displaystyle\int _{e^x}^0 3\sin^2t\,dt$
+% MAT 126, Fall 2012 practice midterms
+\rateditem{1} $\displaystyle\int _{\frac12\sin x}^{1/2}\frac{dt}{\sqrt{1-t^2}}$
+% MAT 131, Spring 2016 final
+\rateditem{1} $\displaystyle\int _{e^x}^7\ln t\,dt$
+% MAT 126, Summer 2014 exams
+\rateditem{1} $\displaystyle\int _2^{x^3}(\tfrac2{3+t}+2\arctan t)\,dt$
+% MAT 126, Spring 2014 midterm
+\rateditem{1} $\displaystyle\int _1^{x^4} t e^{t/2}\,dt$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int _{\sin x}^2e^{2t}\,dt$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{1} $\displaystyle\int _0^{x^2}\sqrt{1+r^3}\,dr$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{1} $\displaystyle\int _0^{x^2}t\cos t\,dt$
+% MAT 132, Fall 2020 quizzes 1–2
+\rateditem{1} $\displaystyle\int _1^{\sqrt x}\frac{t^2}{1+t^4}\,dt$
+% MAT 126, Fall 2013 final
+\rateditem{1} $\displaystyle\int _3^{\sqrt x}\sin(t+t^2)\,dt$
+% MAT 126, Spring 2003 exams
+\rateditem{1} $\displaystyle\int _{\sqrt x}^3\frac{\cos t}t\,dt$
+% MAT 126, Spring 2015 exams
+\rateditem{1} $\displaystyle\int _3^{e^{2x}}\sec t\,dt$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} $\displaystyle\int _3^{1/x}\arctan(\ln t)\,dt$
+% MAT 126, Fall 2007 midterm
+\rateditem{2} $\displaystyle\int _x^{e^x}3\cos t\,dt$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{2} $\displaystyle\int _{\sin x}^{\cos x}(1+u^2)^{10}\,du$
+% MAT 126, Fall 2014 exams
+\rateditem{2} $\displaystyle\int _{2x}^{3x}e^{t^2}\,dt$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int_{2x}^{x^2}t\ln t\,dt$, $x>0$
 % Collection 5.17(c)
 \rateditem{2} $\displaystyle\int_{2x}^{3x}\frac{u^2-1}{u^2+1}\,du$
 % Original worksheet D3
 \rateditem{2} $\displaystyle\int_{\sin x}^{2^x}t^3\ln(4t^2+5)\,dt$
+% MAT 132, Fall 2025 midterm 1
+\rateditem{2} $\displaystyle\int _1^{x^2}\sin\sqrt{t}\,dt$
+% MAT 132, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int _{\sin x}^0\sqrt{1-t^2}\,dt$
+% MAT 126, Fall 2015 exams
+\rateditem{2} $\displaystyle\int _{\cos x}^{\sin x}e^{3t}\,dt$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int _{x^2}^{1+x^3}\frac{1-t}{1+t}\,dt$
+% MAT 131, Spring 2017 final
+\rateditem{2} $\displaystyle\int _x^{\sin x}t\cos t\,dt$
+% MAT 126, Summer 2016 final
+\rateditem{2} $\displaystyle\int _{x^2}^{1/x}e^{(v^3+7)^4}\,dv$
+% MAT 126, Fall 2015 midterms
+\rateditem{2} $\displaystyle\int _{\tan x}^{\cos x} e^{2t}\,dt$
+% MAT 126, Fall 2015 midterms
+\rateditem{2} $\displaystyle\int _{\sin x}^{\sec x} e^{4t}\,dt$
+% MAT 126, Spring 2003 exams
+\rateditem{2} $\displaystyle\int _{2x}^{x^3}e^{t^2}\,dt$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int _{x^2}^{x^3}\sqrt{1+\sin t}\,dt$
+% MAT 126, Spring 2016 quiz
+\rateditem{2} $\displaystyle\int _{\sin(x^2)}^x\frac{\ln|t|}{t^2+t^4}\,dt$
+% MAT 131, practice final and review
+\rateditem{2} $\displaystyle\int _{x^2}^{\sqrt3}\ln(\arctan t)\,dt$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int _{2x}^{x^3}\tan(\ln(t^2))\,dt$
+% MAT 126, Fall 2017 final and midterm
+\rateditem{2} $\displaystyle\int_2^{x^2}\sqrt{1-t}\,dt$. Is this integral defined for any real $x$?
 % Collection 5.17(a)
 \rateditem{3} $\displaystyle\int_1^{x^4}\sec t\,dt$. Also give its domain.
 % Collection 5.38(b)
@@ -136,46 +856,266 @@ Find the derivative with respect to $x$ wherever it exists.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
 \subsection{Integrate using \texorpdfstring{$u$}{u}-substitution.}
 \begin{multicols}{3}
-\begin{enumerate}[series=substitutions]
+\begin{enumerate}
 \rateditem{1} $\displaystyle \int \sin(3x+1)\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int (3x-1)^5\,dx$
+% MAT 125, final exam review
+\rateditem{1} $\displaystyle\int \sqrt{2+x}\,dx$
 % Collection 5.37(c)
 \rateditem{1} $\displaystyle\int\sqrt{3x+1}\,dx$
+% MAT 131, Fall 2019 final
+\rateditem{1} $\displaystyle\int \sqrt[3]{5x-9}\,dx$
 \rateditem{1} $\displaystyle \int 2x(1+x^2)^4\,dx$
+% MAT 132, Summer 2018 midterm
+\rateditem{1} $\displaystyle\int x^2\cos(x^3)\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int (x^4+4x+1)^3(4x^3+4)\,dx$
+% MAT 126, Fall 2008 practice final
+\rateditem{1} $\displaystyle\int t^2\cos(1-t^3)\,dt$
 \rateditem{1} $\displaystyle \int x^2 e^{x^3}\,dx$
+% MAT 132, Fall 2025 final
+\rateditem{1} $\displaystyle\int 2x\cos(1+x^2)\,dx$
+% MAT 131, Spring 2019 final
+\rateditem{1} $\displaystyle\int x^2\sqrt[3]{1+x^3}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int _0^2 xe^{-x^2}\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{1} $\displaystyle\int x\sqrt[3]{5-2x^2}\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int x\sqrt{7x^2+12}\,dx$
+% MAT 126, Spring 2013 quizzes 2–5
+\rateditem{1} $\displaystyle\int x^3(2x^4+3)^3\,dx$
 % Collection 5.25(b), 5.37(e)
 \rateditem{1} $\displaystyle\int_0^{\sqrt{\pi}}x\sin(x^2)\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle\int _0^1 (x^3+1)^4x^2\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{1} $\displaystyle\int _0^1 xe^{x^2}\,dx$
 \rateditem{1} $\displaystyle \int_0^{\pi/2} e^{\cos(x)}\sin(x)\,dx$
+% MAT 126, Spring 2000 midterm
+\rateditem{1} $\displaystyle\int _0^1 x\sqrt{1-x^2}\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int _0^1\frac{x^5}{\sqrt{2+x^6}}\,dx$
 \rateditem{1} $\displaystyle \int \frac{\cos(x)}{2+\sin(x)}\,dx$
+% MAT 126, Fall 2020 midterm 2
+\rateditem{1} $\displaystyle\int_0^a xe^{-x^2}\,dx$, $a>0$
+% MAT 126, written exercises on techniques of integration
+\rateditem{1} $\displaystyle\int _0^7\sqrt{4+3x}\,dx$
 % Collection 5.29(b) shares this integrand.
 \rateditem{1} $\displaystyle \int_0^1 \frac{x}{1+x^2}\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle\int _0^\pi e^{\sin x}\cos x\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int \frac{2x+2}{x^2+2x-3}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _0^1x^4(1+x^5)^{20}\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{1} $\displaystyle\int (x+1)\cos(x^2+2x+1)\,dx$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{1} $\displaystyle\int _0^\pi e^{-\cos x}\sin x\,dx$
 \rateditem{1} $\displaystyle \int \frac{(\ln x)^3}{x}\,dx$
+% MAT 131, Summer 2019 final
+\rateditem{1} $\displaystyle\int \frac{x^2}{x^3+1}\,dx$
 \rateditem{1} $\displaystyle \int \frac{x}{\sqrt{4-x^2}}\,dx$
+% MAT 126, Fall 2017 final and midterm
+\rateditem{1} $\displaystyle\int _0^{\pi/3}2e^{\cos x}\sin x\,dx$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{1} $\displaystyle\int \frac{dx}{x\ln x}$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{1} $\displaystyle\int \frac{\cos\sqrt x}{\sqrt x}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int e^x\sqrt[3]{1+e^x}\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{1} $\displaystyle\int \frac{x}{x^2+2}\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \frac{x}{(4x^2+1)^3}\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{1} $\displaystyle\int _0^{\sqrt[3]\pi}x^2\sin(x^3)\,dx$
+% MAT 131, Spring 2016 final
+\rateditem{1} $\displaystyle\int \frac{\sin x}{\cos^3x}\,dx$
+% MAT 126, Spring 2015 exams
+\rateditem{1} $\displaystyle\int _0^{\pi/6}e^{\sin x}\cos x\,dx$
+% MAT 132, Fall 2010 and Fall 2011 exams
+\rateditem{1} $\displaystyle\int _1^2\frac{(\ln x)^2+1}{x}\,dx$
+% MAT 132, Spring 2000 final and midterm
+\rateditem{1} $\displaystyle\int \frac{e^x}{e^x+e}\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{1} $\displaystyle\int _0^{\ln 2}\frac{e^x}{1+e^x}\,dx$
+% MAT 132, Fall 2020 quizzes
+\rateditem{1} $\displaystyle\int \frac{\sin x}{2+\cos x}\,dx$
 \rateditem{1} $\displaystyle \int_1^4 \frac{(1+\sqrt{x})^2}{\sqrt{x}}\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{1} $\displaystyle\int \sin^9x\cos x\,dx$
+% MAT 131, Summer 2014 final
+\rateditem{1} $\displaystyle\int \sin x\cos(\cos x)\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int _0^1 \sqrt{1+e^{-x}}\,e^{-x}\,dx$
+% MAT 126, Spring 2000 final
+\rateditem{1} $\displaystyle\int x\sin(x^2-5)\,dx$
 \rateditem{1} $\displaystyle \int \frac{e^{1/x}}{x^2}\,dx$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{1} $\displaystyle\int \sin^2 x\cos x\,dx$
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{1} $\displaystyle\int \cos^2 x\sin x\,dx$
+% MAT 126, Fall 2020 midterm 1, version 2
+\rateditem{1} $\displaystyle\int _0^\pi e^{\cos x}\sin x\,dx$
+% MAT 132, Fall 2010 and Fall 2011 exams
+\rateditem{1} $\displaystyle\int \frac{\ln(3t)}{t}\,dt$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int \frac{\cos x}{1+\sin^2 x}\,dx$
+% MAT 126, Fall 2000 exams
+\rateditem{1} $\displaystyle\int \frac{\sin y}{1+\cos^2y}\,dy$
 % Collection 5.32(d) uses the same arctangent substitution.
 \rateditem{1} $\displaystyle \int_0^1 \frac{(\arctan x)^3}{1+x^2}\,dx$
+% MAT 131, Spring 2019 final
+\rateditem{1} $\displaystyle\int _1^e\frac{\ln^2 x}{x}\,dx$
+% MAT 126, Fall 2020 midterm 3
+\rateditem{1} $\displaystyle\int \frac{dx}{x\ln^2 x}$
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int _{1/\pi}^{2/\pi}\frac{\sin(1/x)}{x^2}\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \frac{\sin(5/x)}{x^2}\,dx$
+% MAT 126, Spring 2015 exams
+\rateditem{1} $\displaystyle\int _{\sqrt{\pi/2}}^{\sqrt\pi}x\cos(x^2)\,dx$
+% MAT 126, Fall 2014 exams
+\rateditem{1} $\displaystyle\int \sec^2x\,e^{\tan x}\,dx$
+% MAT 132, Spring 2002 exam and review
+\rateditem{1} $\displaystyle\int x^3\sqrt[3]{3x^4+5}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{1} $\displaystyle\int \frac{x}{(x^2+1)^2}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{1} $\displaystyle\int \frac{e^x}{1+e^x}\,dx$
+% MAT 126, Fall 2018 final
+\rateditem{1} $\displaystyle\int \frac{4x-2}{x^2-x+4}\,dx$
+% MAT 126, Spring 2019 midterm 2
+\rateditem{1} $\displaystyle\int \cot x\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int \tan(5x)\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \frac{\sec^2\sqrt x}{\sqrt x}\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \sin(\sin\theta)\cos\theta\,d\theta$
+% MAT 131, Fall 2008 final
+\rateditem{1} $\displaystyle\int _{\pi/4}^{\pi/3}\frac{\sin\theta}{\cos\theta}\,d\theta$
+% MAT 126, written exercises on techniques of integration
+\rateditem{1} $\displaystyle\int \frac{dt}{(1+3t)^4}$
+% MAT 132, Fall 1998 review and exams
+\rateditem{1} $\displaystyle\int \frac{e^{2x}}{(1+e^{2x})^3}\,dx$
+% MAT 126, Spring 2017 quizzes 1–3
+\rateditem{1} $\displaystyle\int \frac{\csc x\cot x}{\sqrt{\csc x}}\,dx$
+% MAT 126, Spring 2017 quizzes 1–3
+\rateditem{1} $\displaystyle\int \frac{\csc^2x}{\sqrt{\cot x}}\,dx$
 % Collection 5.25(c), 5.32(c)
 \rateditem{1} $\displaystyle\int_0^{\pi/4}\tan x\,dx$
+% MAT 131, Fall 2018 final
+\rateditem{1} $\displaystyle\int _1^4\frac{e^{\sqrt x}}{\sqrt x}\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{1} $\displaystyle\int \tan^3x\sec^2x\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _0^{13}\frac{dx}{\sqrt[3]{(1+2x)^2}}$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _e^{e^4}\frac{\sqrt{\ln x}}{x}\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int \frac{e^{\sqrt{x+1}}}{\sqrt{x+1}}\,dx$
+% MAT 132, Spring 2002 exam and review
+\rateditem{1} $\displaystyle\int \frac1{x^2}\cos\frac1x\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{1} $\displaystyle\int \sin x\sqrt{2+\cos x}\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{1} $\displaystyle\int \frac{\sin(\pi t)}{1+\cos(\pi t)}\,dt$
+% MAT 126, Fall 2015 midterms
+\rateditem{1} $\displaystyle\int x\sqrt{4+3x^2}\,dx$
+% MAT 126, Fall 2015 midterms
+\rateditem{1} $\displaystyle\int x^2\sqrt{3-x^3}\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _{\pi/4}^{\pi/3}\frac{\sec^2 x}{\tan x}\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int \frac{x\sin(x^2+1)}{\cos(x^2+1)}\,dx$
+% MAT 126, Fall 2017 final and midterm
+\rateditem{1} $\displaystyle\int \frac{x}{\csc(x^2)}\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \sin^4(3x)\cos(3x)\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{1} $\displaystyle\int _2^4\frac{x}{\sqrt{x-1}}\,dx$
+% MAT 126, Fall 2017 final and midterm
+\rateditem{1} $\displaystyle\int 2\cos^4 x\sin x\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int \frac{\cos x}{1-\cos^2x}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \frac{x}{1+x^4}\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{2} $\displaystyle\int \frac{t}{\sqrt{t+1}}\,dt$
+% MAT 131, Summer 2014 final
+\rateditem{2} $\displaystyle\int \frac{x}{\sqrt{1-x^4}}\,dx$
+% MAT 132, Spring 2017 midterms
+\rateditem{2} $\displaystyle\int _0^1\frac{1+(\arctan x)^2}{1+x^2}\,dx$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{2} $\displaystyle\int _0^{1/2}\frac{\arcsin x}{\sqrt{1-x^2}}\,dx$
+% MAT 131, Fall 2008 final
+\rateditem{2} $\displaystyle\int _1^{\sqrt3}\frac{\arctan x}{1+x^2}\,dx$
+% MAT 126, Spring 2019 midterm 2
+\rateditem{2} $\displaystyle\int \frac{x}{\sec(x^2)}\,dx$
+% MAT 132, Spring 2017 midterms
+\rateditem{2} $\displaystyle\int \frac{\cos x\sin x}{2-\cos x}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _1^2x\sqrt{x^2-1}\,dx$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{2} $\displaystyle\int x\sin(x^2-5)\cos(x^2-5)\,dx$
+% MAT 126, Summer 2014 exams
+\rateditem{2} $\displaystyle\int _e^{e^3}\frac{-2}{x(\ln x)^3}\,dx$
+% MAT 126, Summer 2014 exams
+\rateditem{2} $\displaystyle\int \frac{\cos(\ln x)+6(\ln x)^5}{x}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int \frac{\arctan\sqrt x}{\sqrt x}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _{\pi/4}^{\pi/3}\csc^2 t\cot t\,dt$
+% MAT 126, Fall 2020 midterm 1
+\rateditem{2} $\displaystyle\int_0^1x^{n-1}\sqrt{1-x^n}\,dx$, for integers $n\ge1$.
+% MAT 126, Fall 2012 practice midterms
+\rateditem{2} $\displaystyle\int _1^e\frac{\cos(\ln x)\sin^2(\ln x)}{x}\,dx$
+% MAT 132, Spring 2002 exam and review
+\rateditem{2} $\displaystyle\int x(x-10)^{20}\,dx$
+% MAT 126, Spring 2017 quizzes 1–3
+\rateditem{2} $\displaystyle\int x\sqrt{x+2}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int \frac{dx}{x+x\ln^2x}$
+% MAT 132, Fall 1998 review and exams
+\rateditem{2} $\displaystyle\int \frac{dx}{1+\sqrt x}$
 \rateditem{2} $\displaystyle \int \frac{\cos(\ln x)}{x(2+\sin(\ln x))}\,dx$
+% MAT 126, Fall 2018 midterm 2
+\rateditem{2} $\displaystyle\int _1^{e^\pi}\frac{\sin(\ln x)\cos^6(\ln x)}{x}\,dx$
+% MAT 126, Summer 2016 final
+\rateditem{2} $\displaystyle\int w^4e^{-w^5}(e^{-w^5}+7)^3\,dw$
 % Collection 5.32(e)
 \rateditem{2} $\displaystyle\int\frac{\sin(e^{2x})}{e^{-2x}}\,dx$
+% MAT 131, Fall 2019 final
+\rateditem{2} $\displaystyle\int e^x\tan(e^x)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _1^{e^\pi}\frac{\cos(\ln x)\sin^2(\ln x)}x\,dx$
+% MAT 131, Spring 2006 final
+\rateditem{2} $\displaystyle\int _{1/2}^2\frac{(\ln x)^2}x\,dx$
 % Collection 5.29(e)
 \rateditem{2} $\displaystyle\int_0^{\pi/4}\frac{\sin\theta}{1-\sin^2\theta}\,d\theta$
 % Collection 5.29(d), 5.36(e)
 \rateditem{2} $\displaystyle\int\frac{\sin(2\theta)}{1+\cos^2\theta}\,d\theta$
+% MAT 131, practice final and review
+\rateditem{2} $\displaystyle\int \frac{\sin(2x)}{1+\sin^2 x}\,dx$
+% MAT 126, 1998–99 exam and review
+\rateditem{2} $\displaystyle\int _0^1 x^2(1-x)^{12}\,dx$
 % Collection 5.25(d)
 \rateditem{2} $\displaystyle\int_0^{\pi/2}\sin^3 x\,dx$
 % Collection 5.29(h)
 \rateditem{2} $\displaystyle\int_0^1\frac{2x\ln\!\sqrt{x^2+1}}{x^2+1}\,dx$
-\end{enumerate}
-\end{multicols}
-\newpage
-\begin{multicols}{3}
-\begin{enumerate}[resume=substitutions]
+% MAT 126, Fall 2020 midterm 2
+\rateditem{2} $\displaystyle\int \cot x\ln(\sin x)\,dx$
 \rateditem{2} $\displaystyle \int x^3\sqrt{1+x^2}\,dx$
 \rateditem{2} $\displaystyle \int \frac{e^{2x}}{\sqrt{1+e^x}}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _0^1\frac{r^3}{\sqrt{4+r^2}}\,dr$
 % Collection 5.3
 \rateditem{2} For $p>0$ and $b>1$, evaluate $\int_1^b x^{p-1}\,dx$ with $u=\ln x$. Give the antiderivative in $u$ and then in $x$. How does it compare with the power rule?
 % Collection 5.18, 5.25(a)
@@ -189,21 +1129,128 @@ Find the derivative with respect to $x$ wherever it exists.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
 \subsection{Integrate by parts.}
 \begin{multicols}{3}
 \begin{enumerate}
 \rateditem{1} $\displaystyle \int x e^x\,dx$
 \rateditem{1} $\displaystyle \int x\sin(2x)\,dx$
+% MAT 132, Fall 2025 midterm 1
+\rateditem{1} $\displaystyle\int _0^2 xe^{-x}\,dx$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{1} $\displaystyle\int te^{-2t}\,dt$
 \rateditem{1} $\displaystyle \int_0^{\pi} x\cos(x)\,dx$
 \rateditem{1} $\displaystyle \int x\ln(x)\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int \sqrt x\ln x\,dx$
 \rateditem{1} $\displaystyle \int_1^e \frac{\ln(x)}{x^2}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _0^1xe^{2x}\,dx$
 \rateditem{1} $\displaystyle \int_0^{\pi/4} x\sec^2(x)\,dx$
 \rateditem{1} $\displaystyle \int x^2\cos(x)\,dx$
 \rateditem{1} $\displaystyle \int_0^1 x^2 e^{-x}\,dx$
+% MAT 126, Spring 2019 final
+\rateditem{1} $\displaystyle\int (x^2+1)\sin x\,dx$
+% MAT 126, Spring 2003 exams
+\rateditem{1} $\displaystyle\int _0^{\pi/4}x\sin(4x)\,dx$
 \rateditem{1} $\displaystyle \int x^3\cos(2x)\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int x^3\sin x\,dx$
+% MAT 126, Spring 2018 final and midterm
+\rateditem{1} $\displaystyle\int x^2\ln x\,dx$
+% MAT 126, Fall 2015 midterms
+\rateditem{1} $\displaystyle\int x\cos(2x)\,dx$
+% MAT 126, Spring 2000 final
+\rateditem{1} $\displaystyle\int _0^{23} xe^{-2x}\,dx$
+% MAT 126, Spring 2010 final
+\rateditem{1} $\displaystyle\int p^6\ln p\,dp$
+% MAT 126, Fall 2015 exams
+\rateditem{1} $\displaystyle\int _1^2 x\ln x\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \ln(2x+3)\,dx$
+% MAT 132, Fall 2019 quiz
+\rateditem{1} $\displaystyle\int \ln\sqrt[4]x\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int \arcsin x\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int _0^\pi t\sin(3t)\,dt$
+% MAT 132, Fall 2018 midterm 1
+\rateditem{1} $\displaystyle\int _0^\pi x\cos(2x)\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} $\displaystyle\int \arccos x\,dx$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{2} $\displaystyle\int _0^1\arctan x\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int _1^4\sqrt t\ln t\,dt$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} $\displaystyle\int x\ln(3x)\,dx$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int x\sec^2x\,dx$
+% MAT 132, Fall 2010 and Fall 2011 exams
+\rateditem{2} $\displaystyle\int _1^{e^2} x^3\ln x\,dx$
+% MAT 126, Spring 2000 midterm
+\rateditem{2} $\displaystyle\int _{-1}^1xe^x\,dx$
+% MAT 132, Fall 2019 quiz
+\rateditem{2} $\displaystyle\int \arctan(3x)\,dx$
+% MAT 132, Spring 2016 exams
+\rateditem{2} $\displaystyle\int _1^2 t^2\ln t\,dt$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int x\arctan x\,dx$
+% MAT 126, Fall 2015 midterms
+\rateditem{2} $\displaystyle\int _1^{e^3} x\ln x\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int \sqrt{x}\ln^2 x\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} $\displaystyle\int _0^\pi x^2\sin x\,dx$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int (\ln x)^3\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int _{\pi/4}^{\pi/2}\frac{x}{\sin^2x}\,dx$
 \rateditem{2} $\displaystyle \int (\ln x)^2\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int x\sin^2 x\cos x\,dx$
+% MAT 132, Summer 2018 midterm
+\rateditem{2} $\displaystyle\int _1^e(\ln x)^2\,dx$
+% MAT 126, Fall 2017 final and midterm
+\rateditem{2} $\displaystyle\int x^2e^{2x}\,dx$
+% MAT 132, Fall 2017 midterm
+\rateditem{2} $\displaystyle\int x^{-3}\ln(x^2)\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int x^2\cos(mx)\,dx$, \quad $m\ne0$.
+% MAT 126, Spring 2019 quiz 5
+\rateditem{2} $\displaystyle\int _0^1(x^2+1)e^{-x}\,dx$
 \rateditem{2} $\displaystyle \int_1^e x(\ln x)^2\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int 2^x\cos x\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int _0^{\pi/2}x^2\cos(2x)\,dx$
 \rateditem{2} $\displaystyle \int e^{2x}\cos(x)\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int \frac{\ln x}{\sqrt x}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int e^{-\theta}\cos(2\theta)\,d\theta$
+% MAT 126, Spring 2019 quizzes
+\rateditem{2} $\displaystyle\int x\ln(x+1)\,dx$
+% MAT 132, Spring 2017 quizzes
+\rateditem{2} $\displaystyle\int e^{2x}\sin(3x)\,dx$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int _0^\pi e^x\sin(\pi-x)\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{3} $\displaystyle\int _{-\pi/2}^{\pi/2}e^x\cos x\,dx$
+% MAT 126, written homework
+\rateditem{3} For each positive integer $n$, express $\int x^n e^x\,dx$ in terms of $\int x^{n-1}e^x\,dx$. Use your formula to find $\int x^4e^x\,dx$.
+% MAT 126, Spring 2003 exams
+\rateditem{3} $\displaystyle\int _0^{\pi/2}e^{-x}\cos(2x)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{3} $\displaystyle\int \cos(\ln x)\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{3} $\displaystyle\int \sin(\ln x)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{3} Evaluate $\displaystyle\lim_{n\to\infty}\int_0^{2\pi}x\sin(nx)\,dx$ for positive integers $n$.
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{3} $\displaystyle\int_0^{2\pi}e^{-x}\sin(nx)\,dx$, $n$ a positive integer.
+% MAT 126, written exercises on techniques of integration
+\rateditem{3} For an integer $n\ge2$, express $\int\cos^n x\,dx$ in terms of $\int\cos^{n-2}x\,dx$. Use the relation to integrate $\cos^2x$ and $\cos^4x$.
 \rateditem{3} $\displaystyle \int_0^1 x^2\arctan(x)\,dx$
 \rateditem{3} $\displaystyle \int_0^{\pi/2} x^2\sin^2(x)\,dx$
 \rateditem{3} $\displaystyle \int \sec^3(x)\,dx$
@@ -213,26 +1260,193 @@ Find the derivative with respect to $x$ wherever it exists.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
 \subsection{Integrate using partial fractions.}
 \begin{multicols}{3}
 \begin{enumerate}
 \rateditem{1} $\displaystyle \int \frac{5}{(x-1)(x+2)}\,dx$
+% MAT 126, Spring 2013 quizzes 2–5
+\rateditem{1} $\displaystyle\int \frac{dx}{x(x+1)}$
 \rateditem{1} $\displaystyle \int_0^1 \frac{1}{(x+1)(x+3)}\,dx$
+% MAT 132, Summer 2019 final
+\rateditem{1} $\displaystyle\int _0^2\frac{dx}{x^2+5x+6}$
+% MAT 132, Fall 2021 practice exams
+\rateditem{1} $\displaystyle\int \frac{2-x}{x(x+1)}\,dx$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{1} $\displaystyle\int \frac{3}{(2x+1)(x-1)}\,dx$
 \rateditem{1} $\displaystyle \int \frac{2x+1}{x^2-x-6}\,dx$
+% MAT 126, Spring 2019 final
+\rateditem{1} $\displaystyle\int \frac{5x-5}{x^2-x-6}\,dx$
+% MAT 126, Spring 2019 midterm 2
+\rateditem{1} $\displaystyle\int \frac{3x+5}{x^2+4x+3}\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int \frac{8x-7}{x^2-6x+5}\,dx$
+% MAT 132, practice problems
+\rateditem{1} $\displaystyle\int \frac{dx}{(2x+5)(x-2)}$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{1} $\displaystyle\int \frac{dx}{x^2-1}$
+% MAT 126, Fall 2008 practice final
+\rateditem{1} $\displaystyle\int \frac{x-1}{x^2+3x+2}\,dx$
 \rateditem{1} $\displaystyle \int \frac{x+4}{x(x-1)(x+2)}\,dx$
 \rateditem{1} $\displaystyle \int \frac{1}{x^2(x-2)}\,dx$
+% MAT 132, paper homework
+\rateditem{1} $\displaystyle\int \frac{2x}{(x+3)(3x+1)}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{1} $\displaystyle\int \frac{x+9}{x^2-1}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int \frac{x+4}{(x-1)(x+6)}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int \frac{x}{(x-3)(x+1)}\,dx$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{1} $\displaystyle\int \frac{12x-8}{x^2-1}\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int \frac{x}{x^2+3x-4}\,dx$
+% MAT 126, Spring 2018 final and midterm
+\rateditem{1} $\displaystyle\int \frac{5x-10}{x^2-3x-4}\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{1} $\displaystyle\int _9^{10}\frac{dx}{x^2+9x+20}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int \frac{2x-1}{(x-1)^2}\,dx$
+% MAT 132, Spring 2017 midterms
+\rateditem{2} $\displaystyle\int _1^3\frac{3x+1}{x^2-2x-15}\,dx$
+% MAT 132, Fall 2017 midterm
+\rateditem{2} $\displaystyle\int \frac{x+1}{-x^2+6x+27}\,dx$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int \frac{11x+17}{2x^2+7x-4}\,dx$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int \frac{5x-5}{3x^2-8x-3}\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{2} $\displaystyle\int \frac{5x-4}{2x^2+x-1}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \frac{dx}{x^3+5x}$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \frac{3x+2}{x^3-x^2-2x}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\int \frac{dx}{x^3+x^2-2x}$
 \rateditem{2} $\displaystyle \int_1^2 \frac{3x+2}{x(x+1)^2}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \frac{x^2-1}{x^3+x}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _0^1\frac{x-1}{x^2+3x+2}\,dx$
 \rateditem{2} $\displaystyle \int \frac{x+3}{(x-1)(x^2+1)}\,dx$
+% MAT 126, Fall 2018 midterm 2
+\rateditem{2} $\displaystyle\int \frac{5x^2-x+3}{x(x^2+1)}\,dx$
 \rateditem{2} $\displaystyle \int_0^1 \frac{x^2+2}{(x+2)(x^2+1)}\,dx$
+% MAT 132, Fall 2025 midterm 1
+\rateditem{2} $\displaystyle\int \frac{11x^2-2x+5}{2x^3+2x}\,dx$
 \rateditem{2} $\displaystyle \int \frac{x+1}{(x^2+1)(x^2+4)}\,dx$
+% MAT 126, Fall 2018 final
+\rateditem{2} $\displaystyle\int _1^3\frac{x^2+3x+4}{x^2(4-x)}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \frac{2x^2+5}{(x^2+1)(x^2+4)}\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{2} $\displaystyle\int _{-1}^0\frac{x}{(x-1)(x+2)}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int \frac{x^3-6x}{x^2+4x+4}\,dx$
+% MAT 132, Spring 2013 midterm
+\rateditem{2} $\displaystyle\int \frac{3x-4}{x^3-x}\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{2} $\displaystyle\int _{-1/2}^{1/2}\frac{dx}{1-x^2}$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \frac{x-2}{(2x-1)^2(x-1)}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int \frac{x^2+1}{x^2-3x+2}\,dx$
+% MAT 126, Spring 2016 quiz
+\rateditem{2} $\displaystyle\int \frac3{x(x+1)^2}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int \frac{x^3+1}{x^2-4x+3}\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int \frac{-2x^2-22x-11}{x^3-8x^2-x+8}\,dx$
+% MAT 132, Spring 2014 final
+\rateditem{2} $\displaystyle\int \frac{x^2+2x-2}{x^3-2x^2+x}\,dx$
+% MAT 132, Fall 2010 and Fall 2011 exams
+\rateditem{2} $\displaystyle\int \frac{x-2}{x^3+x}\,dx$
+% MAT 126, Spring 2003 exams
+\rateditem{2} $\displaystyle\int \frac{2x^2-x+4}{x^3+4x}\,dx$
+% MAT 126, Fall 2015 midterms
+\rateditem{2} $\displaystyle\int \frac{x^2+2x-8}{(x^2+1)(4x-1)}\,dx$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int \frac{3x^2-x+2}{x^3+x}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\int \frac{dx}{(x+1)(x^2+1)}$
+% MAT 126, Fall 2015 exams
+\rateditem{2} $\displaystyle\int \frac{11x^2-12x+5}{(x^2+1)(x-2)}\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{2} $\displaystyle\int \frac{2x^2-x+1}{(x^2+1)(x-1)}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\int \frac{2x+1}{(x+1)(x^2+2)}\,dx$
+% MAT 126, Spring 2018 final and midterm
+\rateditem{2} $\displaystyle\int \frac{x^2+x-2}{(3x-1)(x^2+1)}\,dx$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int \frac{2x^2-8x+3}{(1-x)^2(x+2)}\,dx$
+% MAT 126, Fall 2017 final and midterm
+\rateditem{2} $\displaystyle\int \frac{x^2+1}{x^2-2x}\,dx$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{2} $\displaystyle\int \frac{4x^3+x+2}{x^2+1}\,dx$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{2} $\displaystyle\int \frac{3x^3-3x^2+1}{x^2+2}\,dx$
+% MAT 126, Fall 2020 midterm 3
+\rateditem{2} $\displaystyle\int_0^1\frac{x^3+x^2-4}{x^2-4}\,dx$. Also give the polynomial part and the partial fraction decomposition of the remainder.
+% MAT 132, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int \frac{x^2+2x+3}{x^2+x-2}\,dx$
+% MAT 126, Fall 2022 midterms
+\rateditem{2} $\displaystyle\int \frac{5}{(x+2)(x^2+1)}\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{3} $\displaystyle\int \frac{dx}{x^3-8}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{3} $\displaystyle\int \frac{x^2+3x-1}{x^3-1}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{3} $\displaystyle\int _0^1\frac{x^3-4x-10}{x^2-x-6}\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{3} $\displaystyle\int \frac{3x^2-2x+3}{(x^2-1)(x^2+1)}\,dx$
+% MAT 126, Fall 2012 practice midterms
+\rateditem{3} $\displaystyle\int \frac{x^3-2x^2-7x+10}{x^2-5x+6}\,dx$
 % Collection 5.28
 \rateditem{3} For $r,s\ne0$, set $v=x^2$ in $\displaystyle\int\frac{dx}{x(rx^2+s)}$. Give the antiderivative in $x$. What changes when $s=0$?
+% MAT 126, Fall 2020 midterm 3
+\rateditem{3} The graph shows a proper rational function in lowest terms. Its denominator has degree five and contains the factor $x^2+1$. Give the form of the partial fraction decomposition. Which linear factor is repeated?
+\par\nobreak\smallskip\nobreak\makebox[\linewidth]{\input{img/integration-partial-fractions}}
+% MAT 126, Fall 2016 midterm 2
+\rateditem{3} $\displaystyle\int _2^3\frac{4x^3-5x^2-2x+1}{x^2(1+x)(1-x)}\,dx$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
+\subsection{Set up trigonometric substitutions.}
+For each equation, draw a right triangle with acute angle $\theta$ and label its sides in terms of $x$ and $a$. For each radical, choose a substitution, rewrite the expression without radicals, and state the range of the angle.
+\begin{multicols}{3}
+\begin{enumerate}
+% MAT 126, Fall 2020 quiz 9
+\rateditem{0} $\displaystyle \sin\theta=\frac xa$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{0} $\displaystyle \cos\theta=\frac xa$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{0} $\displaystyle \tan\theta=\frac xa$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle \sqrt{4-9x^2}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle \sqrt{13+25x^2}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle (7t^2-3)^{3/2}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle \sqrt{(w+3)^2-100}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle \sqrt{4(9t-5)^2+1}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle \sqrt{1-4z-2z^2}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle (x^2-8x+21)^{3/2}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle \sqrt{e^{8x}-9}$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
 \subsection{Integrate using trigonometric substitution.}
 \begin{multicols}{3}
 \begin{enumerate}
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int \frac{7}{\sqrt{1-x^2}}\,dx$
 % Collection 5.23(c,g)
 \rateditem{1} $\displaystyle\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}$
 \rateditem{1} $\displaystyle \int_2^4 \frac{1}{x\sqrt{x^2-1}}\,dx$
@@ -240,59 +1454,398 @@ Find the derivative with respect to $x$ wherever it exists.
 \rateditem{1} $\displaystyle \int \sqrt{16-x^2}\,dx$
 \rateditem{1} $\displaystyle \int \frac{x^2}{\sqrt{9-x^2}}\,dx$
 \rateditem{1} $\displaystyle \int_0^1 \frac{x^2}{\sqrt{4-x^2}}\,dx$
+% MAT 126, Spring 2016 quiz
+\rateditem{2} $\displaystyle\int \frac{x}{\sqrt{x^2-4}}\,dx$
+% MAT 126, Spring 2019 final
+\rateditem{2} $\displaystyle\int \frac{dx}{x^2\sqrt{9-x^2}}$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\int \sqrt{1-7w^2}\,dw$
 \rateditem{2} $\displaystyle \int \frac{1}{x^2\sqrt{x^2-9}}\,dx$
 \rateditem{2} $\displaystyle \int \frac{\sqrt{x^2-4}}{x}\,dx$
+% MAT 126, Fall 2018 final
+\rateditem{2} $\displaystyle\int _{3/2}^{3/\sqrt2}\frac{dx}{x^2\sqrt{9-x^2}}$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \frac{dx}{\sqrt{1+x^2}}$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{2} $\displaystyle\int \sqrt{x^2-16}\,dx$
 \rateditem{2} $\displaystyle \int \frac{x^2}{(1+x^2)^{5/2}}\,dx$
 \rateditem{2} $\displaystyle \int_0^2 \frac{1}{(x^2+4)^2}\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} $\displaystyle\int \frac{x^3}{\sqrt{x^2-4}}\,dx$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int \frac{x^3}{\sqrt{36-9x^2}}\,dx$
+% MAT 132, Spring 2013 midterm
+\rateditem{2} $\displaystyle\int _1^2\frac{\sqrt{t^2-1}}t\,dt$
+% MAT 126, 2013–15 quizzes
+\rateditem{2} $\displaystyle\int x^2\sqrt{9-x^2}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _0^2x^2\sqrt{4-x^2}\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{2} $\displaystyle\int \frac{dx}{x^2\sqrt{x^2+4}}$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int \frac{\sqrt{16-x^2}}{x^2}\,dx$
+% MAT 126, Fall 2013 midterm 2
+\rateditem{2} $\displaystyle\int \frac{\sqrt{x^2-9}}{x}\,dx$
+% MAT 126, Summer 2017 midterm
+\rateditem{3} $\displaystyle\int \frac{dt}{t^3\sqrt{t^2-4}}$
+% MAT 126, written exercises on techniques of integration
+\rateditem{3} $\displaystyle\int \frac{\sqrt{x^2-1}}{x^3}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{3} $\displaystyle\int x^4\sqrt{x^2-9}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{3} $\displaystyle\int x^4\sqrt{x^2+9}\,dx$
+% MAT 126, Fall 2000 exams
+\rateditem{3} $\displaystyle\int \frac{dx}{\sqrt{x^2+2x+10}}$
+% MAT 126, Fall 2020 class exercises
+\rateditem{3} $\displaystyle\int \frac{\sqrt{4-x^2}}x\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{3} $\displaystyle\int _3^5\sqrt{x^2-9}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{3} $\displaystyle\int \frac{dx}{\sqrt{9x^2-36x+37}}$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{3} $\displaystyle\int x^4\sqrt{1+x^2}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{3} $\displaystyle\int \frac{\sqrt{x^2+16}}{x^4}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{3} $\displaystyle\int t^3(3t^2-4)^{3/2}\,dt$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{3} $\displaystyle\int _1^4 2z^5\sqrt{2+9z^2}\,dz$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{3} $\displaystyle\int \cos x\sqrt{9+25\sin^2x}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{4} $\displaystyle\int \frac{(z+3)^5}{(40-6z-z^2)^{3/2}}\,dz$
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{110pt}
+\subsection{Integrate trigonometric functions.}
+\begin{multicols}{3}
+\begin{enumerate}
+% MAT 126, Spring 2019 midterm 2
+\rateditem{1} $\displaystyle\int (x+\sin^2 x)\,dx$
+% MAT 131, Spring 2019 final
+\rateditem{1} $\displaystyle\int _0^{\pi/6}\sin^2 x\,dx$
+% MAT 131, Fall 2018 final
+\rateditem{1} $\displaystyle\int \sec^3 x\tan x\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int \sin^2(5x)\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{1} $\displaystyle\int _0^\pi 2\cos^2 x\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{1} $\displaystyle\int \frac{\sin(2x)}{\cos x}\,dx$
+% MAT 126, Summer 2017 midterm
+\rateditem{1} $\displaystyle\int (\cos^2 x-\sin^2 x)\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int \frac{dx}{\sec(2x)}$
+% MAT 126, Spring 2013 quizzes 2–5
+\rateditem{1} $\displaystyle\int _0^{\pi/2}\sin^2 x\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{1} $\displaystyle\int \sin^2(x+2)\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{1} $\displaystyle\int \tan^2x\,dx$
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{1} $\displaystyle\int \frac{\sin^3 x}{1-\cos^2 x}\,dx$
+% MAT 132, Spring 2000 final and midterm
+\rateditem{1} $\displaystyle\int \sec^2x\tan x\,dx$
+% MAT 126, integration practice
+\rateditem{1} $\displaystyle\int \tan^2x\sec^2x\,dx$
+% MAT 132, Spring 2017 quizzes
+\rateditem{1} $\displaystyle\int _0^1\tan^2x\sec^2x\,dx$
+% MAT 126, Fall 2015 midterms
+\rateditem{1} $\displaystyle\int \frac{\sin x+\sin x\tan^2x}{\sec^2x}\,dx$
+% MAT 126, Fall 2015 midterms
+\rateditem{1} $\displaystyle\int \frac{\csc^2x-\csc^2x\cos^2x}{\sin^2x}\,dx$
+% MAT 126, Spring 2019 final
+\rateditem{2} $\displaystyle\int \sin^4 x\cos^3 x\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{2} $\displaystyle\int \sin^3(5x)\cos^2(5x)\,dx$
+% MAT 126, Fall 2020 midterm 3
+\rateditem{2} $\displaystyle\int \cos^4 x\sin^7 x\,dx$
+% MAT 126, Fall 2020 midterm 3
+\rateditem{2} $\displaystyle\int \cos(5x)\cos(4x)\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \cos^4 x\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \tan^2 x\sec^4 x\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{2} $\displaystyle\int _0^\pi(\cos^2 x+\cos^2(2x))\,dx$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int \cos^5(3x)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _{\pi/3}^{\pi/2}\sin^3 x\cos^2 x\,dx$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{2} $\displaystyle\int \sin^3x\cos^4x\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{2} $\displaystyle\int \sec^4x\,dx$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int \sin^3x\cos^3x\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _0^{\pi/4}\cos^5x\,dx$
+% MAT 132, Fall 2019 quiz
+\rateditem{2} $\displaystyle\int _0^{\pi/6}\sin^3x\,dx$
+% MAT 126, Spring 2017 quiz 4
+\rateditem{2} $\displaystyle\int _0^{\pi/2}3\sin^3x\,dx$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int \sin^4(2t)\cos^3(2t)\,dt$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\int \sin^5x\cos^3x\,dx$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int \tan^3x\sec^4x\,dx$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int \cos^4(3x)\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} $\displaystyle\int \cos^3(9x)\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{2} $\displaystyle\int \frac{\sec^2x-\sec^2x\sin^2x}{\cos^2 x}\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{2} $\displaystyle\int _0^{\pi/2}\sin^5x\cos^3x\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int \frac{\sin^2x}{\sec x-\sec x\cos^2x}\,dx$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} Prove that on any interval where $\sec x$ is defined, $\int\sec x\,dx=\frac12\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C$.
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _0^{\pi/4}\tan^2x\sec^4x\,dx$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int _0^{\pi/2}\cos^4x\,dx$
+% MAT 126, Fall 2012 practice midterms
+\rateditem{2} $\displaystyle\int \frac{\cos^3x}{\sin x}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int \cos^8x\sin^5x\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int \tan^4 x\sec^4 x\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \sin^4x\,dx$
+% MAT 132, Spring 1998 exams
+\rateditem{2} $\displaystyle\int \sin^2t\cos^4t\,dt$
+% MAT 126, Summer 2017 midterm
+\rateditem{2} $\displaystyle\int \tan^4x\sec^6x\,dx$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{2} $\displaystyle\int \cos^7x\sin^{10}x\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int \tan^3x\sec^3x\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \sin(5x)\cos(3x)\,dx$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{2} $\displaystyle\int \sin(4x)\sin(2x)\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \tan^6x\sec^4x\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{2} $\displaystyle\int \cot^2 x\sec x\,dx$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{2} $\displaystyle\int \sin^6x\,dx$
+% MAT 126, integration practice
+\rateditem{2} $\displaystyle\int \tan^5x\sec x\,dx$
+% MAT 126, Fall 2020 midterm 3
+\rateditem{3} $\displaystyle\int \tan^7 x\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{3} $\displaystyle\int \tan^5x\,dx$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
 \subsection{Mixed indefinite integrals.}
 Find the general antiderivative of each function.
 \setlength{\columnsep}{22pt}
 \begin{multicols}{3}
 \begin{enumerate}[itemsep=0pt]
+% MAT 125, review and practice finals
+\rateditem{0} $\displaystyle\int 2x^7\,dx$
+% MAT 125, Fall 2017 final
+\rateditem{0} $\displaystyle\int 0\,dx$. Sketch one antiderivative.
+% MAT 125, Fall 2015 and Spring 2016 finals
+\rateditem{0} $\displaystyle\int x\,dx$. Sketch one antiderivative.
+% MAT 126, 1998–99 exam and review
+\rateditem{0} $\displaystyle\int \sqrt t\,dt$
+% MAT 127, Spring 2009 quiz
+\rateditem{0} $\displaystyle\int \frac{dx}{x^2}$
+% MAT 131, Fall 1999 final
+\rateditem{0} $\displaystyle\int \sec^2\theta\,d\theta$
 % Collection 5.23(a)
 \rateditem{0} $\displaystyle \int x^{-1/2}\,dx$
 % Collection 5.12(b), 5.15(a), 5.34
 \rateditem{0} $\displaystyle \int\frac{dx}{x}$
+% MAT 125, review and practice finals
+\rateditem{0} $\displaystyle\int (2x^3-6x^2+8x+e^2)\,dx$
 % Collection 5.12(b), 5.34
 \rateditem{0} $\displaystyle \int\cos x\,dx$
+% MAT 125, review and practice finals
+\rateditem{0} $\displaystyle\int e^x\,dx$. Sketch one antiderivative.
 % Collection 5.23(d), 5.34
 \rateditem{0} $\displaystyle \int\sec\theta\tan\theta\,d\theta$
+% MAT 125, final exam review
+\rateditem{0} $\displaystyle\int e^{-x}\,dx$. Sketch one antiderivative.
 % Collection 5.34
 \rateditem{0} $\displaystyle \int\csc x\cot x\,dx$
+% MAT 127, Spring 2018 early exam
+\rateditem{0} $\displaystyle\int e^{4x}\,dx$
+% MAT 125, review and practice finals
+\rateditem{0} $\displaystyle\int e^{2x}\,dx$
 % Collection 5.34
 \rateditem{0} $\displaystyle \int\csc^2x\,dx$
+% MAT 131, Fall 2019 final
+\rateditem{0} $\displaystyle\int \frac{9}{1+x^2}\,dx$
+% MAT 131, Fall 1999 final
+\rateditem{0} $\displaystyle\int (7t^2-14t+1)\,dt$
 % Collection 5.23(b)
 \rateditem{0} $\displaystyle \int (x+\sin x)\,dx$
+% MAT 131, Fall 2019 final
+\rateditem{0} $\displaystyle\int (99\cos x-2)\,dx$
 % Collection 5.37(b)
 \rateditem{0} $\displaystyle \int (3e^x+2\sin x)\,dx$
+% MAT 131, Fall 2018 final
+\rateditem{0} $\displaystyle\int \left(3x^3+\frac1x\right)dx$
+% MAT 131, practice final and review
+\rateditem{0} $\displaystyle\int (\cos x-\sin x)\,dx$
+% MAT 131, Fall 2003 final
+\rateditem{0} $\displaystyle\int (x^2+3x+5)\,dx$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{0} $\displaystyle\int (x^2-2\cos x)\,dx$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{0} $\displaystyle\int \tfrac12\sin(3x)\,dx$
+% MAT 131, Fall 2000 final
+\rateditem{0} $\displaystyle\int (e^x-\sin x)\,dx$
+% MAT 125, Fall 2015 and Spring 2016 finals
+\rateditem{0} $\displaystyle\int (3x^3-6x^2+x+e^2)\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{0} $\displaystyle\int (e^x-\sec^2x)\,dx$
+% MAT 125, review and practice finals
+\rateditem{1} $\displaystyle\int \sqrt{2x^3}\,dx$
+% MAT 131, Fall 2000 final
+\rateditem{1} $\displaystyle\int (x^{-1}-x^{-2})\,dx$
+% MAT 132, Fall 2020 quiz 2
+\rateditem{1} $\displaystyle\int e^{\ln x}\,\frac{dx}{x}$
+% MAT 125, final exam review
+\rateditem{1} $\displaystyle\int \frac{x^3+1}{x}\,dx$
+% MAT 125, review and practice finals
+\rateditem{1} $\displaystyle\int (5\sqrt{x}-\frac{3}{x})\,dx$
+% MAT 126, Spring 2008 midterm
+\rateditem{1} $\displaystyle\int \sqrt[3]{x^2}\,dx$
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int (2x^2+x^{-2})\,dx$
+% MAT 125, Fall 2015 and Spring 2016 finals
+\rateditem{1} $\displaystyle\int (\tfrac x5-\tfrac5x)\,dx$
+% MAT 131, Fall 1999 final
+\rateditem{1} $\displaystyle\int (\sqrt x+\tfrac1{\sqrt x})\,dx$
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{1} $\displaystyle\int (1-2t)(1+2t)\,dt$
+% MAT 131, Fall 2017 final
+\rateditem{1} $\displaystyle\int \cos(2x+\pi)\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{1} $\displaystyle\int (\sqrt t+1)^2\,dt$
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int (2-\sqrt x)^2\,dx$
+% MAT 125, review and practice finals
+\rateditem{1} $\displaystyle\int (e^{2x}+\sin(3x))\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int x^3(x-1)\,dx$
+% MAT 125, review and practice finals
+\rateditem{1} $\displaystyle\int (\sin(3x)+3\cos x)\,dx$
+% MAT 132, Spring 2013 midterm
+\rateditem{1} $\displaystyle\int \frac{dx}{(x-4)^4}$
 % Collection 5.15(b), 5.34 (linear inner function in existing worksheet)
 \rateditem{1} $\displaystyle \int \sec ^2(2 x)\,dx$
+% MAT 126, Fall 2007 midterm
+\rateditem{1} $\displaystyle\int (2x^{-1}+7\sin x)\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int \sec(2t)\tan(2t)\,dt$
 % Collection 5.29(c), 5.34 (linear inner function in existing worksheet)
 \rateditem{1} $\displaystyle \int \frac{1}{1+4 x^2}\,dx$
+% MAT 132, Summer 2018 midterm
+\rateditem{1} $\displaystyle\int (8x^3+3\cos x-x^{-3})\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int (3x^{-1}+3x^{-2}+x^{2/3})\,dx$
+% MAT 131, Spring 2016 final
+\rateditem{1} $\displaystyle\int 9^{x/3}\,dx$
+% MAT 126, Fall 2007 midterm
+\rateditem{1} $\displaystyle\int \frac{w^4-2w^2\sqrt w}{w}\,dw$
+% MAT 126, Fall 2022 midterms
+\rateditem{1} $\displaystyle\int e^{1-5t}\,dt$
+% MAT 126, Fall 2013 final
+\rateditem{1} $\displaystyle\int (2x^{-3}+x^{-1}+\sqrt{x^3})\,dx$
+% MAT 132, Spring 2000 final and midterm
+\rateditem{1} $\displaystyle\int \frac{dx}{\sqrt{2x-1}}$
 % Collection 5.32(a)
 \rateditem{1} $\displaystyle \int 7^{2x}\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int (x^4-2e^x+\sqrt x)\,dx$
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{1} $\displaystyle\int (x^3-4e^x+\sqrt[3]x)\,dx$
+% MAT 126, Spring 2017 quizzes 1–3
+\rateditem{1} $\displaystyle\int (x^5+2e^{-x}+\sqrt[3]x)\,dx$
 % Collection 5.15(c)
 \rateditem{1} $\displaystyle \int\!\left(10x^4-\frac{3}{1+x^2}\right)dx$
+% MAT 131, Fall 2018 final
+\rateditem{1} $\displaystyle\int (4x^3-2x+\cos x+\tfrac1{1+x^2})\,dx$
 \rateditem{1} $\displaystyle \int\left( \frac{1}{x+2}+e^{-x}\right)\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{1} $\displaystyle\int \left(\frac1{2x-3}+e^{-x}\right)dx$
+% MAT 126, Spring 2010 exams
+\rateditem{1} $\displaystyle\int (e^x+x^{-1}-3x^{-3})\,dx$
 % Collection 5.29(a)
 \rateditem{1} $\displaystyle \int\frac{x^2+1}{x}\,dx$
 % Collection 5.13(a)
 \rateditem{1} $\displaystyle \int\!\left(4\sin x+2x^4-\frac{1}{2\sqrt x}\right)dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int (3\sqrt{x}-7x^{-99}+2^x)\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int \frac{x+1}{1+x^2}\,dx$
+% MAT 132, practice problems
+\rateditem{1} $\displaystyle\int (x^2+\tfrac{1}{(x+2)^3}-\sin(3x))\,dx$
+% MAT 131, Fall 2013 final
+\rateditem{1} $\displaystyle\int \left(\frac{1-x}{x}\right)^2\,dx$
+% MAT 126, 2013–15 quizzes
+\rateditem{1} $\displaystyle\int (e^x-2x^3+\sqrt{x^5}+1)\,dx$
 \rateditem{1} $\displaystyle \int \sin(x)\cos(x)\,dx$
 % Collection 5.25(e); existing worksheet
 \rateditem{1} $\displaystyle \int \frac{\ln (x)}{x}\,dx$
 \rateditem{1} $\displaystyle \int \frac{e^{2 x}}{1+e^{2 x}}\,dx$
 \rateditem{1} $\displaystyle \int\frac{x^2}{(x^3+1)^2}\,dx$
 \rateditem{1} $\displaystyle \int \frac{1}{x\sqrt{\ln(x)}}\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{1} $\displaystyle\int (e^x+e^{-x})^2\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int \frac{2x^2}{1+x^2}\,dx$
 \rateditem{1} $\displaystyle \int \frac{\sin(\sqrt x)}{\sqrt x}\,dx$
 \rateditem{1} $\displaystyle \int\cos^2(x)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int e^{x+7}2^{-2x}\,dx$
+% MAT 132, Spring 2017 quizzes
+\rateditem{2} $\displaystyle\int \frac{2x-1}{x-2}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int \cos\sqrt x\,dx$
+% MAT 132, Spring 2016 exams
+\rateditem{2} $\displaystyle\int \frac{4x+4}{x^2+4x+5}\,dx$
+% MAT 132, Spring 2016 exams
+\rateditem{2} $\displaystyle\int \frac{x}{x^2+4x+4}\,dx$
+% MAT 132, Spring 2000 final and midterm
+\rateditem{2} $\displaystyle\int \frac{x^3}{x^2-1}\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int \frac{x^3}{(x^2+1)^2}\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{2} $\displaystyle\int \frac{1+2x}{\sqrt{1-x^2}}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int \frac{dx}{(x+1)\sqrt{x}}$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} $\displaystyle\int \ln(x^2)\,dx$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int \frac{7+x}{1+4x^2}\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{2} $\displaystyle\int \frac{x^2+x+2}{x^2+1}\,dx$
+% MAT 131, practice final and review
+\rateditem{2} $\displaystyle\int \frac{x^5+x^2}{(x^3+1)^2}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int \frac{2x^3+1}{x^2+1}\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{2} $\displaystyle\int \sec x\sqrt{1+\tan^2x}\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int \frac{x}{x^2-2x+2}\,dx$
+% MAT 126, Spring 2018 midterm
+\rateditem{2} $\displaystyle\int (\tan 2x+x\sqrt{x-1}-e^{-x})\,dx$
 \rateditem{2} $\displaystyle \int x \sqrt{x+1}\,dx$
 \rateditem{2} $\displaystyle \int x^3\sqrt{5-x^2}\,dx$
 \rateditem{2} $\displaystyle \int \cos ^3 (x) \sin ^2 (x)\,dx$
+% MAT 132, Fall 2025 midterm 1
+\rateditem{2} $\displaystyle\int \cos^5 x\,dx$
 \rateditem{2} $\displaystyle \int \ln (x)\,dx$
 \rateditem{2} $\displaystyle \int x^3 \ln (x)\,dx$
 \rateditem{2} $\displaystyle \int 3x^2\ln(x^2)\,dx$
@@ -300,14 +1853,32 @@ Find the general antiderivative of each function.
 \rateditem{2} $\displaystyle \int \frac{1}{x^2-3 x}\,dx$
 \rateditem{2} $\displaystyle \int \frac{1}{x^2+5x+6}\,dx$
 \rateditem{2} $\displaystyle \int \frac{1}{x^2-4x+11}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \frac{dx}{x^2+x+1}$
 \rateditem{2} $\displaystyle \int \frac{1}{x^2-7x+99}\,dx$
 \rateditem{2} $\displaystyle \int \frac{2x+4}{x^3-2x^2}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int \sin\sqrt x\,dx$
 \rateditem{2} $\displaystyle \int \frac{x^2+2 x+3}{(x-1)(x+1)^2}\,dx$
 \rateditem{2} $\displaystyle \int\frac{2x-8}{(x^2+4)(x+1)}\,dx$
 \rateditem{2} $\displaystyle \int \frac{2x^2-1}{(4x-1)(x^2+1)}\,dx$
 \rateditem{2} $\displaystyle \int \cos^2(x)\sin^2(x) \,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{2} $\displaystyle\int e^{\sqrt{2x}}\,dx$
+% MAT 126, Fall 2020 midterm 3
+\rateditem{2} $\displaystyle\int x^3e^{-x^2}\,dx$
 \rateditem{2} $\displaystyle \int x^3\cos(x^2)\,dx$
 \rateditem{2} $\displaystyle \int \sin(x)e^x\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{3} $\displaystyle\int \ln(x^2+x)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{3} $\displaystyle\int \frac{e^x+1}{e^x(e^x+2)}\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{3} $\displaystyle\int x^5\cos(x^3)\,dx$
+% MAT 126, Summer 2017 midterm
+\rateditem{3} $\displaystyle\int x^5\sin(x^3)\,dx$
+% MAT 126, Summer 2016 final
+\rateditem{3} $\displaystyle\int \frac{\cos\theta}{(3+\sin\theta)^2(4+\sin\theta)}\,d\theta$
 \rateditem{3} $\displaystyle \int \arctan\left(\frac{1}{x}\right)\,dx$
 \rateditem{3} $\displaystyle \int \frac{\ln(x+1)}{x^2}\,dx$
 \rateditem{3} $\displaystyle \int \frac{e^x}{(e^x+1)(e^x+3)}\,dx$
@@ -319,85 +1890,594 @@ Find the general antiderivative of each function.
 \rateditem{3} $\displaystyle \int \sqrt{3+4x^2}\,dx$
 \rateditem{3} $\displaystyle \int (\arcsin x)^2\,dx$
 % Collection 5.4
-\rateditem{4} Let $G'(\theta)=\sec\theta$ on $(0,\pi/2)$ and let $H(x)=G(\arccos x)$ on $(0,1)$.
+\rateditem{4} \begin{minipage}[t]{\linewidth}\raggedright Let $G'(\theta)=\sec\theta$ on $(0,\pi/2)$ and let $H(x)=G(\arccos x)$ on $(0,1)$.
 \begin{enumerate}[label=(\alph*)]
 \item Find $H'(x)$.
 \item Find $H(x)$ using $u=\sqrt{1-x^2}$.
 \item Express $G(\theta)$ using logarithms, sine, and cosine.
 \end{enumerate}
+\end{minipage}
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
 \subsection{Mixed definite integrals.}
 Evaluate each integral.
 \begin{multicols}{3}
-\begin{enumerate}
+\begin{enumerate}[itemsep=1pt plus .2pt minus 1pt]
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{0} $\displaystyle\int _1^1 x^2\sin^{10}x\,dx$
 % Collection 5.14(b)
 \rateditem{0} $\displaystyle\int_1^3 e^x\,dx$
 % Collection 5.23(e)
 \rateditem{0} $\displaystyle\int_{-2}^{2}x^4\,dx$
 % Collection 5.37(a)
 \rateditem{0} $\displaystyle\int_0^2(x^3+2x+1)\,dx$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{0} $\displaystyle\int _0^2x^5\,dx$
+% MAT 126, Summer 2017 midterm
+\rateditem{0} $\displaystyle\int _0^1(\sqrt x+x^2)\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{0} $\displaystyle\int _1^{27}\frac{dt}{3t}$
+% MAT 131, Fall 1999 final
+\rateditem{0} $\displaystyle\int _0^\pi\sin\theta\,d\theta$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{0} $\displaystyle\int _1^9\frac{dx}{\sqrt x}$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{0} $\displaystyle\int _{-1}^2(3x^2-6x+1)\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{0} $\displaystyle\int _{-1}^1(5x^3+3x+1)\,dx$
+% MAT 126, Spring 2016 final and practice midterm
+\rateditem{0} $\displaystyle\int _1^2(x^2+4x+\sqrt x)\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{0} $\displaystyle\int _{\ln3}^{\ln6}5e^x\,dx$
+% MAT 126, written homework
+\rateditem{0} $\displaystyle\int _1^3\frac{dx}{x^2}$
+% MAT 126, Spring 2010 exams
+\rateditem{0} $\displaystyle\int _{-1}^1\frac2{1+t^2}\,dt$
+% MAT 126, Spring 2008 midterm
+\rateditem{0} $\displaystyle\int _\pi^{2\pi}\sin x\,dx$
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{0} $\displaystyle\int _{\pi/4}^{\pi/2}\cos x\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{0} $\displaystyle\int _1^2(5x^4-4x^3)\,dx$
+% MAT 126, 1998–99 exam and review
+\rateditem{0} $\displaystyle\int _0^{\ln2} e^x\,dx$
+% MAT 131, Fall 1999 final
+\rateditem{0} $\displaystyle\int _{-2}^{-1}3e^x\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{0} $\displaystyle\int _1^2(3x^2+5x+4)\,dx$
+% MAT 126, Summer 2014 exams
+\rateditem{0} $\displaystyle\int _0^2(6x-3x^2)\,dx$
+% MAT 126, Spring 2003 exams
+\rateditem{0} $\displaystyle\int _0^\pi(\sin x-2\cos x)\,dx$
+% MAT 131, Fall 1999 final
+\rateditem{0} $\displaystyle\int _1^2(2+t-6t^2)\,dt$
+% MAT 126, Spring 2017 exams
+\rateditem{0} $\displaystyle\int _{\pi/6}^{\pi/4}\sin x\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{0} $\displaystyle\int _1^{e^3}\frac3x\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{0} $\displaystyle\int _1^2\frac{-2}{y^3}\,dy$
+% MAT 126, Summer 2017 midterm
+\rateditem{0} $\displaystyle\int _0^{\pi/4}\sin(3x)\,dx$
+% MAT 126, Spring 2015 exams
+\rateditem{0} $\displaystyle\int _{\pi/6}^{\pi/3}\cos x\,dx$
+% MAT 131, Summer 2014 final
+\rateditem{0} $\displaystyle\int _0^1(1-x^9)\,dx$
+% MAT 126, Fall 2020 midterm 2
+\rateditem{0} $\displaystyle\int _0^1\frac{dx}{1+x^2}$
+% MAT 126, Fall 2020 midterm 2
+\rateditem{1} $\displaystyle\int _{-1/2}^{1/2}\frac{dx}{\sqrt{1-x^2}}$
+% MAT 126, Fall 2014 exams
+\rateditem{1} $\displaystyle\int _{-1}^0(3x-\pi)^2\,dx$
+% MAT 126, Summer 2014 exams
+\rateditem{1} $\displaystyle\int _0^1(2e^x-3\sqrt x)\,dx$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{1} $\displaystyle\int _{-2}^0(u^5-u^4+2u^3)\,du$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{1} $\displaystyle\int _0^4(2u+5)(3u-1)\,du$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{1} $\displaystyle\int _{-\pi/2}^{\pi/2}(1+\sin(2x))\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _{\pi/3}^{\pi/2}\csc x\cot x\,dx$
+% MAT 126, Spring 2015 exams
+\rateditem{1} $\displaystyle\int _1^9\frac{\sqrt x+1}{\sqrt x}\,dx$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{1} $\displaystyle\int _1^3\frac{3x-2}{x^2}\,dx$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{1} $\displaystyle\int _0^3\sin(\pi x/3)\,dx$
+% MAT 131, Fall 2017 final
+\rateditem{1} $\displaystyle\int _0^1(2^x+3x^2)\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _1^5\frac{x-1}{\sqrt[3]{x^2}}\,dx$
+% MAT 126, Fall 2014 exams
+\rateditem{1} $\displaystyle\int _{-\pi/2}^{\pi/2}(3\sin\theta+2\cos\theta)\,d\theta$
 % Collection 5.29(f)
 \rateditem{1} $\displaystyle\int_1^4\left(\sqrt{y}-\frac{1}{\sqrt{y}}\right)\,dy$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int _1^4\frac{\sqrt x-1}{\sqrt x}\,dx$
+% MAT 126, Spring 2005 and Spring 2006 midterms
+\rateditem{1} $\displaystyle\int _1^4\frac{3+u^3}{u^4}\,du$
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int _0^{\ln2}e^{-2t}\,dt$
+% MAT 126, 2013–15 quizzes
+\rateditem{1} $\displaystyle\int _0^1(e^x-3x^2)\,dx$
 % Collection 5.32(b)
 \rateditem{1} $\displaystyle\int_0^1\left(\sqrt[3]{x^2}-\sqrt{x^3}\right)\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _1^{\sqrt{2}}(x^3-x)\,dx$
+% MAT 132, Summer 2018 midterm
+\rateditem{1} $\displaystyle\int _0^1 e^{\pi t+1}\,dt$
+% MAT 127, Fall 2017 early exam
+\rateditem{1} $\displaystyle\int _{-2}^{-1}\frac{dx}{x^{2/3}}$
+% MAT 126, Spring 2014 midterm
+\rateditem{1} $\displaystyle\int _1^5 2u^{3/4}\,du$
+% MAT 126, written exercises on the Fundamental Theorem
+\rateditem{1} $\displaystyle\int _0^1 10^x\,dx$
+% MAT 126, Fall 2000 exams
+\rateditem{1} $\displaystyle\int _0^2(t^2-1)^2\,dt$
+% MAT 126, Fall 2000 exams
+\rateditem{1} $\displaystyle\int _{-1}^1\frac{-2}{t^2+1}\,dt$
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int _1^4(1+\tfrac1{2t})\,dt$
+% MAT 126, Spring 2016 quiz
+\rateditem{1} $\displaystyle\int _1^4\frac{x+\sqrt x}{x^2}\,dx$
+% MAT 126, Spring 2013 quizzes 2–5
+\rateditem{1} $\displaystyle\int _0^{\sqrt{2}}(x^3-x)\,dx$
+% MAT 126, Spring 2013 quizzes 2–5
+\rateditem{1} $\displaystyle\int _1^\pi(x^2+\sin x)\,dx$
 % Collection 5.23(h)
 \rateditem{1} $\displaystyle\int_{\pi/4}^{\pi/3}\sec^2\theta\,d\theta$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _1^8(t^{2/3}-2t^{4/3})\,dt$
+% MAT 126, Spring 2008 midterm
+\rateditem{1} $\displaystyle\int _0^t\frac{dx}{1+x^2}$
+% MAT 126, Spring 2019 quizzes
+\rateditem{1} $\displaystyle\int _1^e\frac{2-x^2}x\,dx$
 % Collection 5.23(f)
 \rateditem{1} $\displaystyle\int_{-\pi/2}^{\pi/2}(\cos(2x)-\cos x)\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _0^\pi(\cos x-\sin x)\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _{-\pi/6}^{\pi/6}2\cos x\,dx$
 % Collection 5.25(f)
 \rateditem{1} $\displaystyle\int_1^2\frac{e^{\ln x}}{x}\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _\pi^{2\pi}\cos(2x+\pi/2)\,dx$
+% MAT 126, Spring 2014 midterm
+\rateditem{1} $\displaystyle\int _0^{2\pi}(3\sin t-e^t)\,dt$
 % Collection 5.29(g); the original bounds coincide
 \rateditem{1} $\displaystyle\int_1^{e^0}\frac{2x\ln\!\sqrt{x^2+1}}{x^2+1}\,dx$
+% MAT 131, Spring 2018 final
+\rateditem{1} $\displaystyle\int _0^1 2^{3x}\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{1} $\displaystyle\int _0^5\frac{dx}{25+x^2}$
+% MAT 126, Fall 2000 exams
+\rateditem{1} $\displaystyle\int _{-1}^2\sin(\pi t)\,dt$
 % Collection 5.35(a)
 \rateditem{1} $\displaystyle\int_1^{\sqrt{3}}\frac{d}{dx}\bigl(\ln(\arctan x)\bigr)\,dx$
+% MAT 132, Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\int _0^{\pi/6}\sec^2(2x)\,dx$
+% MAT 126, Fall 2016 midterm and final
+\rateditem{1} $\displaystyle\int _{-1}^1(x^3+3x^2-\tfrac1{1+x^2})\,dx$
+% MAT 132, Fall 2016 midterm and final
+\rateditem{1} $\displaystyle\int _1^2\frac{dx}{2x-1}$
+% MAT 131, Summer 2014 final
+\rateditem{1} $\displaystyle\int _1^4\frac{dx}{2-3x}$
+% MAT 126, Fall 2014 exams
+\rateditem{1} $\displaystyle\int _1^2\frac{x^4+5x^3-3x^2}{x}\,dx$
+% MAT 126, 1998–99 exam and review
+\rateditem{1} $\displaystyle\int _0^1\frac{dx}{\sqrt{4-x^2}}$
+% MAT 132, Fall 2016 quizzes
+\rateditem{1} $\displaystyle\int _{\pi/4}^{\pi/6}\frac{dx}{\cos^2x}$
+% MAT 132, Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\int _0^{1/2}\frac{dx}{1+4x^2}$
+% MAT 131, Summer 2014 final
+\rateditem{1} $\displaystyle\int _0^3\frac{x}{x+10}\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _{-e^5}^{-e^2}\frac{dx}{x}$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _{-\pi/2}^{\pi/2}|\sin t|\,dt$
+% MAT 126, Fall 2022 midterms
+\rateditem{1} $\displaystyle\int _{-1}^3|u^3|\,du$
+% MAT 126, Fall 2009 midterm
+\rateditem{1} $\displaystyle\int _0^1\frac{1-x}{4-x^2}\,dx$
+% MAT 126, Spring 2008 midterm
+\rateditem{1} Find the total area between $y=x^2-x-6$ and the $x$-axis on $[1,4]$.
+% MAT 126, Spring 2019 quizzes
+\rateditem{1} $\displaystyle\int _0^{\pi/4}\frac{1+\cos^2\theta}{\cos^2\theta}\,d\theta$
+% MAT 132, Fall 2016 quizzes
+\rateditem{1} $\displaystyle\int _0^2(e^x+x^e)\,dx$
+% MAT 132, Fall 2018 final
+\rateditem{1} $\displaystyle\int _0^{\pi/2}\sin^3 x\cos x\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{1} $\displaystyle\int _0^{1/4}\frac{dx}{\sqrt{1-4x^2}}$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _1^2\left(\frac{1}{x+2}-\frac{2}{(x+1)^2}\right)dx$
+% MAT 126, Spring 2019 midterm 2
+\rateditem{1} $\displaystyle\int _0^{\pi/3} e^{\sin x}\cos x\,dx$
+% MAT 132, Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\int _1^{e^2}\frac{\ln x}{x}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _1^9\ln\sqrt x\,dx$
+% MAT 131, Spring 2016 final
+\rateditem{1} $\displaystyle\int _1^2\frac{\ln x}{2x}\,dx$
+% MAT 126, Summer 2010 exams
+\rateditem{1} $\displaystyle\int _0^1\frac{d}{dx}\sin(e^{-x^2})\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{1} $\displaystyle\int _0^{\pi/2}3\cos^2 x\sin x\,dx$
+% MAT 126, Spring 2019 final
+\rateditem{1} $\displaystyle\int _{\sqrt{\pi/3}}^{\sqrt{\pi/2}}x\cos(x^2)\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int _e^{e^2}\frac{dx}{x\sqrt{\ln x}}$
+% MAT 132, Fall 2018 midterm 1
+\rateditem{1} $\displaystyle\int _1^2\frac{x^2}{(x^3+1)^2}\,dx$
+% MAT 132, Summer 2019 final
+\rateditem{1} $\displaystyle\int _1^2\ln x\,dx$
+% MAT 131, Spring 2019 final
+\rateditem{2} $\displaystyle\int _{-1}^1\frac{x}{\sqrt{x^2+1}}\,dx$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{2} $\displaystyle\int _{-1/2}^{1/2}\tan^3x\sin^2x\,dx$
+% MAT 126, Fall 2022 midterms
+\rateditem{2} $\displaystyle\int _1^{\sqrt3}\frac{5x+1}{1+x^2}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int _{-\pi/2}^{\pi/2}(1+t^2)^2\sin^5t\,dt$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int _{-1}^1 x^2\sin(x^3)\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{2} $\displaystyle\int _{-100}^{100}\frac{\sin^{21}x}{1+e^{x^2}}\,dx$
+% MAT 126, Fall 2008 practice final
+\rateditem{2} $\displaystyle\int _{-1}^1 x^2\sin(x^5)\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _2^4\frac{x^3\sqrt{x^5}-x^2\sqrt[3]{x^2}}{x^4}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{2} $\displaystyle\int _{-\pi}^\pi\frac{\sin^3x}{x^4+1}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _0^{2\pi}\sin^3 x\,dx$
+% MAT 126, written exercises on techniques of integration
+\rateditem{2} $\displaystyle\int _{-\pi/3}^{\pi/3}\frac{x^2\sin x}{1+x^6}\,dx$
+% MAT 126, Fall 2018 midterm 1
+\rateditem{2} $\displaystyle\int _0^1\frac{5x+1}{1+x^2}\,dx$
+% MAT 132, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int _{-\pi}^\pi\sin^3x\cos^5x\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int _1^e\ln(x^3)\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int _{-\pi}^\pi\frac{x\cos x}{1+x^2}\,dx$
 % Collection 5.36(a-c) is one integral in the Fall 2012 practice final, problem 10(a).
 \rateditem{2} $\displaystyle\int_0^\pi|\cos x|\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int _2^3\frac{x}{1-x}\,dx$
 % Collection 6.6
 \rateditem{2} Find the total area between $y=\sin x$ and the $x$-axis on $[0,2\pi]$.
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _0^1\frac{x+1}{x^2+9}\,dx$
+% MAT 126, Fall 2022 midterms
+\rateditem{2} $\displaystyle\int _1^3\ln(1+z)\,dz$
+% MAT 132, Spring 2014 midterm
+\rateditem{2} $\displaystyle\int _{-\pi/4}^{\pi/4}\frac{\tan x}{1+x^4+x^6}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} Find the total area between $y=xe^{-x^2}$ and the $x$-axis on $[-1,1]$.
+% MAT 126, 1998–99 exam and review
+\rateditem{2} $\displaystyle\int _0^1\frac{x^4-x^2+3}{x^2+1}\,dx$
+% MAT 131, Spring 2017 final
+\rateditem{2} $\displaystyle\int _{-1}^1(x^4+e^{x^2}\cos x)\sin x\cos(e^{x^2})\,dx$
+% MAT 132, Fall 2019 quiz
+\rateditem{2} The curve $y=x^3-2x^2-3x$ and the $x$-axis enclose two regions. Let $A$ be the area above the axis and $B$ the area below it. Find $A-B$ and $A+B$.
+% MAT 131, practice final and review
+\rateditem{2} $\displaystyle\int_{-\pi}^{\pi/2} f(x)\,dx$, where $f(x)=\sin x$ for $x\le\pi/4$ and $f(x)=\cos x$ for $x>\pi/4$.
+% MAT 132, Spring 2017 midterms
+\rateditem{3} $\displaystyle\int _0^2 t^3e^{t^2}\,dt$
+% MAT 126, Spring 2003 exams
+\rateditem{3} $\displaystyle\int _1^4 e^{\sqrt x}\,dx$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{3} $\displaystyle\int _{\pi/4}^{\arctan e}\sec^2\theta\ln(\tan\theta)\,d\theta$
+% MAT 126, written exercises on techniques of integration
+\rateditem{3} $\displaystyle\int _1^e e^{\sqrt x}\,dx$
+% MAT 126, Fall 2012 practice midterms
+\rateditem{3} $\displaystyle\int _{1/\pi}^{2/\pi}\frac{\sin(1/x)}{x^3}\,dx$
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{110pt}
 \subsection{Convergence of integrals.}
 Determine whether each integral converges or diverges. Justify your conclusion and evaluate each convergent integral.
 \begin{multicols}{3}
-\begin{enumerate}[itemsep=3pt]
+\begin{enumerate}[itemsep=2pt plus .2pt minus 1pt]
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int _0^1\frac{dx}{\sqrt x}$
+% MAT 126, 2005–07 practice midterms and final
+\rateditem{1} $\displaystyle\int _0^3\frac{dx}{x\sqrt x}$
 \rateditem{1} $\displaystyle \int_0^{\infty} e^{-3x}\,dx$
+% MAT 126, Fall 2018 final
+\rateditem{1} $\displaystyle\int _1^\infty\frac{dx}{x^5}$
+% MAT 126, Spring 2019 midterm 2
+\rateditem{1} $\displaystyle\int _4^\infty\frac{dx}{\sqrt{x}}$
+% MAT 132, practice problems
+\rateditem{1} $\displaystyle\int _{-\infty}^0e^{-3x}\,dx$
 \rateditem{1} $\displaystyle \int_0^{\infty} \frac{1}{1+x^2}\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{1} $\displaystyle\int_0^a\frac{dx}{x^{1/4}}$, $1<a<2$
 \rateditem{1} $\displaystyle \int_{-\infty}^{\infty} \frac{dx}{4+x^2}$
 \rateditem{1} $\displaystyle \int_0^2 \frac{dx}{\sqrt{4-x^2}}$
+% MAT 132, Fall 2025 midterm 1
+\rateditem{1} $\displaystyle\int _0^\infty\frac{x}{(1+x^2)^3}\,dx$
+% MAT 131, practice final and review
+\rateditem{1} $\displaystyle\int _{-1}^0\frac{7}{\sqrt{1-x^2}}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int _1^\infty\frac{dx}{3x+1}$
+% MAT 126, Spring 2016 quiz
+\rateditem{1} $\displaystyle\int _0^1\frac{dx}{2x}$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int _0^\infty\frac{4x}{x^2+1}\,dx$
+% MAT 132, practice problems
+\rateditem{1} $\displaystyle\int _2^\infty\frac{2}{(2x+3)^4}\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{1} $\displaystyle\int _2^\infty\frac{dx}{4+x^2}$
+% MAT 126, Spring 2019 final
+\rateditem{1} $\displaystyle\int _2^4\frac{dx}{\sqrt{x-2}}$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int _0^1\ln x\,dx$
+% MAT 126, Fall 2015 exams
+\rateditem{1} $\displaystyle\int _4^{12}\frac{dx}{\sqrt[3]{x-4}}$
+% MAT 126, Fall 2013 midterm 2
+\rateditem{1} $\displaystyle\int _0^8\frac{3}{\sqrt[3]y}\,dy$
+% MAT 132, practice midterm and final exams
+\rateditem{1} $\displaystyle\int _0^2\frac{dx}{\sqrt{2-x}}$
+% MAT 126, Spring 2018 midterm
+\rateditem{1} $\displaystyle\int _{-\infty}^{-2}\frac{dx}{x}$
+% MAT 126, Summer 2016 final
+\rateditem{1} $\displaystyle\int _1^\infty x^7\ln x\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{1} $\displaystyle\int _0^{10}\frac{dx}{(x-2)^4}$
+% MAT 132, Fall 2010 and Fall 2011 exams
+\rateditem{1} $\displaystyle\int _0^1\frac{3}{x^5}\,dx$
+% MAT 126, Spring 2017 exams
+\rateditem{1} $\displaystyle\int _2^5\frac{3}{x-2}\,dx$
+% MAT 126, Spring 2003 exams
+\rateditem{1} $\displaystyle\int _1^3\frac{dx}{x-3}$
+% MAT 126, Fall 2013 final
+\rateditem{1} $\displaystyle\int _{-\infty}^0\frac{dx}{(x-2)^3}$
+% MAT 126, Fall 2000 exams
+\rateditem{1} $\displaystyle\int _0^\infty\sin x\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{1} $\displaystyle\int _2^\infty\frac{dx}{\sqrt{x-1}}$
+% MAT 131, Spring 2017 final
+\rateditem{2} $\displaystyle\int _{-1}^1\frac{dx}{x}$
+% MAT 131, Spring 2018 final
+\rateditem{2} $\displaystyle\int _{-1}^1\frac{dx}{\sin x}$
+% MAT 126, Fall 2022 midterms
+\rateditem{2} $\displaystyle\int _0^2\frac{dy}{(y-1)^5}$
+% MAT 132, Fall 2021 practice exams
+\rateditem{2} $\displaystyle\int _0^\infty xe^{-x^2}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _2^\infty\frac{dx}{x\ln x}$
 \rateditem{2} $\displaystyle \int_0^2 \frac{dx}{(x-1)^2}$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _{-1}^1\frac{dx}{3x+1}$
+% MAT 132, Fall 2021 practice exams
+\rateditem{2} $\displaystyle\int _{-1}^2\frac{dx}{x^3}$
+% MAT 132, Fall 2017 midterm
+\rateditem{2} $\displaystyle\int _0^{\pi/2}\frac{\sin x}{\sqrt{\cos x}}\,dx$
+% MAT 126, Spring 2015 exams
+\rateditem{2} $\displaystyle\int _0^1\frac{e^{\sqrt x}}{\sqrt x}\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{2} $\displaystyle\int _0^\infty\frac{dx}{x^{2/3}}$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int _0^1\frac{2x}{1-x^2}\,dx$
+% MAT 126, Fall 2008 practice final
+\rateditem{2} $\displaystyle\int _0^1\frac{dy}{4y-1}$
 \rateditem{2} $\displaystyle \int_0^{3} \frac{e^x}{e^x-1}\,dx$
+% MAT 132, Fall 2025 midterm 1
+\rateditem{2} $\displaystyle\int _{-2}^1\frac{e^x}{e^x-1}\,dx$
 \rateditem{2} $\displaystyle \int_0^{\pi^2} \frac{\sin (\sqrt{x})}{\sqrt{x}}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _{-\infty}^\infty xe^{-x^2}\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{2} $\displaystyle\int _{-1}^1\frac{x}{(1-x)^2}\,dx$
 % Collection 5.37(d)
 \rateditem{2} $\displaystyle \int_{-\pi}^{\pi}x\cos(1/x)\,dx$. Is the discontinuity at $x=0$ removable?
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _1^\infty\frac{dx}{x^2+x}$
+% MAT 132, Fall 2021 practice exams
+\rateditem{2} $\displaystyle\int _0^\infty\frac{x}{(x^2+1)^2}\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{2} $\displaystyle\int _{-\infty}^0\frac{dx}{(1-x)^{1/3}}$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{2} $\displaystyle\int _{-1}^1\frac{x}{\sqrt{1-x^2}}\,dx$
 \rateditem{2} $\displaystyle \int_0^{\infty} \frac{3}{x^2+3x+2}\,dx$.
+% MAT 126, Fall 2018 midterm 2
+\rateditem{2} $\displaystyle\int _0^2\frac{x^2}{\sqrt{4-x^2}}\,dx$
+% MAT 132, Spring 2016 exams
+\rateditem{2} $\displaystyle\int _0^\infty\frac{e^x}{1+e^{2x}}\,dx$
+% MAT 132, Spring 2000 final and midterm
+\rateditem{2} $\displaystyle\int _{-1/2}^{1/2}\frac{3}{\sqrt{1-4x^2}}\,dx$
+% MAT 132, Fall 2018 final
+\rateditem{2} $\displaystyle\int _2^\infty\frac{dx}{x\ln^2 x}$
+% MAT 132, Summer 2018 midterm
+\rateditem{2} $\displaystyle\int _0^1\frac{e^x}{3-2e^x}\,dx$
+% MAT 132, Fall 2017 midterm
+\rateditem{2} $\displaystyle\int _1^\infty\frac{2}{x^2+8x+7}\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{2} $\displaystyle\int _3^\infty\frac{dx}{x(x-2)}$
+% MAT 126, Summer 2015 final
+\rateditem{2} $\displaystyle\int _2^5\frac{x}{(x-3)^2}\,dx$
+% MAT 132, Fall 2018 final
+\rateditem{2} $\displaystyle\int _{-\infty}^{\infty}\frac{dx}{x^2+2x+5}$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _1^\infty\frac{x}{e^x}\,dx$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int _{-10}^1\frac{x}{\sqrt{x+10}}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _0^\infty\frac{x}{e^x}\,dx$
+% MAT 126, Spring 2010 exams
+\rateditem{2} $\displaystyle\int _0^1\frac{\ln x}{x}\,dx$
+% MAT 132, Fall 2000 and Spring 2001 exams
+\rateditem{2} $\displaystyle\int _0^2\frac{x}{(4-x^2)^{5/2}}\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int _0^1\frac{x}{\sqrt{1-x^2}}\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{2} $\displaystyle\int _0^\infty\frac{dx}{x^2-1}$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int _1^e\frac{dx}{x\ln\sqrt{x}}$
+% MAT 126, Spring 2018 midterm
+\rateditem{2} $\displaystyle\int _{-\infty}^{\infty}\frac{x}{1+x^4}\,dx$
+% MAT 126, Summer 2016 final
+\rateditem{2} $\displaystyle\int _0^{\pi/4}\sec^2(2u)\tan^2(2u)\,du$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int _{\sqrt2}^\infty te^{-t^2}\,dt$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{2} $\displaystyle\int _1^4\frac{6}{x^2-9}\,dx$
+% MAT 132, practice problems
+\rateditem{2} $\displaystyle\int_2^\infty x^p\,dx$, $p\in\mathbb R$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{2} $\displaystyle\int_0^1\frac{dx}{x^p}$, $p\in\mathbb R$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _1^\infty\frac{dx}{x\ln^2 x}$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int _{-1}^2\frac{dx}{x^{2/3}}$
+% MAT 132, Fall 2016 midterm and final
+\rateditem{2} $\displaystyle\int _0^\infty\frac{(\arctan x)^2}{1+x^2}\,dx$
+% MAT 126, Spring 2016 midterms
+\rateditem{2} $\displaystyle\int _{-5}^5\frac{dx}{\sqrt[3]{1-x}}$
+% MAT 126, Fall 2009 review exams
+\rateditem{3} $\displaystyle\int _0^\infty e^{-t}\cos^2 t\,dt$
+% MAT 132, Fall 2016 midterm and final
+\rateditem{3} $\displaystyle\int _0^1\frac{e^{1/x}}{x^3}\,dx$
+% MAT 126, Summer 2017 midterm
+\rateditem{3} $\displaystyle\int _0^2 t\ln t\,dt$
+% MAT 132, Spring 2018 midterm and final
+\rateditem{3} $\displaystyle\int _0^\infty x^2e^{-x}\,dx$
+% MAT 132, Spring 2014 final
+\rateditem{3} $\displaystyle\int _0^\infty\frac{x^2}{9+x^6}\,dx$
 \rateditem{3} $\displaystyle \int_0^{\infty} x^3 e^{-x^2}\,dx$
 \rateditem{3} $\displaystyle \int_0^{\infty} \frac{2x}{(x^2+1)(x^2+4)}\,dx$
 \rateditem{3} $\displaystyle \int_1^{\infty} \sin(\sqrt{x})\,dx$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{3} $\displaystyle\int _{-\infty}^0 x^3e^{-x^2}\,dx$
+% MAT 126, Fall 2020 midterms and quizzes
+\rateditem{3} $\displaystyle\int _1^\infty x^3e^{-x^2}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{3} $\displaystyle\int _0^\infty\frac{dx}{1+x^3}$
+% MAT 126, Summer 2016 final
+\rateditem{4} Prove that $\int_0^\infty x^ne^{-x}\,dx=n!$ for every positive integer $n$.
+% MAT 126, Spring 2017 quizzes and practice
+\rateditem{4} $\displaystyle\int _{-7}^{-5}\frac{2}{y^4\sqrt{y^2-25}}\,dy$
 \rateditem{4} $\displaystyle \int_0^1 \frac{\arcsin(x)}{\sqrt{1-x}}\,dx$
 \end{enumerate}
 \end{multicols}
 
-\subsection{Find a function from its derivatives and given conditions.}
+\Needspace{110pt}
+\subsection{Test improper integrals for convergence.}
+Justify each conclusion.
 \begin{multicols}{2}
 \begin{enumerate}
-\rateditem{1} $f'(x)=6x-4$, \quad $f(1)=3$.
-\rateditem{1} $f'(x)=2\cos x$, \quad $f(\pi/2)=5$.
-% Collection 5.13(b)
-\rateditem{1} $f'(x)=e^x+\dfrac{20}{1+x^2}$, \quad $f(0)=-2$.
-\rateditem{1} $f'(x)=\dfrac{2x}{1+x^2}$, \quad $f(1)=0$.
-\columnbreak
-\rateditem{1} $f''(x)=6x$, \quad $f'(0)=-2$, \quad $f(0)=5$.
-\rateditem{2} $f''(x)=-\sin x$. The line $y=2x+3$ is tangent to the graph of $f$ at $x=0$.
-% Collection 5.13(c)
-\rateditem{2} $f''(x)=12x^2+6x-4$, \quad $f(0)=4$, \quad $f(1)=1$.
-\rateditem{3} $f''(x)=12x^2$. The function $f$ is even and $\displaystyle\int_{-1}^{1}f(x)\,dx=0$.
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int _5^\infty\frac4{x^3+1}\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{1} $\displaystyle\int _0^\infty\frac{dx}{x^{43}+9}$
+% MAT 132, Fall 2018 final
+\rateditem{2} $\displaystyle\int _0^\infty e^{-x^2/2}\,dx$
+% MAT 132, Fall 2018 final
+\rateditem{2} $\displaystyle\int _1^\infty\frac{2}{x^2-1}\,dx$
+% MAT 126, Fall 2019 final and midterm 2
+\rateditem{2} $\displaystyle\int _{33}^\infty\frac{dx}{2x+9\sin x}$
+% MAT 132, Fall 2018 midterm 1
+\rateditem{2} $\displaystyle\int _0^\infty\frac{\sin^2 x}{\sqrt{x^4+1}}\,dx$
+% MAT 126, Fall 2009 review exams
+\rateditem{2} $\displaystyle\int _{-\infty}^{\infty}\frac{e^{-x^2}}{2x}\,dx$
+% MAT 132, Spring 2013 midterm
+\rateditem{2} $\displaystyle\int _2^\infty\frac{\sqrt x+1}{5x-4}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int _0^\infty\frac{x^2+1}{x^5+x^4+x^3+1}\,dx$
+% MAT 126, Fall 2020 quizzes
+\rateditem{2} $\displaystyle\int _1^\infty\frac{\cos^2 x}{x^4}\,dx$
+% MAT 126, Spring 1999 exam and practice
+\rateditem{2} $\displaystyle\int _0^\infty(1+\cos x)e^{-2x}\,dx$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{2} $\displaystyle\int _0^\infty\frac{x^4+x^2+1}{x^6+x^4+x^2+1}\,dx$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{2} $\displaystyle\int _0^\infty\frac{x^5+x^3+1}{x^6+x^4+x^2+1}\,dx$
+% MAT 126, Fall 2020 quiz 9
+\rateditem{2} $\displaystyle\int _1^\infty\frac{\cos x}{x^2}\,dx$
+% MAT 132, Spring 2017 quiz
+\rateditem{2} $\displaystyle\int _0^1\frac{\sec x}{x^2}\,dx$
+% MAT 132, Fall 2021 practice exams
+\rateditem{2} $\displaystyle\int _0^\infty\sin^2 x\,dx$
+% MAT 132, Spring 2017 midterms
+\rateditem{2} $\displaystyle\int _0^1\frac{2+\sin x}{x^3}\,dx$
+% MAT 132, Spring 2016 exams
+\rateditem{2} $\displaystyle\int _1^\infty\frac{dx}{\sqrt x-e^{-x}}$
+% MAT 126, Summer 2010 exams
+\rateditem{2} $\displaystyle\int _0^{\pi/4}\frac{2\cos x}{x}\,dx$
+% MAT 132, Fall 2010 and Fall 2011 exams
+\rateditem{2} $\displaystyle\int _2^\infty\frac{\sqrt x-1}{5x^2+8}\,dx$
+% MAT 132, Fall 1998 review and exams
+\rateditem{2} $\displaystyle\int _0^\infty\frac{\sqrt x}{1+x^2}\,dx$
+% MAT 126, Spring 1999 review and Spring 2000 exams
+\rateditem{2} $\displaystyle\int _{-\infty}^{\infty}\frac{dx}{1+x^4}$
+% MAT 132, Fall 1998 review and exams
+\rateditem{2} $\displaystyle\int _0^\infty (1+\sin x)e^{-x}\,dx$
+% MAT 132, Fall 1998 review and exams
+\rateditem{2} $\displaystyle\int _1^\infty(1+\sin^2 x)e^{-x}\,dx$
+% MAT 126, Fall 2020 class exercises
+\rateditem{2} $\displaystyle\int _1^\infty x^{10}e^{-x}\,dx$
+% MAT 132, practice midterm and final exams
+\rateditem{2} $\displaystyle\int _0^\pi\frac{\sin x}{x}\,dx$
+% MAT 132, Fall 2014 and Spring 2015 exams
+\rateditem{3} $\displaystyle\int_1^\infty x^\alpha(3+\sin^3x)\,dx$, $\alpha\in\mathbb R$
+% MAT 126, Fall 2020 class exercises
+\rateditem{3} $\displaystyle\int _1^\infty x^{-2}\sin(x^3)\,dx$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{110pt}
+\subsection{Find a function from its derivatives and given conditions.}
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 126, Summer 2010 exams
+\rateditem{1} $f''(x)=1$. Give all solutions.
+\rateditem{1} $f'(x)=6x-4$, \quad $f(1)=3$.
+% MAT 131, practice final and review
+\rateditem{1} $f''(x)=\sin x$. Give all solutions.
+\rateditem{1} $f'(x)=2\cos x$, \quad $f(\pi/2)=5$.
+% MAT 126, Fall 2015 exams
+\rateditem{1} $f'(x)=e^x+\pi x$, \quad $f(0)=2$.
+% MAT 126, Spring 2016 midterms
+\rateditem{1} $f'(x)=2^x+\cos x$, \quad $f(0)=10$.
+% MAT 126, Fall 2014 exams
+\rateditem{1} $f'(x)=4e^x-\sec^2 x$, \quad $f(0)=0$.
+% Collection 5.13(b)
+\rateditem{1} $f'(x)=e^x+\dfrac{20}{1+x^2}$, \quad $f(0)=-2$.
+% MAT 126, Fall 2014 exams
+\rateditem{1} $f'(x)=\tfrac12\sin x-4\sec^2x$, \quad $f(\pi)=2$.
+% MAT 126, 2013–15 quizzes
+\rateditem{1} $f'(x)=x^2(2x+3)$, \quad $f(0)=1$.
+% MAT 126, Fall 2015 midterms
+\rateditem{1} $f'(x)=e^x-4x$, \quad $f(0)=1$.
+\rateditem{1} $f'(x)=\dfrac{2x}{1+x^2}$, \quad $f(1)=0$.
+% MAT 126, Fall 2016 midterm and final
+\rateditem{1} $g'(x)=x\cos(x^2)+e^x$, \quad $g(0)=2$.
+\rateditem{1} $f''(x)=6x$, \quad $f'(0)=-2$, \quad $f(0)=5$.
+% MAT 126, Fall 2014 exams
+\rateditem{1} $f'(x)=\sqrt[3]x(3+4x)$, \quad $f(8)=0$.
+\rateditem{2} $f''(x)=-\sin x$. The line $y=2x+3$ is tangent to the graph of $f$ at $x=0$.
+% Collection 5.13(c)
+\rateditem{2} $f''(x)=12x^2+6x-4$, \quad $f(0)=4$, \quad $f(1)=1$.
+% MAT 126, Summer 2010 exams
+\rateditem{2} $f'(x)=xe^x$, \quad $f(0)=1$.
+% MAT 131, Spring 2016 final
+\rateditem{2} $f''(x)=3/x^2+e^x$ for $x>0$, \quad $f(1)=1$, \quad $f'(1)=-3$.
+% MAT 126, Spring 2010 exams
+\rateditem{2} $f'(x)=2^xe^{\sin x}$, \quad $f(1)=1$. Give your answer as a definite integral plus a constant.
+\rateditem{3} $f''(x)=12x^2$. The function $f$ is even and $\displaystyle\int_{-1}^{1}f(x)\,dx=0$.
+% MAT 126, Spring 2018 midterm
+\rateditem{3} $f'(x)=x\sqrt{9-x^2}$, \quad $f(-3)=2$. Find the area under $f'$ on $[0,3]$ and an antiderivative of $f$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{110pt}
 \subsection{The Fundamental Theorem of Calculus.}
 Evaluate each integral in terms of $f$. Assume $f'$ is continuous wherever needed.
 \begin{multicols}{3}
@@ -405,11 +2485,9 @@ Evaluate each integral in terms of $f$. Assume $f'$ is continuous wherever neede
 \rateditem{0} $\displaystyle\int_{-1}^3 f'(t)\,dt$
 \rateditem{0} $\displaystyle\int_x^{-x} f'(t)\,dt$
 \rateditem{1} $\displaystyle\int_0^1 f'(1-3t)\,dt$
-\columnbreak
 \rateditem{1} $\displaystyle\int_0^x t f'(1+t^2)\,dt$
 \rateditem{1} $\displaystyle\int_0^x e^t f'(e^t)\,dt$
 \rateditem{1} $\displaystyle\int_1^{e^x}\frac{f'(\ln t)}{t}\,dt$
-\columnbreak
 \rateditem{2} $\displaystyle\int_0^x f'(f(t))f'(t)\,dt$
 \rateditem{2} $\displaystyle\int_0^x \bigl(f(t)+tf'(t)\bigr)\,dt$
 % Collection 5.25(g)

@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet-figures}
+\usepackage{worksheet-figures,needspace,alphalph}
+\renewcommand{\thesubsection}{\AlphAlph{\value{subsection}}}
 \linespread{0.95}
 \usetikzlibrary{decorations.pathreplacing}
 
@@ -21,12 +22,15 @@
 \setlength{\headwidth}{\textwidth}
 
 \begin{document}
+\interlinepenalty=10000\raggedbottom
 \worksheettitle{Pre-Calculus}
 
+\Needspace{7\baselineskip}
 \subsection{Describe sets on the real line.}
 Write each set in interval notation and draw it on a number line.
-\begin{multicols}{3}
-\begin{enumerate}
+\par\noindent
+\begin{minipage}[t]{.27\linewidth}
+\begin{enumerate}[series=realsets]
     \rateditem{0} $(0,3)\cup(4,6)$
     \rateditem{0} $[0,5]\cap(1,10]$
     \rateditem{0} $\{x\in\R:x^2>0\}$
@@ -34,9 +38,146 @@ Write each set in interval notation and draw it on a number line.
     \rateditem{1} $\{x\in\R:x^2-4<0\}$
     \rateditem{1} $\{x^2:x\in\R\}\cup(0,1)$
 \end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.33\linewidth}
+\begin{enumerate}[resume=realsets]
+    % MAT 127 Spring 2018 early exam
+    \rateditem{1} $\{x\in\R:|2x-1|<9\}$
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} $\{x\in\R:|5x+2|<0\}$
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} $\{x\in\R:x^2-2x<3\}$
+    % MAT 125 Early exam
+    \rateditem{1} $\{x\in\R:x^2+2x-3<0\}$
+    % MAT 125 Early exam
+    \rateditem{1} $\{x\in\R:2^{-x}<4\}$
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} $\{x\in\R:5-\big|1-2|x-5|\big|\le 2\}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.30\linewidth}
+\begin{enumerate}[resume=realsets]
+    % MAT 127 Fall 2017 early exam
+    \rateditem{1} $\sqrt{(x-3)^2}>1$
+    % MAT 125 Fall 2000
+    \rateditem{2} $\{x\in\R:|x^2-5|\le4\}$
+    % MAT 125 Fall 2000
+    \rateditem{2} $\{x\in\R:(x+1)/x<1\}$
+    % MAT 125 Fall 2004 homework
+    \rateditem{2} $\{x\in\R:7x^2<\frac{x^3}2\}$
+    % MAT 125 Practice problems
+    \rateditem{2} $\{x\in\R:e^{2x}-3e^x+2<0\}$
+\end{enumerate}
+\end{minipage}\par
+
+\Needspace{7\baselineskip}
+\subsection{Simplify fractions.}
+Give the excluded values of each variable. For a ratio of polynomials of equal or decreasing degree, also give the quotient and remainder.
+\begin{multicols}{3}
+\begin{enumerate}
+    % MAT 127 Spring 2018 early exam
+    \rateditem{0} $\dfrac{\tfrac12+\tfrac13}{\tfrac23-\tfrac14}$
+    % MAT 127 Fall 2017 early exam
+    \rateditem{0} $\dfrac{t \frac12+t \frac23}{t \frac23+t \frac14}$
+    % MAT 127 Spring 2018 early exam
+    \rateditem{1} $\dfrac{n}{n-1}-\dfrac1{n+1}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\dfrac{2x^2+3x+1}{x}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\dfrac{2x^2+3x+1}{x+1}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\dfrac{x^2+x+1}{x^2-x+1}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\dfrac{x^3+x^2+x+1}{x^2+x+1}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\dfrac{x^2+2x+3}{3x-2}$
+    % MAT 131 Early exam practice
+    \rateditem{1} $\dfrac{a-b}{\sqrt a-\sqrt b}$
+    % MAT 131 Early exam practice
+    \rateditem{1} $\dfrac{x^2+3x+2}{x+2}$
+    % MAT 127 Fall 2017 early exam
+    \rateditem{1} $\dfrac{\sqrt{a^2-b^2}}{a+b}$ for $a>b>0$.
+    % MAT 127 Fall 2017 early exam
+    \rateditem{1} $\dfrac1{n^2-1}+\dfrac2{n-1}$
+\end{enumerate}
 \end{multicols}
 
-\subsection{Read graphs.}
+\Needspace{7\baselineskip}
+\subsection{Solve algebraic equations.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Fall 2000
+    \rateditem{0} Solve $x^2+3x+2=x+1$.
+    % MAT 125 Fall 2000
+    \rateditem{1} Solve $c^2+cy+3=y$ for $y$ in terms of $c$. Are there exceptional values of $c$?
+    % MAT 126 Spring 1999
+    \rateditem{2} Solve $\dfrac{x^3+6x}{x^2+1}=x-2$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{4\baselineskip}
+\subsection{Find the coefficient of \texorpdfstring{$x^5$}{x⁵} in each product.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} $x^2(x+1)(x+3x^3+4x^4)$.
+    \rateditem{2} $(1+2x)(1-x^2+3x^4)(1+4x^3)$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Lines and conic sections.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Spring 1999
+    \rateditem{0} Find the line of slope $3$ through $(-2,4)$.
+    % MAT 125 Summer 2016
+    \rateditem{0} Find the line through $(-1,1)$ and $(1,3)$ and the parallel line through $(1,0)$.
+    % MAT 125 Early exam
+    \rateditem{0} Find the line through $(0,0)$ parallel to $2y=4x-3$.
+    % MAT 125 Early exam
+    \rateditem{0} Find the line through $(-1,0)$ and $(1,1)$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{0} If $f$ is linear with $f(-1)=-1$ and $f(3)=6$, find $f(1)$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{0} Give equations of two distinct lines through $(-1,-3)$.
+    % MAT 126 Spring 1999
+    \rateditem{1} Give equations of two lines through $(-1,-3)$.
+    % MAT 127 Spring 2018 early exam
+    \rateditem{1} Find the line through $(1,-2)$ and $(4,3)$.
+    % MAT 127 Spring 2018 early exam
+    \rateditem{1} Find the intersection of $3x+y=1$ and $x-2y=5$.
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{1} If $f$ is linear, $f(1)=-1$, and $f(3)=2$, find $f(4)$.
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} Find the line through $(2,2)$ parallel to $y=3x+1$.
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} Find the $y$-intercept of $y-3=a(x-1)$.
+    % MAT 131 Fall 1998 sample final
+    \rateditem{1} Find the linear function and the exponential function that both pass through $(0,1)$ and $(3,3)$.
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} At 5 p.m. a car leaves Detroit. At 5:15 it is $40$ miles away. Assuming constant speed, graph distance from Detroit against time and interpret the slope.
+    % MAT 125 Fall 2000
+    \rateditem{1} Find the intersection of $y=2x+1$ and $y=x-4$.
+    % MAT 125 Fall 2000
+    \rateditem{1} Find the line whose intercepts are $(2,0)$ and $(0,3)$.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} A cricket chirps $113$ times per minute at $70^\circ$F and $173$ at $80^\circ$F. Model its chirp rate as a linear function of temperature.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Write the lower branch of $x+(4-y)^2=0$ as a function of $x$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} Find the center of $4x^2+8x+y^2-2y=11$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} Find the center of $x^2+2x+4y^2+24y=-36$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} Find the center of $9x^2+36x+y^2-10y+60=0$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} Find the center of $9x^2-54x+4y^2+8y+49=0$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Interpret and sketch graphs.}
 \begin{enumerate}
     % Collection 1.6
     \rateditem{0} Apply both the vertical and horizontal line tests to each curve. For each test, say whether the curve passes or fails. Draw a line that shows each failure. Which curves are graphs of functions of $x$? Which of those functions are one-to-one?
@@ -46,6 +187,8 @@ Write each set in interval notation and draw it on a number line.
       \graphpanel{\linetestgraph{d}} & \graphpanel{\linetestgraph{e}} & \graphpanel{\linetestgraph{f}} \\
       \graphlabel{0} & \graphlabel{0} & \graphlabel{0}
     \end{graphgrid}
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} Sketch the parts of $x=y^2$ with $y\ge1$ and $y\le1$ on separate axes. Which graphs pass the vertical line test?
     % Collection 1.3 and 1.9
     \rateditem{1} For each function below, give the domain and range in interval notation. State where the function increases, decreases, or is constant. Identify all axis intercepts and explain whether the graph passes the horizontal line test. Use function notation for unlabeled heights, such as $f(a)$.
     \begin{graphgrid}
@@ -54,9 +197,171 @@ Write each set in interval notation and draw it on a number line.
       \readinggraph{monotonicity} & \readinggraph{jump} & \readinggraph{redefined-point} \\
       \graphlabel{1} & \graphlabel{2} & \graphlabel{2}
     \end{graphgrid}
+    % MAT 125 Fall 2013 midterm 1
+    \rateditem{1} \begin{minipage}[t]{.52\linewidth}Give the domain and range of the function $f$ shown. Sketch $f(x+1)$, $2f(x)-1$, and $f(x/2)$ on separate axes.\end{minipage}\hfill\begin{minipage}[c]{.43\linewidth}\input{img/precalc-broken-line}\end{minipage}
+    % MAT 131 Fall 1998 sample midterm
+    \rateditem{2} A tub starts with $50$ gallons of water. It drains quickly at first, then more slowly until it stops after five minutes, with one-quarter of the water left. Two minutes later, $10$ gallons are added all at once. The tub then empties at a constant rate over the next minute. Graph the water volume against time.
 \end{enumerate}
 
-\newpage
+\Needspace{7\baselineskip}
+\subsection{Write and evaluate functions.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Fall 2004 homework
+    \rateditem{0} Let $f(x)=3x^2-5x+2$. Find $f(3)$, $f(-3)$, $f(4)$, and $f(-4)$.
+    % MAT 125 Spring 2005 midterm 1 practice, MAT 125 Spring 2004 practice
+    \rateditem{0} Write a formula for the function that adds $1$ to its input, squares the result, then multiplies by $4$.
+    % MAT 125 Spring 2005
+    \rateditem{1} Write a formula for the function that doubles its input, subtracts $3$, and squares the result.
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} Write a formula for the function that cubes the input, adds $1$, multiplies by $3$, then takes a base-$3$ logarithm.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Model geometric quantities with functions.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Summer 2016
+    \rateditem{0} Express the area and circumference of a circle as functions of its radius.
+    % MAT 125 Summer 2016
+    \rateditem{0} A rectangle has area $100$ and width $x$. Find its perimeter as a function of $x$.
+    % MAT 125 Fall 2009
+    \rateditem{0} Express the area of a rectangle with perimeter $16$ as a function of its width. Give its domain.
+    % MAT 125 Summer 2016
+    \rateditem{0} A box measures $3-2x$ by $8-2x$ by $x$. Give the volume and its physical domain.
+    % MAT 125 Spring 1999
+    \rateditem{1} Express a square's area as a function of its diagonal $d$. Give the domain.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Find the change in volume when the radius of a sphere increases from $r$ to $r+5$.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Squares of side $x$ are cut from the corners of a $12$ by $24$ sheet to make an open box. Express its volume in terms of $x$ and give the feasible interval.
+    % MAT 125 Fall 2004
+    \rateditem{2} A semicircle of radius $r$ sits on top of a square of side $2r$ to form a window. Find the perimeter and area in terms of $r$. Then express the area in terms of the perimeter.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Fit formulas to points and data.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Fall 2004
+    \rateditem{1} For which $k$ does $y=e^{kx}$ pass through $(5,1)$?
+    % MAT 125 Fall 2000
+    \rateditem{1} The graph of $h(x)=A|B+x|$ has vertex $(-1,0)$ and passes through $(0,-2)$. Find $A$ and $B$.
+    % MAT 125 Fall 1998
+    \rateditem{1} Find $a,b$ so that $y=a \cos x+b$ passes through $(0,0)$ and $(\pi,10)$.
+    % MAT 131 Fall 1998 sample midterm
+    \rateditem{3} Match each row of rounded values to $ax+b$, $ax^2+b$, or $Ca^x$. Estimate the constants.\par\smallskip $\begin{array}{c|rrrr}x&1&2&3&4\\\hline f&.210&1.725&4.250&7.785\\g&6.462&8.573&10.684&12.795\\h&2.760&3.312&3.974&4.769\end{array}$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Identify even and odd functions.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Fall 2004 homework
+    \rateditem{0} The graph of an even function passes through $(6,3)$. What other point must lie on it?
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} Classify $2x^2+4x$, $x^6+3x^2$, $\sin x$, and $2x$ as even, odd, or neither.
+    % MAT 131 Fall 2013
+    \rateditem{1} Which of $x^3-x^7$, $2x^5-3x^2+2$, $e^{-x^2}$, and $1+\sin x$ are even? Which are odd?
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} Classify $x+1/x$, $(x^3-x)/(x^3+x)$, $|x|$, $x/|x|$, and $\sqrt{x^4+x^2+1}$ as even, odd, or neither. Give each domain and write each function as a composition.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Determine where expressions are defined.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{2} Which of these expressions are defined for every real $x$? Justify your answers.\par $1/\sin(x^2)$, $\sqrt{\cos x}+2$, $\sin(x^2)$, $\ln(1+x^2)$, $e^{\cos x}$, $\ln(\sin x)$, $\sqrt{2+\cos x}$.
+    % MAT 131 Fall 2018
+    \rateditem{2} Find the domain of $\dfrac{e^{x^2}+|x-1|-3}{|x+4|-|1-x|}$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Evaluate compositions at given inputs.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 131 Spring 2004 early exam
+    \rateditem{0} Find $f(g(2))$ if $f(0)=2$, $f(1)=4$, $f(2)=3$ and $g(0)=3$, $g(1)=2$, $g(2)=1$.
+    % MAT 125 Fall 2004
+    \rateditem{0} Let $g(0)=1$, $g(1)=0$, $g(2)=2$, and $h(0)=2$, $h(1)=1$, $h(2)=0$. Find $g(h(1))$ and $h(g(1))$.
+    % MAT 125 Early exam
+    \rateditem{0} Let $f(x)=\sqrt x$ and $g(x)=x^2+1$. Is $f(g(-1))$ defined? If so, find its value.
+    % MAT 125 Fall 2000
+    \rateditem{0} If $f(x)=\cos x$ and $g(x)=\pi-x$, find $f(g(0))$ and $g(f(0))$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{12\baselineskip}
+\subsection{Compose functions and find their domains.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} Let $f(x)=5^x$, $g(x)=2x+3$. Find $f\circ g$, $g\circ f$, and $g\circ g$ and give their domains.
+    % MAT 125 Summer 2016
+    \rateditem{1} Find both compositions and their domains for $f(x)=\sin x$, $g(x)=x^2$.
+    % MAT 125 Summer 2016
+    \rateditem{1} Find both compositions and their domains for $f(x)=e^x$, $g(x)=\sin x$.
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} Find $f(g(x))$ and its domain for $f(x)=x^6+x$ and $g(x)=\sqrt x$.
+    % MAT 125 Summer 2016
+    \rateditem{1} Find both compositions and their domains for $f(x)=\sqrt x$, $g(x)=1-x^2$.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Let $f(x)=\sqrt{x-4}$, $g(x)=x^2+5$, $h(x)=x+1$. Find $f\circ g\circ h$ and its domain.
+    % MAT 131 Fall 2018
+    \rateditem{1} Find $f\circ g$ and $g\circ g$ and their domains for $f(x)=\sqrt{x+5}$ and $g(x)=3\ln x$.
+    % MAT 125 Fall 2006 practice 1
+    \rateditem{2} For $f(x)=x+1/x$, find $f(f(x))$ and its domain.
+    % MAT 131 Spring 2008 midterms
+    \rateditem{2} Let $f(x)=\sqrt{x-2}$ and $g(x)=\sqrt{2-x}$. Find $f\circ g$ and $g\circ g$ and give their domains.
+    % MAT 125 Fall 2004 homework
+    \rateditem{2} For $f(x)=\sin x$ and $g(x)=3-\sqrt x$, find $f\circ g$, $g\circ f$, $f\circ f$, and $g\circ g$ and give their domains.
+    % MAT 125 Spring 1999
+    \rateditem{2} Find $f\circ g$, $g\circ f$, $f\circ f$, and $g\circ g$ for $f(x)=1/(x+2)$ and $g(x)=(x-1)/x$. Specify each domain.
+    % MAT 125 Fall 1998
+    \rateditem{2} Let $f(x)=\sqrt{x-4}$, $g(x)=x+3$, $h(x)=\sqrt{x^2-4}$, and $p(x)=x^2$. Find $(f+g)(-2)$, $(h/g)(-2)$, and $g(f(5))$ when defined. Find $p\circ f$ and its domain. Write $h$ as a composition and give its domain.
+    % MAT 131 Spring 2006
+    \rateditem{3} Find every solution of $f(f(x))=x$ for $f(x)=3x^2-x$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
+\subsection{Decompose functions.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 125 Spring 2005 midterm 1 practice, MAT 125 Spring 2004 practice
+    \rateditem{1} Write $h(x)=x^2+1$ as $f(g(x))$ with neither function the identity.
+    % MAT 131 Fall 2018
+    \rateditem{1} Decompose $H(y)=(5y^2-1)^4$ into an inner and an outer function.
+    % MAT 131 Fall 2018
+    \rateditem{1} Write $\sqrt{\cos(3x)}$ as a composition of two functions.
+    % MAT 125 Summer 2016
+    \rateditem{1} Write each of $(1+x)^2$, $\sin^2x$, and $\sqrt{\sin x}$ as a composition of two nonidentity functions.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Write $(x^2+4)^{11}$ and $4\cdot3^{x^2}$ as compositions of two nonidentity functions.
+    % MAT 125 Spring 1999
+    \rateditem{1} Write $6x^4-2x^2+1$ as a composition of two nonidentity polynomials.
+    % MAT 131 Fall 1999
+    \rateditem{1} Write $e^{-x^2}$ as a composition of $f(x)=e^x$, $g(x)=x^2$, and $h(x)=-x$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} Write $e^{\sin(3x)}$ as a composition of two nonidentity functions, then of three.
+    % MAT 125 Fall 2014 midterm 1
+    \rateditem{1} Write $h(x)=(x+3)^3+3$ as a composition of two nonidentity functions in two different ways.
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Let $f(x)=x+5$ and $h(x)=4x-5$. Find $g$ such that $g\circ f=h$.
+    % MAT 125 Early exam
+    \rateditem{1} Write $((x+1)^2+1)/x$ as a composition of two nonidentity functions.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} Find the domain and range of $|x+1|$, $3^{x+1}$, $\sin(\ln(x-3))$, and $(x+1)^{1/4}$. Write each as a composition of nonidentity functions.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
 \subsection{Write and graph piecewise functions.}
 Write a piecewise formula, sketch the graph, and evaluate the function at the indicated inputs. Give and justify its domain and range in interval notation. State where it increases or decreases and whether it is even, odd, or neither. Label the intercepts and the endpoints of each piece. Where rules meet, show which piece supplies the function value.
 \begin{enumerate}
@@ -66,10 +371,15 @@ Write a piecewise formula, sketch the graph, and evaluate the function at the in
     \rateditem{1} $f(x)=1-x$ for $x\le 1$ and $f(x)=x^2$ for $x>1$. Evaluate at $0$, $1$, and $7$.
     % Collection 1.29(a)
     \rateditem{1} $f(x)=-x$ for $x<0$ and $f(x)=e^x-1$ for $x\ge 0$. Evaluate at $-1$, $0$, and $1$.
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{1} The graph joins $(-4,2)$, $(-2,2)$, $(1,-1)$, and $(4,2)$ by line segments in that order. Evaluate at $-3,0,2$.
+    % MAT 125 Fall 1998
+    \rateditem{1} An even function has $f(x)=x^3+x$ for $x>0$ and $f(0)=3$. Find $f(-2)$.
     % Collection 1.29(b)
     \rateditem{2} The graph consists of the line segment from $(-2,2)$ to $(-1,0)$ and the upper semicircle of radius $1$ centered at the origin. Evaluate at $-2$, $-1$, $0$, and $1$.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Sketch and compare familiar graphs.}
 For each curve, give and justify the domain and range in interval notation. Identify any even or odd symmetry and the intervals of increase and decrease. Label intercepts, endpoints, and asymptotes where present. When curves share a set of axes, mark their intersections.
 \begin{enumerate}
@@ -77,24 +387,117 @@ For each curve, give and justify the domain and range in interval notation. Iden
     \rateditem{0} Sketch $y=3x-2$ and describe how to obtain it from $y=x$.
     % Collection 1.11
     \rateditem{1} Sketch $\sin x$, $\cos x$, and $\tan x$ separately. Label a full period on each graph.
-    % Collection 1.11 and 1.24
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} $y=2^x$, $y=e^x$, and $y=5^x$.
+    % Collection 1.11 and 1.24, MAT 131 Fall 2012
     \rateditem{2} Sketch $y=x^2$, $y=x^3$, $y=\sqrt{x}$, and $y=\sqrt[4]{x}$ on the same axes. On a second set of axes, sketch $y=x^3$ and $y=\sqrt[3]{x}$. Explain the relationship between the latter two curves.
+    % MAT 131 Fall 2018
+    \rateditem{2} $y=e^{-|x|}$ and $y=|x|$ on the same axes. How many solutions does $e^{-|x|}-|x|=0$ have?
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $y=x(x^2-1)$ and $y=x^3-9x$. Give the sign of each between successive zeros and its behavior as $x\to\pm\infty$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $y=x^4-1$, $y=x^4-5x^2+4$, and $y=x^4-5x^3+4x^2$. Give the sign of each between successive zeros and its behavior as $x\to\pm\infty$.
+    % MAT 125 Spring 2005
+    \rateditem{2} $y=1.4^x$, $y=2-2^x$, $y=2^{x-1}$, $y=2-2^{-x}$, $y=\ln(x+3)$, and $y=2^x+2^{-x}-2$ on $[-2,2]$.
+    % MAT 125 Spring 2005
+    \rateditem{2} $y=2\sin(3x)$, $y=2\sin(-3x)$, $y=2\cos(3x)$, and $y=2\cos(3x+1)$ on $[-2,2]$.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Determine domains and ranges from formulas.}
 Sketch each graph and use the formula to justify its domain and range in interval notation. Describe any transformations and even or odd symmetry. State where the function increases or decreases. Label intercepts, asymptotes, holes, and included or excluded endpoints where present. For a periodic function, show one period and explain how it repeats.
-\begin{multicols}{2}
+\begin{multicols}{3}
 \begin{enumerate}
+    % MAT 125 Spring 2020
+    \rateditem{0} $f(x)=\sin x+1$
+    % MAT 125 Summer 2016
+    \rateditem{0} $f(x)=1/x$
+    % MAT 125 Summer 2016
+    \rateditem{0} $f(x)=\sqrt{x-3}$
+    % MAT 125 Spring 2004 practice
+    \rateditem{0} $f(x)=x/2-2$
     % Collection 1.21(c)
     \rateditem{1} $f(x)=\cos(2x)-1$
     % Collection 1.21(b)
     \rateditem{1} $f(x)=\sqrt{2x-x^2}$
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{1} $f(x)=\sqrt{6-x}$
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} $f(x)=\sqrt{4-2^x}$
+    % MAT 131 Summer 2014
+    \rateditem{1} $f(x)=\frac2{5x-10}$
+    % MAT 131 Summer 2014
+    \rateditem{1} $f(x)=\sqrt{25-x^2}$
+    % MAT 125 Spring 2004
+    \rateditem{1} $f(x)=\frac1{x^2-x}$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=|-x^2-x+6|$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=(1/2)^{|x|}$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=|\ln x|$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=\ln|x|$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=\ln|x+1|$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=\ln(1/x)$
+    % MAT 131 Early exam practice
+    \rateditem{1} $f(x)=x^3+1$
+    % MAT 131 Early exam practice
+    \rateditem{1} $f(x)=\sin(2x)-1$
+    % MAT 131 Early exam practice
+    \rateditem{1} $f(x)=3\cdot2^{-x}$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\ln(x+3)$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=2-3\sin(2x)$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\sqrt{\sin x}$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=|x-2|+|x+2|$
+    % MAT 125 Summer 2016
+    \rateditem{1} $f(x)=\frac{25-x^2}{5-x}$
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} $f(x)=\cos(600x)$
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} $f(x)=\sqrt{1+cx^2},\quad c>0$
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} $f(x)=3^{-x}$
+    % MAT 125 Spring 1999
+    \rateditem{1} $f(x)=3+\frac2{x-1}$
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} $f(x)=(x-1)(x^2-4)$
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} $f(x)=(x-1)^2(x+2)$
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} $f(x)=\frac{x^2+1}x+5$
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} $f(x)=\frac{x^2-1}x$
+    % MAT 125 Fall 2015
+    \rateditem{1} $f(x)=x^{-3}$
+    % MAT 127 Fall 2017 early exam
+    \rateditem{1} $f(x)=\ln(x-2)+5$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=2-3\cos(2x)$
     % Collection 1.28(c)
     \rateditem{2} $h(x)=\ln(\sin x)$. First consider $[0,2\pi)$, then give the full domain.
     % Collection 1.23
     \rateditem{2} $f(x)=\sqrt{x^2-1}-1$
     % Collection 1.28(b)
     \rateditem{2} $g(t)=\sqrt{4-t^2}-\sqrt{t^2-1}$
+    % MAT 131 Fall 1998 sample midterm
+    \rateditem{2} $f(x)=\frac{\sqrt{x^2-x}}x$
+    % MAT 131 Summer 2014
+    \rateditem{2} $f(x)=\ln(x^2-4)$
+    % MAT 125 Fall 2014 midterm 1
+    \rateditem{2} $f(x)=\left|\frac1{x^2}-4\right|$
+    % MAT 131 Fall 2013
+    \rateditem{2} $f(x)=\sqrt{3-x}-\sqrt{2+x}$
+    % MAT 131 Fall 2013
+    \rateditem{2} $f(x)=\frac1{\sqrt{x(x-1)}}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $f(x)=e^{\cos x}$
     % Collection 1.28(a)
     \rateditem{3} $f(x)=\dfrac{2x}{x^4-1}$
     % Collection 1.5(b)
@@ -102,38 +505,101 @@ Sketch each graph and use the formula to justify its domain and range in interva
 \end{enumerate}
 \end{multicols}
 
+\Needspace{14\baselineskip}
 \subsection{Transform graphs and find inverses.}
 \begin{enumerate}
     % Collection 1.15
     \rateditem{0} A one-to-one function satisfies $f(1)=5$ and $f(3)=7$. Find $f^{-1}(5)$ and $f^{-1}(7)$. Plot the two known points of each function on the same axes.
+    % MAT 131 Spring 2006
+    \rateditem{1} If the graph of $f$ passes through $(2,3)$, what point must lie on the graph of $y=2f(2x)-1$?
     % Collection 1.14, 1.18, 1.19 and 1.27
     \rateditem{1} State the horizontal line test. For each formula, name the parent function and describe any transformations or restrictions. Sketch the graph (reuse an earlier sketch if available). Justify its domain and range in interval notation. Identify intercepts, intervals of increase or decrease, even or odd symmetry, asymptotes, and holes. Mark open or closed endpoints. Apply the horizontal line test and decide whether the function with codomain $\R$ is injective, surjective, or bijective. Restrict the domain and codomain only as needed for bijectivity. Find the inverse and its domain and range, then sketch it alongside the chosen branch using $y=x$.
     \begin{multicols}{3}
-    \begin{enumerate}[label=(\alph*)]
+    \begin{enumerate}[label=(\arabic*)]
         \rateditem{1} $f(x)=x^3$
         \rateditem{1} $f(x)=\sqrt{x}$
         \rateditem{1} $f(x)=\log_2 x$
         \rateditem{1} $f(x)=e^{-x}$
         \rateditem{1} $f(x)=\ln(x-2)$
+    % MAT 127 Spring 2018 early exam
+    \rateditem{1} $f(x)=\ln(x+2)-5$
         % Collection 1.5(a)
         \rateditem{1} $f(x)=\sqrt{x+2}$
         \rateditem{1} $f(x)=1/(x+1)$
-        \rateditem{1} $f(x)=1/(x+2)$
         \rateditem{1} $f(x)=2-\sqrt{x}$
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} $f(x)=2+\sqrt{3+5x}$
+    % MAT 131 Spring 2014
+    \rateditem{1} $f(x)=1-\ln(x+1)$
+    % MAT 125 Spring 2008
+    \rateditem{1} $f(x)=\ln(x+1)$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\sqrt{2+3x}$
+    % MAT 125 Fall 1998
+    \rateditem{1} $f(x)=1-2^x$
+    % MAT 125 Fall 1998
+    \rateditem{1} $f(x)=\ln(-x/2)$
         \rateditem{2} $f(x)=(1+e^x)/2$
         \rateditem{2} $f(x)=x^4$
         \rateditem{2} $g(x)=(x-1)^2$, $x\ge2$
         \rateditem{2} $f(x)=(x+1)/(2x+1)$
+    % MAT 125 Fall 2013 midterms
+    \rateditem{2} $f(x)=\frac{3+x}x$
+    % MAT 125 Fall 2013 midterms
+    \rateditem{2} $f(x)=\frac{3+e^{x-2}}{e^{x-2}}$
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{2} $f(x)=x^2,\quad x<0$
+    % MAT 131 Spring 2006
+    \rateditem{2} $f(x)=\frac1{1-e^{-x}}$
+    % MAT 125 Spring 1999
+    \rateditem{2} $f(x)=\sqrt{\frac{x-1}x}$
+    % MAT 131 Practice exams
+    \rateditem{2} $f(x)=x^2+4x+5,\quad x\ge -2$
+    % MAT 131 Practice exams
+    \rateditem{2} $f(x)=|x-1|$
+    % MAT 131 Fall 2010
+    \rateditem{2} $f(x)=\frac{3x-5}{2-x}$
+    % MAT 131 Early exam practice
+    \rateditem{2} $f(x)=\sqrt{3-e^x}$
+    % MAT 131 Early exam practice
+    \rateditem{2} $f(x)=x^2-2x$
+    % MAT 131 Fall 2018
+    \rateditem{2} $f(x)=8x^2+7$
+    % MAT 125 Fall 2004 homework
+    \rateditem{2} $f(x)=\ln(5x+6)$
+    % MAT 125 Fall 2004 homework
+    \rateditem{2} $f(x)=\frac{10-e^x}{10+e^x}$
+    % MAT 125 Spring 1999
+    \rateditem{2} $f(x)=\frac{x+5}{3x-4}$
+    % MAT 125 Fall 2004
+    \rateditem{2} $f(x)=\frac{5-5e^x}{5+5e^x}$
         \rateditem{3} $f(x)=x/(x^2+x)$
     \end{enumerate}
     \end{multicols}
 \end{enumerate}
 
+\Needspace{7\baselineskip}
+\subsection{Work with compositions and inverses.}
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 131 Practice exams
+    \rateditem{1} Find $f^{-1}\circ g$ for $f(x)=2x+1$, $g(x)=x^2$.
+    % MAT 125 Fall 2006 practice 1
+    \rateditem{2} Let $f(x)=4-x$ and $g(x)=e^x$. Find $(f\circ g)(x)$, its inverse, and their domains and ranges.
+    % MAT 125 Spring 2008
+    \rateditem{2} For $f(x)=e^x$ and $g(x)=2\ln(x-1)$, find $f\circ g$, $g\circ f$, $f^{-1}$, and $g^{-1}$. Give the domain of each.
+    % MAT 125 Spring 2002
+    \rateditem{2} Let $f(x)=e^x$ and $g(x)=2\ln(x-1)$. Evaluate $f(g(3))$, $g^{-1}(f^{-1}(4))$, $f(g(4))$, and $g^{-1}(f^{-1}(9))$.
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{3} For $h(x)=\sqrt{x+1}/x$, find the domain, write $h$ as a composition of nonidentity functions, and find its inverse on each of the two intervals in its domain.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
 \subsection{Test statements about functions and inverses.}
-\noindent\begin{minipage}[t]{.46\linewidth}
 Decide whether each statement is true or false. Justify every true statement. For each false statement, give a counterexample and sketch it.
 Unless a problem gives different hypotheses, assume that the functions are continuous on their domains and that $f$ is defined on all of $\R$ unless an interval is specified.
-\end{minipage}\hfill\begin{minipage}[t]{.51\linewidth}
+\begin{multicols}{2}
 \begin{enumerate}
     % Collection 1.17
     \rateditem{0} If $f(x)$ is increasing, then $-f(x)$ is increasing.
@@ -141,37 +607,70 @@ Unless a problem gives different hypotheses, assume that the functions are conti
     \rateditem{1} If $f(x)$ is increasing, then $f(-x)$ is increasing.
     \rateditem{1} If $f(x)$ is increasing, then $f(-x)$ is decreasing.
     \rateditem{1} An odd function cannot be everywhere decreasing.
+    % MAT 131 Fall 2007
+    \rateditem{1} For every $a>0$, $f(x)=a^x$ has an inverse from $(0,\infty)$ to $\R$.
+    % MAT 131 Spring 2006
+    \rateditem{1} The inverse of $f(x)=x^2$ on $(-\infty,0)$ is $f^{-1}(x)=\sqrt x$.
+    % MAT 125 Early exam
+    \rateditem{1} Every quadratic polynomial with nonzero leading coefficient fails to be increasing on all of $\R$.
+    % MAT 125 Early exam
+    \rateditem{1} If $x>0$, then $\ln x>0$.
+    % MAT 125 Early exam
+    \rateditem{1} Whenever $\cos x\ne0$, $\cos(2x)/\cos x=2$.
     \rateditem{2} An even function cannot be everywhere decreasing.
-\end{enumerate}
-\end{minipage}\par
-\newpage
-{\small\itshape Section \thesubsection\ continued\par}
-\begin{enumerate}[start=7]
     % Collection 1.20
     \rateditem{2} Assume only that $f$ and $g$ are everywhere defined and invertible. Then $g\circ f$ is everywhere defined and invertible.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{2} An even function on $[-1,1]$ cannot be one-to-one.
+    % MAT 131 Fall 2018
+    \rateditem{2} For any $f,g,h$ defined on $\R$, $f\circ(g+h)=f\circ g+f\circ h$.
     \rateditem{3} An inverse function $f^{-1}$ on $[a,b]$ cannot be both increasing on $(a,c)$ and decreasing on $(c,b)$. Recall that the inverse of a continuous function on an interval is continuous.
     \rateditem{4} Suppose $g$ is defined on all real numbers and its restriction to the range of $f$ is the inverse of $f$. Then the domain of the inverse of $f$ is all real numbers, and $g$ passes the horizontal line test on the entire real line.
 \end{enumerate}
+\end{multicols}
 
-\noindent\begin{minipage}[t]{0.48\linewidth}
+\Needspace{7\baselineskip}
 \subsection{Simplify powers.}
 Use the exponent laws to write each expression with positive exponents. Assume $x,y>0$.
 \begin{multicols}{2}
 \begin{enumerate}
     % Collection 1.16
     \rateditem{0} $x^3x^2$
-    \rateditem{0} $x^3x^5$
     \rateditem{0} $(x^3)^2$
     \rateditem{0} $\frac{x^7}{x^2}$
     \rateditem{0} $(2x^3y^{-2})^2$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} $27^{1/3}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} $x^{1/3}x^{-1/2}$
+    % MAT 125 Summer 2016
+    \rateditem{0} $a^2(3a)^3$
+    % MAT 127 Fall 2017 early exam
+    \rateditem{0} $\frac{2}{3^{-2}}+1$
     \rateditem{1} $(27x^6)^{2/3}$
     \rateditem{1} $\frac{x^{1/2}y^{3/2}}{x^{-1/2}y^{1/2}}$
     \rateditem{1} $\frac{(x^{3/2}y^{-1})^{-2}}{x^{-1}y^3}$
+    % MAT 127 Spring 2018 early exam
+    \rateditem{1} $\sqrt{\frac{2x^{1/2}y^{1/3}}{x^{5/2}y^{-5/3}}}$
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} $\dfrac{8^{x+1}}{8^{x+2}}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\frac{x^2y^3}{(x^{-3}y^2)^{-3}}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\left(\frac{8x^5}{125y^3}\right)^{1/3}$
+    % MAT 125 Fall 2000
+    \rateditem{1} $\left(\frac{x^{-2}y^6}{9}\right)^{-1/2}$
+    % MAT 131 Early exam practice
+    \rateditem{1} $\left(\frac{2x^2y^{1/2}}{x^3y^{-1}}\right)^3$
+    % MAT 125 Fall 1998
+    \rateditem{1} $\frac{5^{100000}\cdot25^{-48000}}{(\sqrt5)^{7998}}$
+    % MAT 125 Spring 1999
+    \rateditem{1} $\frac{8^{-1000}\sqrt{2^{10000}}}{16^{500}}$
 \end{enumerate}
 \end{multicols}
-\end{minipage}\hfill\begin{minipage}[t]{0.455\linewidth}
-\subsection{Evaluate logarithms.}
-Use change of base to express each logarithm in terms of natural logarithms, then simplify as far as possible. Give exact values.
+\Needspace{7\baselineskip}
+\subsection{Evaluate logarithms and powers.}
+Simplify as far as possible. Give exact values unless an estimate is requested.
 \begin{multicols}{2}
 \begin{enumerate}
     \rateditem{0} $\log_3(81)$
@@ -179,25 +678,74 @@ Use change of base to express each logarithm in terms of natural logarithms, the
     \rateditem{0} $\log_5(7)$
     \rateditem{0} $\log_2(1/8)$
     \rateditem{0} $\log_9(3)$
+    % MAT 127 Spring 2018 early exam
+    \rateditem{0} $e^{-\ln5}$
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{0} $\log_{10}1000$
+    % MAT 125 Summer 2016
+    \rateditem{0} $e^{\ln3}$
+    % MAT 125 Summer 2016
+    \rateditem{0} $e^0$
+    % MAT 125 Summer 2016
+    \rateditem{0} $\ln1$
+    % MAT 125 Summer 2016
+    \rateditem{0} $\ln \sqrt e$
+    % MAT 125 Summer 2016
+    \rateditem{0} $\ln(1/e^2)$
+    % MAT 125 Spring 1999
+    \rateditem{0} $\log_8 2$
+    % MAT 127 Fall 2017 early exam
+    \rateditem{0} $e^{\frac12 \ln 2}$
     \rateditem{1} $\log_4(32)$
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{1} Estimate $\log_3(5/4)$ using $\ln 3\approx1.10$, $\ln 4\approx1.39$, and $\ln 5\approx1.61$.
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} $\log_{10}125+\log_{10}8$
+    % MAT 125 Fall 2013 midterms
+    \rateditem{1} $\log_2 12-\log_2 15+\log_2 40$
+    % MAT 125 Fall 2013 midterms
+    \rateditem{1} $e^{-2\ln 5}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\log_3(\sqrt{27})$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $2^{\log_{1/2}(\sqrt[3]{64})}$
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} Estimate $\log_3 5$ given $\ln3\approx1.10$ and $\ln5\approx1.61$.
+    % MAT 125 Early exam
+    \rateditem{1} If $x=\log_5 3$, find $5^{x+1}$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} $\frac{\log_2(2^x)\,e^{3\ln x}}{4x}$
 \end{enumerate}
 \end{multicols}
-\end{minipage}\par
 
-\noindent\begin{minipage}[t]{0.48\linewidth}
+\Needspace{7\baselineskip}
 \subsection{Expand and combine logarithms.}
 Write each expression as a single logarithm and as a fully expanded sum or difference of logarithms. Assume $x,y>0$.
+\begin{multicols}{2}
 \begin{enumerate}
     \rateditem{0} $\ln(xy^3)$
+    % MAT 125 Summer 2016
     \rateditem{0} $2\ln(x)+3\ln(y)$
     \rateditem{0} $\log_2\left(\frac{x^2}{\sqrt y}\right)$
     \rateditem{1} $\ln(x+1)+\ln(x+2)-\ln(x)$
     \rateditem{1} $\frac12\log_3(x)-2\log_3(y)$
     \rateditem{1} $\ln\left(\frac{(x-2)^2}{x\sqrt{x+1}}\right)$, with $x>2$.
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{1} $\log_2(4x^2)$
+    % MAT 125 Spring 2004
+    \rateditem{1} $\log_2(4x^2 2^x)$
+    % MAT 131 Early exam practice
+    \rateditem{1} $\ln(3^5\cdot4^{-3})$
+    % MAT 125 Summer 2016
+    \rateditem{1} $3\ln2-\ln4+\ln3$
+    % MAT 125 Spring 2004 practice
+    \rateditem{1} $\log_2(4x^2 y)$
 \end{enumerate}
-\end{minipage}\hfill\begin{minipage}[t]{0.455\linewidth}
-\subsection{Solve logarithmic equations.}
+\end{multicols}
+\Needspace{7\baselineskip}
+\subsection{Solve exponential and logarithmic equations.}
 Find all real solutions. Check that every logarithm is defined at each solution.
+\begin{multicols}{2}
 \begin{enumerate}[itemsep=3pt]
     \rateditem{0} $\log_2(x)=5$
     \rateditem{0} $\ln(x-1)=2$
@@ -205,38 +753,101 @@ Find all real solutions. Check that every logarithm is defined at each solution.
     \rateditem{1} $\log_2(x^3+9)=0$
     \rateditem{1} $\ln(x+4)-\ln(x)=\ln(3)$
     \rateditem{1} $\ln(x^4)-\ln(x^2)=\ln(9)$
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{1} $5e^{2x}=10$
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{1} $\ln(x^2)=8$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\log_5(x-1)=2$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\log_2(8x)=5$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\frac{\log_2 x}{\log_2 3}=2$
+    % MAT 125 Fall 2000
+    \rateditem{1} $2^x=(1/2)^{x-1}$
+    % MAT 125 Fall 2000
+    \rateditem{1} $\ln(\ln x)=1$
+    % MAT 131 Early exam practice
+    \rateditem{1} $\ln(x^2-1)=0$
+    % MAT 125 Fall 1998
+    \rateditem{1} $25^x=125\cdot7^x$
+    % MAT 125 Fall 1998
+    \rateditem{1} $3^x+68\cdot10^x=0$
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} $8\ln x=7$
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} $50\cdot2^{t/6}=90000$
+    % MAT 125 Fall 2004
+    \rateditem{1} $3^{x+2}=7$
+    % MAT 126 Spring 1999
+    \rateditem{1} $5\cdot2^x=3\cdot4^x$
     \rateditem{2} $\log_3(x)+\log_3(x-2)=1$
     \rateditem{2} $\log_2(x^2-1)=2+\log_2(x-1)$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\log_2(x+1)-\log_2(x-1)=2$
+    % MAT 125 Early exam
+    \rateditem{2} $\log_3 x+\log_3(x-1)=0$
 \end{enumerate}
-\end{minipage}\par
+\end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Graph exponential and logarithmic functions.}
 Give the exponential function and its inverse. Sketch both on the same axes and explain how their graphs are related. Justify each domain and range in interval notation, describe where each function increases or decreases, and label its intercepts, asymptote, and any endpoints of the model.
 \begin{enumerate}
     % Collection 1.16
     \rateditem{1} Let $f(x)=b^x$. Compare the cases $b>1$ and $0<b<1$. For each, express the inverse using $\log_b$.
-    % Collection 1.26
+    % MAT 125 Fall 2006 practice 1, MAT 125 Fall 2014 practice
+    \rateditem{1} A population starts with $100$ bacteria and triples every hour. Write a formula for the population $N(t)$ after $t$ hours and find $N(4)$.
+    % MAT 125 Spring 2004
+    \rateditem{1} A culture grows exponentially from $1{,}000$ to $8{,}000$ bacteria in an hour. How long does it take to double?
+    % MAT 125 Fall 2000
+    \rateditem{1} A substance has mass $m(t)=(1/4)^{3t}$ after $t$ days. Find its half-life.
+    % Collection 1.26, MAT 131 Fall 2012
     \rateditem{2} An isotope has a half-life of 9 hours and an initial mass of 30 grams. Write a function $m(t)$ for the remaining mass after $t\ge0$ hours. How much remains after 18 hours? After 45 hours? Interpret the inverse in this setting.
+    % MAT 131 Spring 2004 early exam
+    \rateditem{2} Find $f(x)=ab^x$ through $(0,4)$ and $(2,36)$.
+    % MAT 131 Fall 2012 practice
+    \rateditem{2} $f(x)=Ca^x$ passes through $(2,20)$ and $(5,160)$.
+    % MAT 131 Spring 2014
+    \rateditem{2} Indium-111 has a half-life of $2.8$ days. Write the mass remaining after $t$ days as $Me^{-kt}$. Find $k$ and determine the initial mass if $5$ grams remain after $14$ days.
+    % MAT 131 Spring 2006
+    \rateditem{2} A debt rose from $4$ trillion dollars in 1995 to $8$ trillion in 2005. Compare the predictions for 2015 from linear and exponential models.
+    % MAT 131 Early exam practice
+    \rateditem{2} Bismuth-210 has a half-life of five days. A sample weighs $100$ g initially. How much is left after $15$ days? When does only $1$ g remain?
+    % MAT 125 Fall 1998
+    \rateditem{2} A population of $1200$ triples each week. Find its size three weeks from now and two weeks ago. When will it reach a million?
+    % MAT 125 Spring 1999
+    \rateditem{2} A town's population, in thousands, is $P(t)=ae^{kt}$. It grows from $10$ to $30$ in the first three years. Find $a,k$ and the population at $t=4$.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Use the Binomial Theorem.}
-First find the coefficient of the indicated monomial without expanding the whole power. Then expand the power and check your coefficient.
+Find the coefficient of the indicated monomial. For small powers, you can multiply out the factors to check.
 \begin{multicols}{3}
 \begin{enumerate}
-    \rateditem{0} $(1+2x)^3$, coefficient of $x^2$
-    \rateditem{1} $(x-2)^4$, coefficient of $x^3$
-    \rateditem{1} $(1+x)^7$, coefficient of $x^3$
-    \rateditem{1} $(2-x)^6$, coefficient of $x^4$
-    \rateditem{1} $(2x+y)^5$, coefficient of $x^3y^2$
-    \rateditem{1} $(3x-y)^5$, coefficient of $x^2y^3$
+    \rateditem{0} $x^2$ in $(1+2x)^3$
+    \rateditem{1} $x^3$ in $(x-2)^4$
+    \rateditem{1} $x^3$ in $(1+x)^7$
+    \rateditem{1} $x^4$ in $(2-x)^6$
+    \rateditem{1} $x^3y^2$ in $(2x+y)^5$
+    \rateditem{1} $x^2y^3$ in $(3x-y)^5$
+    \rateditem{1} $x^6$ in $(1+x)^{50}$
+    \rateditem{1} $x^7$ in $(1-3x)^{20}$
+    \rateditem{1} $x^{11}y^7$ in $(x-2y)^{18}$
+    \rateditem{2} $x^{12}$ in $(1+2x^3)^{25}$
+    \rateditem{2} $x^{22}y^{15}$ in $(x^2-3y^3)^{16}$
+    \rateditem{3} $x^6$ in $(x^2+1/x)^{24}$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Complete the square and sketch parabolas.}
 First simplify $\bigl(f(t+h)-f(t)\bigr)/h$ for $f(x)=ax^2+bx+c$ and $h\ne0$. For each quadratic below, use your formula to give its difference quotient. Complete the square to write $f$ in vertex form, identify its vertex and maximum or minimum value, and use the completed square to find all real zeros. Use the vertex form to justify the domain and range in interval notation, state where the parabola increases or decreases, and identify any even or odd symmetry. Sketch it and label the vertex and intercepts.
 \begin{multicols}{3}
-\begin{enumerate}
-    % Collection 1.21(a)
+\begin{enumerate}[itemsep=1pt]
+    % MAT 125 Early exam
+    \rateditem{0} $f(x)=(x+7)^2+3$
+    % Collection 1.21(a), MAT 131 Fall 2013
     \rateditem{1} $f(x)=x^2-x$
     \rateditem{1} $f(x)=x^2-8x+3$
     \rateditem{1} $f(x)=x^2+4x-1$
@@ -245,42 +856,114 @@ First simplify $\bigl(f(t+h)-f(t)\bigr)/h$ for $f(x)=ax^2+bx+c$ and $h\ne0$. For
     \rateditem{1} $f(x)=x^2+5x+1$
     \rateditem{1} $f(x)=3x^2+12x+7$
     \rateditem{1} $f(x)=2x^2+8x+3$
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{1} $f(x)=\tfrac13x^2-2$
+    % MAT 125 Spring 2005 midterm 1 practice
+    \rateditem{1} $f(x)=-x^2+4x+4$
+    % MAT 131 Spring 2008 midterms
+    \rateditem{1} $f(x)=2x^2+6x+4$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $f(x)=-x^2+2x+2$
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} $f(x)=-x^2+3x+1$
     \rateditem{2} $f(x)=-2x^2+6x-1$
     % Collection 1.4
     \rateditem{2} $f(x)=2x^2-5x+1$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{A parabola through three points}
 For each set of points, find the unique real numbers $a,b,c$ such that $y=ax^2+bx+c$ passes through all three. Sketch the parabola and label the given points, vertex, and intercepts. Use the vertex to justify the domain and range in interval notation and the intervals of increase and decrease. Is the function even, odd, or neither?
 \begin{multicols}{2}
 \begin{enumerate}
     \rateditem{1} $(-2,0)$, $(0,4)$, and $(2,0)$
+    % MAT 131 Fall 2022
+    \rateditem{1} $(1,1),\ (3,1),\ (2,0)$
     % Collection 1.1
     \rateditem{2} $(-1,2)$, $(0,0)$, and $(1,4)$
 \end{enumerate}
 \end{multicols}
 
 
-\subsection{Find exact trigonometric values.}
-Find $\sin\theta$, $\cos\theta$, $\tan\theta$, $\csc\theta$, $\sec\theta$, and $\cot\theta$ in each case. Identify any values that are undefined.
-\begin{multicols}{3}
+\Needspace{12\baselineskip}
+\subsection{Measure angles and evaluate inverse trigonometric functions.}
+\begin{multicols}{2}
 \begin{enumerate}
-    % Collection 1.12
-    \rateditem{0} $\theta=0$
-    \rateditem{0} $\theta=\pi/4$
-    \rateditem{0} $\theta=\pi/2$
-    \rateditem{0} $\theta=-\pi/4$
-    % Collection 1.25
-    \rateditem{1} $\cos\theta=3/4$, $-\pi/2<\theta<0$
-    % Collection 1.22
-    \rateditem{1} $\cos\theta=2/7$, $-\pi/2<\theta<0$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} Convert $30^\circ,75^\circ,-120^\circ,200^\circ$ and $(200/7)^\circ$ to radians.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} Convert $285^\circ,-780^\circ,135^\circ$ and $133^\circ$ to radians. Express $4$ radians in degrees.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} A circle has radius $r$. How long is the arc subtended by an angle of $\theta$ radians?
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} Evaluate $\arcsin(1/2)$, $\arccos(1/2)$, and $\arctan(\sqrt3)$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} Evaluate $\arcsin0$, $\arccos0$, $\arctan 0$, and $\arctan1$.
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} Evaluate $\arcsin(-1/\sqrt2)$, $\arccos(-1/\sqrt2)$, $\arcsin(-\sqrt3/2)$, and $\arccos(-\sqrt3/2)$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} If $\sin \theta=1/4$ and $0\le  \theta\le \pi/2$, find $\cos(2\theta)$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{2} Simplify $\sin(\arctan(2x))$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{2} Simplify $\cos(2\arcsin x)$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
+\subsection{Find exact trigonometric values.}
+Find $\sin\theta$, $\cos\theta$, $\tan\theta$, $\csc\theta$, $\sec\theta$, and $\cot\theta$ in each case. Identify undefined values and any conditions that no angle satisfies.
+\par\noindent
+\begin{minipage}[t]{.18\linewidth}
+\begin{enumerate}[series=trigvalues,itemsep=1pt]
+    % Collection 1.12
+    \rateditem{0} $\theta=0$
+    \rateditem{0} $\theta=\pi/4$
+    % MAT 127 Spring 2018 early exam
+    \rateditem{0} $\theta=\pi/3$
+    \rateditem{0} $\theta=\pi/2$
+    \rateditem{0} $\theta=-\pi/4$
+    % MAT 125 Fall 2000
+    \rateditem{0} $\theta=3\pi/4$
+    % MAT 127 Fall 2017 early exam
+    \rateditem{0} $\theta=5\pi/6$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}
+\begin{enumerate}[resume*=trigvalues]
+    % Collection 1.25
+    \rateditem{1} $\cos\theta=3/4$, $-\pi/2<\theta<0$
+    % Collection 1.22
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{1} $\sin \theta=2/5,\quad \pi/2<\theta<\pi$
+    % MAT 131 Early exam practice
+    \rateditem{1} $\theta=22\pi/3$
+    % MAT 125 Fall 2004
+    \rateditem{1} $\sin \theta=1/3,\quad \tan \theta<0$
+    % MAT 125 Early exam
+    \rateditem{1} The terminal ray of $\theta$ passes through $(-1,2)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.40\linewidth}
+\begin{enumerate}[resume*=trigvalues]
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\cos(2\theta)=\sqrt2/2,\quad \theta\in[0,\pi/2]$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\cos(2\theta)=3/4,\quad \theta\in[-\pi/2,0)$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\cos(2\theta)=1/2,\quad \theta\in(0,\pi/2]$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\cos(2\theta)=1,\quad \theta\in(\pi/2,\pi]$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{3} $\cos(2\theta)=\sqrt{2-\sqrt2/2},\, \theta\in[0,\pi/2]$
+\end{enumerate}
+\end{minipage}\par
+
+\Needspace{7\baselineskip}
 \subsection{Find and graph inverse trigonometric functions.}
 State the horizontal line test. For each function, sketch a full period, reusing an earlier sketch when available. Give and justify its natural domain and range in interval notation. Identify even or odd symmetry, intervals of increase and decrease, intercepts, and any vertical asymptotes. Take $\R$ as the codomain and determine whether the function is injective, surjective, or bijective. Apply the horizontal line test to the graph. Choose a domain and codomain on which the function is bijective, find a formula for its inverse, and give its domain and range. Sketch the restricted function and its inverse on the same axes, marking open or closed endpoints where present.
-\begin{multicols}{3}
+\begin{multicols}{3}[][2\baselineskip]
 \begin{enumerate}
     \rateditem{1} $f(x)=\cos x$
     \rateditem{1} $f(x)=\tan x$
@@ -288,25 +971,70 @@ State the horizontal line test. For each function, sketch a full period, reusing
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
+\subsection{Trigonometric equations.}
+Find all solutions on $[0,2\pi)$ unless another interval is given.
+\begin{multicols}{2}
+\begin{enumerate}
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} $\sin^2 x+\sin x=0$
+    % MAT 125 Spring 2004
+    \rateditem{1} If $\sin x=1/\sqrt2$, what are the possible values of $\tan x$?
+    % MAT 125 Practice problems
+    \rateditem{1} $\cos x-1/2=0$
+    % MAT 125 Practice problems
+    \rateditem{1} $\sin x>\cos x$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\sin(e^x)=0$, $x\in\R$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{7\baselineskip}
 \subsection{Use angle-sum, angle-difference, and double-angle identities.}
 % Collection 1.30
-First determine all $x\in[0,\pi/2]$ for which $\cos x<\sin x$. Then, for each pair below, find the exact values of $\sin(\alpha+\beta)$, $\cos(\alpha-\beta)$, and $\sin(2\alpha)$.
+For each pair below, find the exact values of $\sin(\alpha+\beta)$, $\cos(\alpha-\beta)$, and $\sin(2\alpha)$.
 \begin{enumerate}
     \rateditem{1} $\sin\alpha=1/3$ and $\sec\beta=5/4$, with $0<\alpha,\beta<\pi/2$.
     % Collection 1.13
     \rateditem{2} $\sin\alpha=-3/5$ in quadrant III and $\tan\beta=-5/12$ in quadrant II.
 \end{enumerate}
 
+\Needspace{14\baselineskip}
 \subsection{Prove the trigonometric identities.}
 \begin{multicols}{2}
 \begin{enumerate}
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} $\cos^2 \theta+\sin^2 \theta=1$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} $\cos(-\theta)=\cos \theta$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} $\sin(-\theta)=-\sin \theta$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{0} $\tan(-\theta)=-\tan \theta$
+    % MAT 131 Fall 2013
+    \rateditem{1} $\cos(2x)+2\sin^2 x=1$
     \rateditem{2} $\tan(x+y)=\frac{\tan x+\tan y}{1-\tan x\tan y}$
     \rateditem{2} $\cos x\cos y=\frac{\cos(x-y)+\cos(x+y)}{2}$
     \rateditem{2} $\sin(3x)=3\sin x-4\sin^3x$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\cos(3x)=4\cos^3 x-3\cos x$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\tan(2x)=\frac{2\tan x}{1-\tan^2 x}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\sec(2x)=\frac{\sec^2 x}{2-\sec^2 x}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\csc(2x)=\tfrac12\sec x \csc x$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\frac{\sin(2x)}{1+\cos(2x)}=\frac{1-\cos(2x)}{\sin(2x)}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\sin(2x)=\frac{2\tan x}{1+\tan^2 x}$
+    % MAT 125 Spring 2016 diagnostic
+    \rateditem{2} $\cos(2x)=\frac{1-\tan^2 x}{1+\tan^2 x}$
     \rateditem{3} $\dfrac{\sin x+\sin(2x)+\sin(3x)}{\cos x+\cos(2x)+\cos(3x)}=\tan(2x)$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Solve triangles and find their areas.}
 Use the labels in the diagram. For each set of measurements, find all missing side lengths and angles, then find the area.
 \begin{multicols}{2}
@@ -328,13 +1056,21 @@ Use the labels in the diagram. For each set of measurements, find all missing si
     \rateditem{0} $C=\pi/2$, $a=1$, $b=1$
     \rateditem{1} $a=1$, $b=1$, $C=\pi/3$
     \rateditem{1} $A=\pi/2$, $b=3$, $C=\pi/4$
-    \rateditem{1} $a=6$, $B=\pi/2$, $A=\pi/4$
+    % MAT 131 Spring 2004 early exam
+    \rateditem{1} $a=2$ cm, $b=3$ cm, $C=\pi/2$. Also find $\sin A$.
 \end{enumerate}
 \end{multicols}
 
-\subsection{Triangles with integer side lengths}
+\Needspace{7\baselineskip}
+\subsection{Geometric reasoning with triangles.}
 \begin{enumerate}
+    % MAT 131 Fall 2022
+    \rateditem{1} Two sides of a triangle have lengths $A$ and $B$, and the angle between them is $\theta$. Express the area as a function of $\theta$ and justify your formula. What is its largest possible value?
+    % MAT 125 Summer 2016
+    \rateditem{1} Find the perimeter of a right triangle with legs $x,y$. Then write the perimeter in terms of a leg of length $L$ and its opposite angle $\theta$.
     \rateditem{2} An isosceles triangle has integer side lengths $a,a,b$ and area $K$. Draw the altitude to side $b$ and use it to show that $16K^2=b^2(4a^2-b^2)$. Why must this be an integer?
+    % MAT 125 Spring 1999
+    \rateditem{2} An isosceles triangle has its vertex at the center of a circle of radius $r$ and its base is a chord of length $x$. Express the area of the circle outside the triangle as a function of $x$. Give the domain.
     % Collection 1.2
     \rateditem{4} Explain why 16 times the square of the area of a triangle is an integer whenever all three edge lengths are integers.
 \end{enumerate}

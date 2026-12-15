@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=0.65cm,y=0.5cm,font=\scriptsize]
+  \draw[worksheetrule,thin,step=1] (-5,-2) grid (5,3);
+  \draw[worksheet axis] (-5,0) -- (5.32,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-2) -- (0,3.32) node[left] {$y$};
+  \foreach \x in {-4,-3,-2,-1,1,2,3,4}
+    \draw[worksheet axis,-] (\x,1.6pt) -- (\x,-1.6pt) node[below] {$\x$};
+  \foreach \y in {-2,-1,1,2}
+    \draw[worksheet axis,-] (1.6pt,\y) -- (-1.6pt,\y) node[left] {$\y$};
+  \draw[worksheet curve] plot[domain=-5:5,samples=101] (\x,{1.1*cos(72*\x)+.056*\x*\x-.34});
+  \draw[worksheet curve,draw=worksheetink] plot[domain=-5:5,samples=101] (\x,{.87535*sin(72*\x)+.0186667*\x^3-.34*\x});
+  \draw[worksheet curve,draw=worksheetmuted] plot[domain=-5:5,samples=101] (\x,{.69658*(1-cos(72*\x))+.0046667*\x^4-.17*\x^2});
+  \node[above] at (0,.8) {$A$};
+  \node[below] at (3.75,-1.16) {$B$};
+  \node[above] at (2.5,.5) {$C$};
+\end{tikzpicture}

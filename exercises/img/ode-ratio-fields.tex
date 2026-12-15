@@ -1,0 +1,15 @@
+\begingroup
+\newcommand{\ratiofield}[2]{%
+\begin{tikzpicture}[x=.71cm,y=.71cm]
+  \foreach \x in {-1.8,-1.4,...,1.8}{
+    \foreach \y in {-1.8,-1.4,...,1.8}{
+      \draw[worksheetteal,line width=.55pt,shift={(\x,\y)},rotate={atan(#2)}] (-.155,0)--(.155,0);
+    }
+  }
+  \draw[worksheet axis] (-2,0)--(2.1,0);
+  \draw[worksheet axis] (0,-2)--(0,2.1);
+  \node at (0,-2.42) {\small (#1)};
+\end{tikzpicture}}
+\noindent\makebox[\linewidth]{\ratiofield{a}{-\y/\x}\hfil\ratiofield{b}{-\x/\y}}
+\par\noindent\makebox[\linewidth]{\ratiofield{c}{\y/\x}\hfil\ratiofield{d}{\x/\y}}
+\endgroup

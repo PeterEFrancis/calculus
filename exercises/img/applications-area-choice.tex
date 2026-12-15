@@ -1,0 +1,16 @@
+% Arguments: label, bottom and top curves, endpoints, bottom of grid.
+\newcommand{\areaChoice}[6]{%
+  \begin{tikzpicture}[x=.53cm,y=.39cm,declare function={low(\t)=#2;high(\t)=#3;}]
+    \begin{scope}
+      \clip (-3,#6) rectangle (3,{#6+6});
+      \fill[worksheetteal!19] plot[domain=#4:#5,samples=49] (\x,{low(\x)})
+          -- plot[domain=#5:#4,samples=49] (\x,{high(\x)}) -- cycle;
+      \draw[step=1,draw=worksheetrule!85,line width=.22pt] (-3,#6) grid (3,{#6+6});
+      \draw[worksheet axis] (-3,0) -- (3,0);
+      \draw[worksheet axis] (0,#6) -- (0,{#6+6});
+      \draw[worksheet curve] plot[domain=-3:3,samples=73] (\x,{low(\x)});
+      \draw[worksheet curve] plot[domain=-3:3,samples=73] (\x,{high(\x)});
+    \end{scope}
+    \node[below,font=\small,inner sep=2pt] at (0,#6) {(#1)};
+  \end{tikzpicture}%
+}

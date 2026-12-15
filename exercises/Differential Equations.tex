@@ -1,65 +1,495 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet}
+\usepackage{worksheet-figures}
+\usepackage{needspace}
+\linespread{0.95}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=3pt}
+\setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{18pt}
+\setlength{\multicolsep}{2pt}
+\geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
+\setlength{\headwidth}{\textwidth}
+\AtBeginEnvironment{multicols}{\raggedcolumns\raggedright\interlinepenalty=10000\relax}
 
 \begin{document}
 \worksheettitle{Differential Equations}
 
-\subsection{Find the general solutions of the following differential equations.}
+\Needspace{100pt}
+\subsection{Verify solutions and determine parameters.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} Find all real $k$ for which $y=e^{kx}$ satisfies $y''+2y'-3y=0$.
+\rateditem{1} Give a first-order differential equation with solution $y=e^x+1$.
+\rateditem{1} Verify that $y=\sin(2x-1)+(x-1)^2$ solves $y''+4y=4x^2-8x+6$.
+\rateditem{1} Verify that $y=x\sin x$ satisfies $y+y''=2\cos x$.
+\rateditem{1} Verify that $y=xe^x$ satisfies $y+xy'-xy''=0$.
+\rateditem{1} Find the real $r$ for which $y=e^{rx}$ solves $y''+3y'+y=0$.
+\rateditem{1} Which of $x-e^{-x}$, $x-e^{-x}-1$ and $x-e^{-x}+1$ solve $y'=x-y$?
+\rateditem{1} Which of $e^{-t^2/2}$, $\sin t+t$ and $\sin t$ solve $y''=-y+t$?
+\rateditem{1} Verify that $y=1/x-\ln x$ solves $x^2y''+xy'-y=\ln x$ for $x>0$.
+\rateditem{1} Verify that $y=2e^{-2x}$ solves $y''+y'-2y=0$.
+\rateditem{1} Which of $e^x+2e^{-x}$, $2e^x+e^{-x}$, $2+e^x$ and $2e^x+1$ solve $y''-y'=2e^{-x}$?
+\rateditem{2} For which $a,b$ does $y=ax+b$ satisfy $y''=y^2-2xy+x^2$?
+\rateditem{2} Find every $c$ for which $y=xe^{cx}$ satisfies $y''-6y'+9y=0$.
+\rateditem{2} Verify that $y=Ce^{-x}+x^2-2x$ satisfies $y''+y'=2x$ for every $C$. Find a member of the family with $y(0)=1$.
+\rateditem{2} Verify that $y=x\arctan x$ satisfies $x(1+x^2)y''-2y'+2y/x=0$ for $x\ne0$.
+\rateditem{2} For which constants $C$ do $\cos(Cx)$, $2+2x+Cx^2+e^x$ and $2+2x+x^2+Ce^x$ solve $y'=y-x^2$? Find the solution with $y(0)=3$.
+\rateditem{2} Which of $x+e^{-x}-1$, $x^2/2-x+1$, $\sin x$ and $e^x\cos x$ satisfy $y'=x-y$? Sketch the family of solutions.
+\rateditem{2} If $y'=x^4+y^4+y^2(1-x)$, must every solution increase for $x<1$? Explain.
+\rateditem{2} Verify that a solution of $W'=3W/1000$ with $W(0)=100$ satisfies $W((1000/3)\ln 5)=500$.
+\rateditem{2} Can a solution of $W'=0.003W(1-W/400)$ with $W(0)=200$ approach $400$ as $t\to\infty$? What if $W(0)=0$?
+\rateditem{2} If $C$ solves $y'=(x^3+2x-e^x)/(1+e^x)$, does every vertical translate of $C$ solve the equation? What if $x^3+2x$ is replaced by $y^3+2y$?
+\rateditem{2} Let $L(y)=y''+2e^xy'+e^{2x}y$. If $L(f)=2\cos^2x-\sin^2x$ and $L(g)=2\sin^2x-\cos^2x$, show that $L(f+g)=1$.
+\rateditem{2} Find $A$ and $B$ so that $y=A\sin(2x)+B\cos(2x)$ solves $y'-4y=-10\sin(2x)$.
+\rateditem{2} Verify that $y=(\ln x+C)/x^2$ solves $x^3y'+2x^2y=1$ for $x>0$. Which solution has $y(1)=2$?
+\rateditem{2} Verify that $y=2e^x$ solves $y''-6y'+5y=0$ with $y(0)=y'(0)=2$. Find the general solution. Which constants give this particular solution?
+\rateditem{2} Verify that $y=-e^{-x}\sin x$ solves $y''+2y'+2y=0$ with $y(0)=0$, $y'(0)=-1$. Find the general solution.
+\rateditem{2} Verify that $y=xe^{-2x}$ solves $y''+4y'+4y=0$, $y(0)=0$, $y'(0)=1$. Find the general solution.
+\rateditem{3} For which exponents $a$ is $x^a$ a solution of $x^2y''=2xy'+10y$ on $x>0$? Find the solution with $y(1)=0$ and $y'(1)=3$.
+\rateditem{3} Verify that $y=c_1x^3+c_2-1/(4x)$ solves $x^3y''-2x^2y'=-1$. Sketch the member with $c_1=1$ and $y(1/2)=1$. Find the one with $y(1)=0$ and $y(2)=1$.
+\rateditem{3} Suppose $f$ and $g$ satisfy $y''+2y'+y=e^{-x}$. Show that $h=f-g$ solves $h''+2h'+h=0$. Find the general solution of the original equation and verify the result again.
+\rateditem{3} For which real $b,c$ with $b\ne0$ is $y=e^{cx}\sin(bx)$ a solution of $y''-4y=0$? What about $y''+2y'+4y=0$?
+\end{enumerate}
+\end{multicols}
 
+\Needspace{100pt}
+\subsection{Solve each first-order differential equation.}
+Give the general solution, including any constant solutions.
 \begin{multicols}{2}
 \begin{enumerate}
 \rateditem{1} $y'=2x(1+y^2)$
-\rateditem{1} $y''-5y'+6y=0$
-\rateditem{1} $y''+4y=0$
-\rateditem{1} $y''+6y'+9y=0$
+\rateditem{1} $y'=xe^{-y}$
+\rateditem{1} $3y^2y'=1/x$
+\rateditem{1} $y'=2y\cos(2t+1)$
+\rateditem{1} $y'=x^2e^y$
+\rateditem{1} $y'=(t^2+t+1)(y+1)$
+\rateditem{1} $y'=y^2$
+\rateditem{1} $y'=e^x(1+y^2)$
+\rateditem{1} $y'=x^3y^2$
+\rateditem{1} $y'=3y+15$. Which solution has $y(0)=-1$?
+\rateditem{1} $y'=3(y-1)\sin t$. Which solution has $y(0)=2$?
+\rateditem{1} $(x^2+1)y'=xy$
+\rateditem{1} $xy'=5y$
+\rateditem{1} $y'+xy=x$
+\rateditem{1} $y'-xy=2x$
 \rateditem{2} $xy^2-y'x^2=0$
-\rateditem{2} $y''+8y+16=0$
+\rateditem{2} $(xy-2y)y'=1$
+\rateditem{2} $y'=-y^2\ln x,\quad x>0$
+\rateditem{2} $\displaystyle y'=\frac{xy^4+y^4}{x^2+2x-8}$
+\rateditem{2} $y'=y^2/x$. Which solution has $y(1)=0$?
+\rateditem{2} $xy'=(1-4x^2)\tan y$
+\rateditem{2} $xyy'=y-1$
+\rateditem{2} $3y^2e^{y^3}y'=4x^3-3\sqrt x$
+\rateditem{2} $x^2y'=(x+1)y$
+\rateditem{2} $xy'=(x-1)\cos^2 y$
+\rateditem{2} $y'=y\sin(x)/(y+1)$
+\rateditem{2} $y'=(3x^2-x)/y$. For the solution satisfying $y(1)=-2$, find $\lim_{x\to\infty}y(x)$.
+\rateditem{2} $y'=(2x+1)y^2$. Which solution has $y(1)=-1$?
+\rateditem{2} $y'=e^{2x}/y$. Which solution has $y(0)=1$?
+\rateditem{2} $y'=3\sqrt{xy}$ for $x,y>0$. Which solution satisfies $y(1)=4$?
+\rateditem{2} $y'=2y(y-2)$
+\rateditem{2} $\displaystyle y'=\frac{\sin^2 x\cos x}{y^2}$
+\rateditem{2} $y'=2y\sin t$. Find $y(1)$ if $y(0)=0$ and if $y(0)=1$. In the latter case, find the maximum value and when it occurs.
 \rateditem{3} $xy'+2y=x^2$, for $x>0$
 \rateditem{3} $y'+3x^2y=e^{-x^3}$
+\rateditem{3} $y'=2xy+3x^2e^{x^2}$
+\rateditem{3} $\displaystyle y'=\frac{y(y+1)}{x(x-1)}$
+\rateditem{3} $y'=x^{3/2}y^2-x^{3/2}-2xy^2+2x$
+\rateditem{4} $(x^2+1)y'+3x^3y=6xe^{-3x^2/2}$
 \end{enumerate}
 \end{multicols}
 
-
-\subsection{Solve the following initial value problems.}
+\Needspace{100pt}
+\subsection{Solve each first-order initial value problem.}
 \begin{multicols}{2}
 \begin{enumerate}
-\rateditem{1} $y''=6x,\quad y(1)=0,\quad y'(1)=2$
+\rateditem{0} $y'=-2y,\quad y(0)=5$
 \rateditem{1} $y'=xy,\quad y(0)=3$
 \rateditem{1} $y'=2xy^2,\quad y(1)=1$
 \rateditem{1} $y'+2y=6,\quad y(0)=1$
-\rateditem{1} $y''+9y=0,\quad y(0)=2,\quad y'(0)=-3$
-\rateditem{1} $y''-y=0,\quad y(0)=1,\quad y'(0)=0$
 \rateditem{1} $y'=y(4-y),\quad y(0)=4$
+\rateditem{1} $y'=y^2/x^2,\quad y(1)=1/3$
+\rateditem{1} $y'=x/y,\quad y(0)=-3$
+\rateditem{1} $y'=x^2(y+1),\quad y(0)=1$
+\rateditem{1} $y'=y\tan x,\quad y(0)=2$
+\rateditem{1} $y'=y^2e^x,\quad y(0)=1$
+\rateditem{1} $y'=y(3x+1),\quad y(0)=5$
+\rateditem{1} $y'=y^2\cos x,\quad y(0)=1/2$
+\rateditem{1} $y'=y/(1+x^2),\quad y(0)=1$
+\rateditem{1} $y'=x\cos(x^2)/y^2,\quad y(0)=1$
+\rateditem{1} $r'+2tr=r,\quad r(0)=5$
+\rateditem{1} $y'=e^{x+y},\quad y(0)=0$
+\rateditem{1} $y'=x/\cos y,\quad y(0)=\pi/4$
+\rateditem{1} $y'+3=2y,\quad y(0)=2$
+\rateditem{1} $y^2y'=2x,\quad y(1)=2$
+\rateditem{1} $y'=6x^2y^2,\quad y(0)=1$
+\rateditem{1} $y'=y^2,\quad y(0)=1$
+\rateditem{1} $y'=1+y^2,\quad y(0)=\sqrt3$
+\rateditem{1} $y'=e^{3x}/y^2,\quad y(0)=2$
+\rateditem{1} $x'=1+x+t+tx,\quad x(0)=0$
+\rateditem{1} $x'=-2x^2t,\quad x(0)=1/3$
+\rateditem{1} $y'=y\cos t,\quad y(\pi)=1$
+\rateditem{1} $y'=(2y+1)/(x+1),\quad y(0)=0$
+\rateditem{1} $y'=y^2\sin x,\quad y(0)=1$
+\rateditem{1} $y'=t+yt,\quad y(0)=0$
+\rateditem{1} $y'=(t-1)y,\quad y(2)=5$
+\rateditem{1} $y'=2\sin x/y^2,\quad y(0)=3$
+\rateditem{1} $y'=e^{5x}/y^4,\quad y(0)=-1$
+\rateditem{1} $y'=y^2\cos x,\quad y(0)=5$
 \rateditem{2} $y'=y(4-y),\quad y(0)=1$
-\rateditem{2} $y''+4y'+4y=0,\quad y(0)=1,\quad y'(0)=0$
+\rateditem{2} $y'=xy\cos x,\quad y(0)=3$
+\rateditem{2} $y'=x(1-y^2),\quad y(0)=0$
+\rateditem{2} $y'=yx\sqrt{1+x^2},\quad y(0)=1$
+\rateditem{2} $y'=xe^y,\quad y(1)=0$
+\rateditem{2} $yy'=(y+1)\ln x,\quad y(1)=2$
+\rateditem{2} $\displaystyle y'=\frac{y\cos x}{1+y^2},\quad y(0)=1$
+\rateditem{2} $\displaystyle y'=\frac{xy\sin x}{1+y},\quad y(0)=1$
+\rateditem{2} $y'=xe^{x^2}y^2,\quad y(1)=2$
+\rateditem{2} $(y+1)y'=xy^2\cos(x^2),\quad y(0)=1$
+\rateditem{2} $y'=x^2\ln(x)/y,\quad y(1)=-2$
+\rateditem{2} $y'=y(y-2),\quad y(0)=3$
+\rateditem{2} $y'=x\sqrt{1-y^2},\quad y(0)=0$
+\rateditem{2} $(yx^2-y)y'=1,\quad y(0)=1$
+\rateditem{2} $y'=x^2(y^2+1),\quad y(0)=1$
+\rateditem{2} $y'=x-y,\quad y(0)=1$
+\rateditem{2} $y'=e^{-y}\sin x,\quad y(0)=1$
+\rateditem{2} $(y+x^2y)y'=1,\quad y(0)=2$
+\rateditem{2} $y'=x^2(y^2+2y-3),\quad y(0)=2$
+\rateditem{2} $y'=y^2-1,\quad y(0)=2$
+\rateditem{2} $\displaystyle y'=\frac1{y\sqrt{1-x^2}},\quad y(0)=1$
+\rateditem{2} $2yy'=(1+y^2)(x^2-1),\quad y(0)=1$
+\rateditem{2} $e^{1/y}y'=-y^2(x+1),\quad y(0)=1$
+\rateditem{2} $xy'-y=2x^2y,\quad y(1)=1$
+\rateditem{2} $y'=y(y-10),\quad y(0)=2$
 \rateditem{3} $xy'+2y=x,\quad y(1)=2$
+\rateditem{3} $y'=x^2-x+2y,\quad y(0)=2$
+\rateditem{3} $2\sqrt t\,x'=\sqrt{1-x^2}$ for $t>0$, with $x(0)=1$ and $x$ continuous at $0$.
+\rateditem{3} $y'=y+\sin t,\quad y(0)=2$
 \end{enumerate}
 \end{multicols}
 
-\subsection{Slope Fields and Euler's Method}
+\Needspace{100pt}
+\subsection{Second-order differential equations.}
+Find the general solution and apply any given conditions.
+\begin{multicols}{2}
 \begin{enumerate}
+\rateditem{1} $y''-5y'+6y=0$
+\rateditem{1} $y''+4y=0$
+\rateditem{1} $y''+6y'+9y=0$
+\rateditem{1} $2y''-4y'-7y=0$
+\rateditem{1} $y''+2y'=0$
+\rateditem{1} $y''-2y'+y=0$
+\rateditem{1} $y''+2y'-3y=0$
+\rateditem{1} $9y''+4y=0$
+\rateditem{1} $9y''-12y'+4y=0$
+\rateditem{1} $9y''-12y'=0$
+\rateditem{1} $y''+4y'-5y=0$
+\rateditem{1} $y''-13y'+42y=0$
+\rateditem{1} $2y''+3y'=0$
+\rateditem{2} $y''+8y+16=0$
+\rateditem{2} $2y''+2y'+y=0$
+\rateditem{2} Find the solution of $\tfrac14y''-2y'+4y=0$ tangent to $y=2x$ at the origin.
+\rateditem{2} Find the general solution of $y''+3y'=0$, then the solution with $y(0)=0$ and $y'(0)=3$.
+\rateditem{2} $y''-6y'+13y=0$
+\rateditem{2} $y''-2y'+10y=0$
+\rateditem{2} Find the general real solution of $y''+4y'+20y=0$, then the solution with $y(0)=1$ and $y'(0)=14$.
+\rateditem{2} $y''-2y'+2y=0$
+\rateditem{2} Find the general solution of $y''+3y'+y=-2y'-3y$, then the solution with $y(0)=0$ and $y'(0)=2$.
+\rateditem{2} Find the general solution of $y''-2y'-2y=0$, then the solution with $y(0)=0$ and $y'(0)=4\sqrt3$.
+\rateditem{2} Find the general solution of $y''+y'-6y=0$, then the solution with $y(0)=3$ and $y'(0)=1$.
+\rateditem{2} $y''+2y'+4y=0$
+\rateditem{2} $y''+4y'+5y=0$
+\rateditem{2} Find the general solution of $y''-4y=0$, then the solution with $y(0)=1$ and $y'(0)=0$.
+\rateditem{2} $y''-2y'+4y=0$
+\rateditem{2} Solve $y''-9y=0$ and determine the solution with $y(0)=1$ and $y'(0)=0$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Solve each second-order initial value problem.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} $y''=6x,\quad y(1)=0,\quad y'(1)=2$
+\rateditem{1} $y''+9y=0,\quad y(0)=2,\quad y'(0)=-3$
+\rateditem{1} $y''-y=0,\quad y(0)=1,\quad y'(0)=0$
+\rateditem{2} $y''+4y'+4y=0,\quad y(0)=1,\quad y'(0)=0$
+\rateditem{2} $y''+2y'+y=0,\quad y(0)=y'(0)=2$
+\rateditem{2} $y''-2y'-3y=0,\quad y(0)=3,\quad y'(0)=-3$
+\rateditem{2} $y''+y'+2y=0$. Which solutions have $y(0)=1$? Which have $y'(0)=-1$? Which satisfy both?
+\rateditem{2} $y''-6y'+9y=0,\quad y(0)=1,\quad y'(0)=2$
+\rateditem{2} $2y''+5y'+3y=0,\quad y(0)=-1,\quad y'(0)=1/2$
+\rateditem{2} $\tfrac12 y''+6y'+17y=0$ with $y(0)=1$ and $y'(0)=-6+\sqrt2$.
+\rateditem{2} $y''=2(y'-y),\quad y(0)=1,\quad y'(0)=0$
+\rateditem{2} $y''+y'-20y=0,\quad y(0)=3,\quad y'(0)=3$
+\rateditem{2} $y''-2y'+5y=0$ with $y(\pi/2)=0$ and $y'(\pi/2)=2$.
+\rateditem{2} $\tfrac1{18}(y''+6y')=-y$ with $y(0)=5$ and $y'(0)=3$. Find $\lim_{x\to\infty}y(x)$.
+\rateditem{2} $y''+2y'-3=0,\quad y(0)=0,\quad y'(0)=1$
+\rateditem{2} $y''-12y'+36y=0,\quad y(0)=1,\quad y'(0)=-1$
+\rateditem{2} $y''-3y'+2y=0,\quad y(0)=0,\quad y'(0)=2$
+\rateditem{2} $y''+6y'+9y=0,\quad y(0)=1,\quad y'(0)=-2$
+\rateditem{2} $\tfrac12y''+4y'+13y=0,\quad y(0)=1,\quad y'(0)=-6$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Slope fields and solution curves.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{0} Sketch and compare the slope fields of $y'=1$ and $y'=y$.
 \rateditem{1} For $y'=x-y$, sketch the slope field at all nine points with $x,y\in\{0,1,2\}$. Through $(0,1)$, sketch the solution curve. Where does the field predict a horizontal tangent?
 \rateditem{1} For the same equation with $y(0)=1$, use Euler's method with step size $0.5$ to estimate $y(1)$. Mark both steps on your sketch.
+\rateditem{1} Sketch the slope field for $y'=y^2-y-2$. Mark all horizontal tangents and describe how the long-term behavior depends on $y(0)$.
+\rateditem{1} Sketch the slope field for $y'=xy-1$ and locate all horizontal tangents.
+\rateditem{1} Sketch the field for $y'=y^2-1$ and the solution through $(1,0)$. Find all equilibrium solutions.
+\rateditem{1} Sketch the field for $y'=y-x$ and the solutions through $(-1,0)$ and $(0,0)$.
+\rateditem{1} Sketch the field for $y'=-2xy$ and the solution through $(1,-1)$. Find the constant solutions.
+\rateditem{1} Sketch the slope field for $y'=x^2-y^2$ and the solution through $(0,-1)$.
+\rateditem{1} Sketch the slope field for $y'=y^2$ and the solutions satisfying $y(1)=1$ and $y(0)=0$.
+\rateditem{1} Sketch the field for $y'=y+xy$ and the solution through $(0,1)$.
+\rateditem{1} Sketch the field for $y'=y(y-1)$ and identify where the slopes vanish.
+\rateditem{1} Sketch the slope field for $y'=(x+y)^2-1$. Mark the points with horizontal tangents.
+\rateditem{1} Sketch the field for $y'=y-1$ and the solutions with $y(0)=0.5$ and $y(0)=1.5$.
+\rateditem{1} Sketch the field for $y'=x^2-1$ at all integer points in $[-2,2]\times[-2,2]$.
+\rateditem{1} Sketch the fields for $y'=x^2-x$, $y'=x+y$ and $y'=(x-1)(y-1)$. Identify where the slopes vanish.
+\rateditem{1} Sketch and compare the slope fields for $y'=(x-y)^2$, $y'=(x+y)^2$ and $y'=x^2-y^2$. Mark the horizontal tangents.
+\rateditem{1} Compare the fields for $y'=2(y-5)$ and $y'=2y$ on $[0,10]\times[0,10]$.
+\rateditem{1} Sketch the fields for $y'=-xy$ and $y'=1/x$. Where does each have horizontal line segments? Where is the slope undefined?
+\rateditem{2} \begin{minipage}[t]{\linewidth}For $y'=x+y+xy$, sketch the slope field along both axes and at $(-2,1)$, $(-1,\pm1)$ and $(1,\pm1)$. Is the solution through $(-2,0)$ increasing or decreasing near that point? Which curves below could be solutions?\par\nobreak\smallskip\input{img/ode-solution-curves}\end{minipage}
+\rateditem{2} \begin{minipage}[t]{\linewidth}Find the constant solutions represented by the field below. For which initial heights $y(0)$ is the solution increasing?\par\nobreak\input{img/ode-autonomous-field}\end{minipage}
+\rateditem{2} \begin{minipage}[t]{\linewidth}Match the three slope fields to $y'=1+x-y$, $y'=1+x^2$ and $y'=x^2+y^2-1$. In each field, sketch the solution through $(0,0)$.\par\nobreak\input{img/ode-three-fields}\end{minipage}
+\rateditem{2} For each equation, sketch its slope field and identify where the solutions have horizontal or vertical tangents. \[ y'=x/y,\quad y'=y(3-y),\quad y'=x^2-y^2.\]
+\rateditem{2} Compare the slope fields of $y'=\sin x\cos x$, $y'=\sin y$, $y'=|x|$ and $y'=2x-y$. Which are constant along horizontal lines? Along vertical lines?
+\rateditem{2} Sketch the solution curves of $y'=-x/y$. Where are their tangents vertical?
+\rateditem{2} \begin{minipage}[t]{\linewidth}Sketch the slope field for $y'=xy-x+1$ along both axes and at $(1,2)$, $(-2,1)$ and $(-1,3)$. Is the solution through $(2,0)$ increasing or decreasing near that point? Which of the curves below could be a solution?\par\nobreak\input{img/ode-xy-curves}\end{minipage}
+\rateditem{2} \begin{minipage}[t]{\linewidth}Which of $y'=1-x^4$, $y'=1-y^4$ and $y'=1-x^4-y^4$ matches this field? Sketch the solutions with $y(0)=0$, $0.5$, $-1$ and $-2$.\par\nobreak\input{img/ode-quartic}\end{minipage}
+\rateditem{2} \begin{minipage}[t]{\linewidth}Match the slope fields to $y'=|x|$, $y'=\sin x\cos y$ and $y'=x^2-y^2$.\par\nobreak\input{img/ode-other-fields}\end{minipage}
+\rateditem{2} Which of $y'=1-y^2+x^2$, $y'=(y-1)(1-y)(1+x^3)$ and $y'=xy^2-x+y^2-1$ has two distinct constant solutions? Sketch that field. If $y(0)=0$, what is the sign of $y(1)$?
+\rateditem{2} \begin{minipage}[t]{\linewidth}Match the fields below to $y'=x/y$, $y'=y/x$, $y'=-x/y$ and $y'=-y/x$. Sketch two solutions in each field.\par\nobreak\input{img/ode-ratio-fields}\end{minipage}
+\rateditem{2} Sketch the field for $y'=x^3+y^4/100$ and the solution through the origin.
+\rateditem{2} Sketch the fields for $y'=(y^2+1)/(x-1)$, $y'=-xy$ and $y'=1-y^3$. Which have vertical or horizontal tangents?
+\rateditem{2} Sketch the fields for $y'=y-1$, $y'=y^2-1$, $y'=x(y^2-1)$ and $y'=x+y-1$. Which have the same equilibrium solutions? Sketch a nonconstant solution in each field.
+\rateditem{2} Sketch the field for $y'=1-(x-y)^2$ and solutions with $y(0)=-0.8,0,2$. How would the field change for $1-(x+y)^2$ or $1-y^2$?
+\rateditem{2} Compare the fields for $y'=x(x^2-1)$, $y'=x(y^2-1)$, $y'=y(x^2-1)$ and $y'=y(y^2-1)$. Sketch three solution curves in each.
+\rateditem{2} Compare the slope fields for $y'=\tan x$, $y'=\arctan y$, $y'=1+y^2$, $y'=\sec^2x$ and $y'=1-y^2$. Which fields have a horizontal solution? Sketch the curve through $(0,1)$ for each.
+\rateditem{2} For $y'=x(1+y^2)$, $y'=y(1+x^2)$, $y'=e^{x+y}$ and $y'=e^{-x-y}$, sketch the solution through the origin. Explain how to distinguish the curves by their slopes and concavity there.
+\rateditem{2} Sketch the field for $y'=x\sin y$ and the solutions with $y(0)=1$, $4$ and $\pi$. Find all equilibria.
+\rateditem{2} Sketch the field for $y'=-xy$ on $[0,2]\times[0,2]$ and the solution through $(0,1.25)$. Find the general solution.
+\rateditem{3} \begin{minipage}[t]{\linewidth}Which equation gives this field? Choose from $y'=x(y-1)$, $y'=(x^2-1)(y+1)$, $y'=x(y^2-1)$ and $y'=x\sin y$. Sketch the solution through $(1,1/2)$ and find its limit as $x\to\infty$. Does every solution have this limit? Give a reason or a counterexample.\par\nobreak\input{img/ode-crossing-field}\end{minipage}
+\rateditem{3} \begin{minipage}[t]{\linewidth}Match the curves below to $y'=\cos x\sin y$, $y'=\sin x\cos y$, $y'=\cos(x-y)$ and $y'=\cos(x+y)$. Explain your choices.\par\nobreak\input{img/ode-trig-curves}\end{minipage}
 \end{enumerate}
+\end{multicols}
 
-\newpage
-\subsection{Word Problems}
+\Needspace{100pt}
+\subsection{Euler's method.}
+Use the indicated step size $h$ and plot the points you obtain.
+\begin{multicols}{2}
 \begin{enumerate}
+\rateditem{1} Estimate $y(0.4)$ if $y'=y+xy$, $y(0)=1$ and $h=0.2$.
+\rateditem{1} Estimate $y(0.3)$ if $y'=2x+y$, $y(0)=1$ and $h=0.1$.
+\rateditem{1} Estimate $y(0.6)$ if $y'=x-2y$, $y(0)=1$ and $h=0.2$.
+\rateditem{1} Estimate $y(3)$ if $y'=x+y+1$, $y(0)=0$ and $h=1$.
+\rateditem{1} Estimate $y(2)$ if $y'=2(x+y-1)$, $y(0)=1$ and $h=1/2$.
+\rateditem{1} Estimate $y(1)$ for $y'=2y-e^x$, $y(0)=1$, $h=0.5$.
+\rateditem{1} Estimate $y(1.4)$ for $y'=y\sin x+1$, $y(1)=2$, $h=0.2$.
+\rateditem{1} Estimate $y(3)$ for $y'=xy-x+1$, $y(0)=-1$, $h=1$.
+\rateditem{1} Estimate $y(0.3)$ for $y'=x+y$, $y(0)=1$, $h=0.1$.
+\rateditem{1} Estimate $y(1)$ for $y'=y$, $y(0)=1$, $h=1/2$.
+\rateditem{1} Estimate $y(0.02)$ for $y'=xy$, $y(0)=3$, $h=0.01$.
+\rateditem{1} Estimate $y(0.04)$ for $y'=3y$, $y(0)=2$, $h=0.01$.
+\rateditem{1} Estimate $y(3)$ for $y'=2x-y$, $y(0)=0$, $h=1$.
+\rateditem{1} Estimate $y(2)$ for $y'=y-2x$, $y(1)=0$, $h=1/2$.
+\rateditem{1} Estimate $y(2)$ for $y'=4ty+1$, $y(1)=0$, $h=1/2$.
+\rateditem{1} Estimate $y(1)$ for $y'=x+y$, $y(0)=1$, $h=1/4$.
+\rateditem{1} Estimate $y(3)$ for $y'=x-3y$, $y(0)=0$, $h=1$.
+\rateditem{1} Estimate $y(1)$ for $y'=x+2y$, $y(0)=10$, $h=1/2$.
+\rateditem{2} Estimate $y(1)$ if $y'=xy/2$, $y(0)=1$ and $h=0.2$. Compare with the exact solution.
+\rateditem{2} Estimate $y(0.4)$ for $y'=2ty^2$, $y(0)=1$, $h=0.2$. Compare with the exact value.
+\rateditem{2} Estimate $y(2/3)$ for $y'=y(2-y^2/2)$, $y(0)=1$, $h=1/3$.
+\rateditem{2} Estimate $y(2)$ for $y'=x^2+\sqrt[3]{y}+2$, $y(0)=1$, $h=1$. Explain why $y(x)\to\infty$ as $x\to\infty$.
+\rateditem{2} For $y'=x-2y$ with $y(0)=0$, sketch the field and solution curve. Estimate $y(0.3)$ with $h=0.1$.
+\rateditem{2} Estimate $y(2)$ for $y'=2-xy$, $y(-1)=1$, $h=1$. Sketch the slope field and compare your approximate path to the solution curve.
+\rateditem{2} Estimate $y(1)$ for $y'=xy$, $y(0)=1$, $h=1/3$. Is the estimate high or low?
+\rateditem{2} Estimate $y(2)$ for $y'=x^2-y/3$, $y(1)=0$, $h=1/3$. Is the estimate high or low?
+\rateditem{2} For $y'=y^2/x$, $y(1)=1$, estimate $y(2)$ with $h=1/4$. Compare with the exact value.
+\rateditem{2} Estimate $y(1)$ for $y'=1+y^2$, $y(0)=0$, with $h=1/2$ and $h=1/3$. Compare the estimates.
+\rateditem{2} For $y'=1/(1+x+y)$, $y(0)=0$, estimate $y(2)$ with $h=1$ and $h=1/2$. Are your estimates high or low? Explain.
+\rateditem{3} Compute three steps for $y'=9(x^2+y^2)$, $y(0)=0$, $h=1/3$. How does concavity affect the error while the solution exists?
+\rateditem{3} For $y'=x+2y$ and $y(0)=0$, estimate $y(1)$ and $y(-1)$ in three steps each. Compare both paths with the exact solution.
+\rateditem{3} A colony starts with $500$ bees and satisfies $P'=2(1-2\sin t)P$, with $t$ in years. Estimate the population after a year with $h=1/3$. Solve the equation. When during that year is the population largest?
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Equilibria and long-term behavior.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} For $y'=y^2-y-6$, find the equilibria and the intervals of $y$ on which solutions increase or decrease.
+\rateditem{1} If $y'=ty^2$ on $[-5,-1]$, can $y$ be increasing there? Must it be decreasing? Explain.
+\rateditem{1} Find all constant solutions of $y'=x^2\cos y$.
+\rateditem{1} Find all constant solutions of $y'=16-y^2$.
+\rateditem{2} Find all equilibria of $y'=\cos(\pi y)$. Which are stable?
+\rateditem{2} Find all solutions of $y'+2xy=0$. Which are constant? Sketch several solutions and describe their behavior as $x\to\infty$.
+\rateditem{2} Sketch the slope field for $y'=(y-1)(y-3)(y-5)$ and the solutions with $y(0)=3,4,6$. For which initial heights does $y$ have a finite limit as $x\to\infty$?
+\rateditem{2} For $y'=(y-2)(y-5)$, find the equilibria. Which initial values give increasing solutions? Decreasing solutions? Sketch the solution with $y(0)=3$.
+\rateditem{2} For $y'=y(y-1.5)$, find the equilibria and their stability. Sketch the solutions with $y(0)=1$, $y(0)=2$ and $y(-1)=-2.5$. How does long-term behavior depend on the initial value?
+\rateditem{2} Find all constant solutions of $y'=x(y^2-2)$, $y'=\cos x\cos(2y)$ and $y'=x^2-y^2$.
+\rateditem{2} Find all equilibrium solutions of $y'=(y+2)^2(y-1)(y-2)$. If $y(0)=0$, find $\lim_{x\to\infty}y(x)$.
+\rateditem{2} For $y'=y^4-5y^3+6y^2$, find the equilibria. For which values of $y$ are solutions increasing? Decreasing?
+\rateditem{2} Sketch the field for $y'=y(y^2-4)$. For $y(0)=1,0,-1$, describe the direction of change and long-term behavior.
+\rateditem{3} Find all solutions of $y'=x(y^2-1)$, including the constant ones. Sketch at least five curves illustrating the different types of solutions.
+\rateditem{3} Does $y'=y^2-x^2+1$ have a solution tending to zero as $x\to\infty$? Justify your answer. Find the solution with $y(0)=0$.
+\rateditem{3} Solve $y'+9=y^2$. Sketch at least five solutions showing the different behaviors as the initial value varies.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Models of growth and decay.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{0} Iodine-131 has a half-life of eight days. How much of a $1$ g sample remains after $40$ days?
 \rateditem{1} If the half-life of a radioactive substance is 10 years, how long will it take to decay by 80\% assuming the rate of change of this substance is directly proportional to the amount present?
-\rateditem{1} In a meadow, rabbit and fox populations $R$ and $F$ satisfy $R'=0.6R-0.02RF$ and $F'=0.001RF-0.3F$, with time in months. Starting with 200 rabbits and 20 foxes, which population is increasing and which is decreasing? Find the positive population levels at which both rates would be zero.
-\rateditem{1} A mass on a spring obeys $s''=-4s$, where $s$ is displacement from equilibrium in centimeters and time is in seconds. It is released from rest 6 cm above equilibrium. Taking upward as positive, find $s(t)$ and the first time the mass passes through equilibrium.
-\rateditem{2} Coffee cools at a rate proportional to the difference between its temperature and the room temperature of $20^\circ$C. It cools from $80^\circ$C to $60^\circ$C in 5 minutes. How long after it was poured will it reach $40^\circ$C?
-\rateditem{2} Water drains from a basin at a rate such that the water depth decreases in proportion to the square root of the depth. The depth drops from 36 cm to 25 cm in 2 minutes. Measured from the start, when will the basin be empty?
+\rateditem{1} How long does it take an investment to triple at $5\%$ annual interest compounded continuously?
+\rateditem{1} A culture grows at a rate proportional to its population. It starts with $100$ bacteria and has $400$ after one hour. Find the population after $t$ hours.
+\rateditem{1} A culture growing at a rate proportional to its size contains $1{,}000$ bacteria after two hours and $4{,}000$ after four hours. How many were present initially?
+\rateditem{1} After a cup of coffee, the amount $C$ of caffeine in the body, in milligrams, satisfies $C'=-7C/50$, where time is in hours. If $C(0)=100$, find $C(t)$ and the half-life.
+\rateditem{1} A state had $30$ million residents in 1990 and $34$ million in 2000. Its growth rate is proportional to its population. Estimate its 2020 population.
+\rateditem{1} A culture growing exponentially contains $2{,}000$ bacteria at 1 p.m. and $2{,}200$ at 1:10 p.m. Estimate the relative growth rate per minute to four decimal places and the population at 1:30 p.m.
+\rateditem{1} Strontium-90 has a half-life of $30$ years. Starting with $400$ mg, how much remains after $t$ years? When will $25$ mg remain?
+\rateditem{1} A $100$ g sample has a half-life of five days. How much remains after $t$ days and after $15$ days? When will just $1$ g remain?
+\rateditem{1} A bacterial population is $P(t)=200e^{0.02t}$, with $t$ in minutes. How many bacteria are present after five hours? When does the population reach $100{,}000$?
+\rateditem{1} A pond's fish population grows exponentially from $500$ to $1{,}000$ in six months. How long after the start will it reach $10{,}000$?
+\rateditem{1} A deposit of $\$100$ earns $6\%$ annual interest compounded continuously. After one year, is the balance greater than, less than or equal to $\$106$? Justify your answer without a calculator.
+\rateditem{1} A substance has a half-life of $10$ min. Write a differential equation for the amount remaining and solve in terms of the initial amount.
+\rateditem{1} A $100$ mg sample of cesium-137 has a half-life of $30$ years. How much remains after $t$ years? After $100$ years? When will only $1$ mg remain?
+\rateditem{2} A colony starts with $100$ bacteria. After $t$ minutes its population satisfies $P'=(3-t)P$. Find $P(t)$, the time of peak population, and $\lim_{t\to\infty}P(t)$.
+\rateditem{2} A radioactive sample weighs $100$ mg at noon and $20$ mg an hour later. Model the mass as a function of time. At what time was the mass $25$ times its noon value?
+\rateditem{2} A fish of length $L$ grows at a rate proportional to $L_\infty-L$, where $L_\infty$ is its maximum length. Find $L(t)$ in general, then for a haddock with $L_\infty=53$ cm, $L(0)=10$ cm and proportionality constant $0.2$.
+\rateditem{2} A population grows at a relative rate of $0.1$ per month until a predator starts eating $300$ individuals per month. Write the new differential equation. Which initial populations lead to growth, equilibrium or extinction?
+\rateditem{2} Indium-111 has a half-life of $2.8$ days. Find its decay constant in $m(t)=Me^{-kt}$. If $5$ g remain after $14$ days, find the original mass.
+\rateditem{2} After three days, a sample of radon-222 has $60\%$ of its original mass. Find the half-life and the time until $10\%$ remains.
+\rateditem{2} Two accounts each start at $\$1{,}000$ and earn continuous interest. One doubles in $20\ln 2$ days, the other triples in $10\ln 3$ days. Which holds more after a year?
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Logistic growth.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} For $y'=y-y^2$, find the equilibria, intrinsic growth rate and carrying capacity. Solve for $y(t)$ if $y(0)=3$.
 \rateditem{2} A pond has 100 fish. Its population $P$ follows the logistic model $P'=kP(1-P/500)$, where time is measured in years. Initially the population grows by 16 fish per year. Find $k$ and determine when the population will reach 250 fish.
-\rateditem{2} A festival needs a repair fund of \$10,000. The fund starts with \$2,000, earns interest continuously at 4\% per year, and receives donations at a constant rate of \$1,200 per year. Set up and solve an initial value problem to determine when the fund reaches its target.
+\rateditem{2} A bee population follows a logistic model with carrying capacity $10{,}000$. It grows from $1{,}000$ to $2{,}000$ in two years. Find its size after four years.
+\rateditem{2} A preserve has room for $5{,}000$ deer. The initial population of $100$ grows to $450$ in five years. Find a logistic model and predict the population after $10$, $20$ and $30$ years.
+\rateditem{2} Compare exponential and logistic growth. For each model, sketch its slope field, find the general solution and explain how the initial population affects long-term behavior.
+\rateditem{2} The mass $S$ in grams of a substance satisfies $S'=S(180-S)/120$. If $S(0)=300$, find the limiting mass. If $S(0)=30$, when will $S=60$?
+\rateditem{2} Mold spreads across bread. Early on, its growth rate is proportional to the covered area. Growth slows as the mold runs out of bare bread. Propose and justify a differential equation for the fraction covered.
+\rateditem{2} An island can support $1{,}000$ rabbits. A population grows logistically from $250$ to $400$ in one year. Find the population after $t$ years. When will there be $750$ rabbits?
+\rateditem{2} Let $y'=0.01y(500-y)$. Find the constant solutions and give initial values producing increasing and decreasing solutions. If $y(0)=100$, find the limiting population. Does a time shift of a solution remain a solution?
+\rateditem{2} A logistic population starts at $10$ and has carrying capacity $100$. It reaches $50$ at $t=\ln(9/2)$. Find the population at time $t$.
+\rateditem{2} Let $P'=0.4P-0.001P^2$, $P(0)=50$. Find $P(t)$ and its limiting value. When does $P$ reach half its limiting value?
+\rateditem{3} A rumor spreads at a rate proportional to the product of the fractions of people who have and have not heard it. Of $1{,}000$ residents, $80$ know the rumor at 8 a.m. and $500$ by noon. Write and solve a differential equation for the fraction who know it. When will $80\%$ know it?
+\rateditem{3} A culture grows from $100{,}000$ to $150{,}000$ bacteria in an hour. Under exponential growth, when will it reach $250{,}000$? Under logistic growth with capacity $2$ million, when will it reach $80\%$ of capacity?
+\rateditem{3} Let $y'=\frac12y(1-y/K)$, $y(0)=10$ and $y(2\ln(6/5))=8$. Find $K$ and $y(t)$. When, if ever, does the population reach $6$? What about $4$?
+\rateditem{3} A rabbit population grows logistically with intrinsic growth rate $1/4$ per month. It grows from $100$ to $250$ in $4\ln4$ months. Find the carrying capacity. When will there be $450$ rabbits?
+\rateditem{4} A population satisfies $P'=kP(1-P/M)(1-m/P)$, where $0<m<M$. For $k=0.08$, $m=200$ and $M=1{,}000$, sketch the slope field and describe the behavior for each initial population $P_0>0$. Solve in terms of $k,m,M,P_0$. If $P_0<m$, when does extinction occur?
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Interacting populations.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} In a meadow, rabbit and fox populations $R$ and $F$ satisfy $R'=0.6R-0.02RF$ and $F'=0.001RF-0.3F$, with time in months. Starting with 200 rabbits and 20 foxes, which population is increasing and which is decreasing? Find the positive population levels at which both rates would be zero.
+\rateditem{2} Birds and insects have populations satisfying $x'=0.4x-0.002xy$ and $y'=-0.2y+0.000008xy$. Which population is which? Find the positive equilibrium.
+\rateditem{2} Find all equilibria for the system $W'=R^2+RW$, $R'=W^2-R$.
+\rateditem{2} Aphids $A$ and ladybugs $L$ satisfy $A'=2A-0.01AL$ and $L'=-0.5L+0.0001AL$. Find and interpret the equilibria.
+\rateditem{3} \begin{minipage}[t]{\linewidth}Two species satisfy $x'=-x/10+xy/50{,}000$ and $y'=y-xy/200$. Describe their interaction and interpret the equilibria. The solid curve shows $x(t)$ and the dashed one $y(t)$.  Sketch the corresponding path in the $xy$-plane, marking its direction and the approximate coordinates of its turning points.\par\nobreak\input{img/ode-predator}\end{minipage}
+\rateditem{3} Prey $P$ and predators $W$ satisfy $P'=2P(1-P/1000)-PW/200$ and $W'=-W/4+PW/2000$. Find the equilibria. If $P(0)=W(0)=600$, sketch a phase portrait and the graph of $W(t)$.
+\rateditem{3} Let $x'=x-x^2/10+xy/40$ and $y'=y/2-xy/100$. Describe the interaction of the populations, then find and interpret the three equilibria.
+\rateditem{3} \begin{minipage}[t]{\linewidth}Insects $x$ and birds $y$ satisfy $x'=0.4x(1-0.000005x)-0.002xy$ and $y'=-0.2y+0.000008xy$. Find all equilibria. The trajectory starts at $(10{,}000,100)$. Describe how the populations change over time.\par\nobreak\input{img/ode-spiral}\end{minipage}
+\rateditem{3} Populations in hundreds satisfy $x'=x(2-x)+4xy$ and $y'=y-xy$. Identify the prey. Explain why $y$ stays zero once it reaches zero. What happens to the predators if the prey become extinct?
+\rateditem{3} Bears and salmon satisfy $x'=x-xy/100$ and $y'=y-y^2/50+xy/1000$. Which species is $x$? Find and interpret all equilibria. Starting from $(500,10)$, sketch the phase trajectory and both populations as functions of time.
+\rateditem{3} \begin{minipage}[t]{\linewidth}Let $R'=R-RW/200$ and $W'=-W/10+RW/50{,}000$, where $R$ counts rabbits and $W$ counts wolves. Find the equilibria. The diagram shows the trajectory starting at $(1000,200)$. Sketch $R(t)$. When $R$ is largest, how many wolves are there? Is $W$ increasing or decreasing?\par\nobreak\input{img/ode-rabbits}\end{minipage}
+\rateditem{3} Let $x'=x-x^2/10-xy/40$ and $y'=y/2-xy/100$. What interaction do the equations model? Find and interpret the nonnegative equilibria.
+\rateditem{3} Rabbit and wolf populations obey $R'=0.08R(1-0.0002R)-0.001RW$ and $W'=-0.02W+0.00002RW$. How do the rabbits fare without wolves? Find and interpret all equilibria of the system.
+\rateditem{4} Rabbit and wolf populations satisfy $R'=0.1R-0.002RW$ and $W'=-0.01W+0.0002RW$. Find the equilibria and derive an implicit equation for the periodic trajectories in the positive quadrant.
+\rateditem{5} Two populations satisfy $x'=x-x^2/10+xy/100$ and $y'=y/20-y^2/100+xy/20$. Do they compete, cooperate or have a predator-prey relationship? Find all equilibria. If both populations start positive, find $\lim_{t\to\infty}x(t)$.
+\rateditem{5} Let $x'=x-x^2/500-xy/40$ and $y'=y-y^2/50+xy/1000$. Describe the interaction and find all equilibria. For $x(0),y(0)>0$, prove that one species tends to extinction.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Mixing problems.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} A tank holds $1{,}000$ L of water containing $15$ kg of salt. Pure water flows in at $10$ L/min, and the well-mixed solution drains at the same rate. How much salt remains after $t$ minutes?
 \rateditem{2} A tank initially holds 100 L of fresh water. Brine containing 3 g of salt per liter flows in at 2 L/min, and the well-stirred mixture flows out at the same rate. Write an initial value problem for the mass of salt in the tank. When will the concentration reach 2 g/L?
+\rateditem{2} A tank holds $100$ L of water at $0^\circ$C. Water at $60^\circ$C flows in at $1$ L/s, and well-mixed water leaves at the same rate. Neglect heat loss. Find the temperature after five minutes.
+\rateditem{2} An aquarium holds $10$ gal of polluted water. A filter replaces $5$ gal per hour with pure water. Assuming uniform mixing, when will half the original pollutant remain?
+\rateditem{2} A tank initially holds $1{,}000$ gal of a drink that is $40\%$ apple juice. A drink that is $60\%$ apple juice flows in at $10$ gal/min and the well-mixed contents flow out at the same rate. Write an initial value problem for the amount of apple juice. What is its limiting volume?
+\rateditem{2} A tank holds $100$ L of solution with $400$ g of salt. Brine containing $6$ g/L flows in at $5$ L/min. The well-mixed contents drain at the same rate. Set up and solve an initial value problem for the salt mass. When will it reach $500$ g?
+\rateditem{2} A tank holds $120$ gal of water containing $30$ lb of salt. Brine containing $3$ lb/gal flows in at $2$ gal/min. The well-mixed contents drain at the same rate. How much salt is in the tank after $30$ minutes?
+\rateditem{2} A tank holds $10$ L of solution containing $10$ g of salt. Pure water flows in at $5$ L/h and well-mixed solution drains at that rate. Find the amount of salt after $t$ hours. When is the concentration $0.1$ g/L?
+\rateditem{2} A $500$-gal tank holds $200$ gal of water with $100$ lb of salt. Brine containing $1$ lb/gal enters at $3$ gal/min and the mixed solution drains at $2$ gal/min. Write an initial value problem for the salt mass. For how long is it valid?
+\rateditem{2} Two pipes fill a $150$ L tank of fresh water. One supplies $10$ L/min at $0.05$ kg of salt per liter and the other $5$ L/min at $0.04$ kg/L. The well-mixed contents drain at $15$ L/min. Find the salt mass over time. When does it reach $3.5$ kg?
+\rateditem{2} A reservoir contains $6$ million $\mathrm{m}^3$ of water with a pollutant concentration of $0.25\%$. Each day $200{,}000$ $\mathrm{m}^3$ of water at $0.05\%$ enters and an equal amount of well-mixed water leaves. When will the concentration fall to $0.1\%$?
+\rateditem{2} A tank initially contains $1{,}000$ L of brine with $15$ kg of salt. Pure water enters at $10$ L/min and the well-mixed solution drains at the same rate. How much salt remains after $t$ minutes? After $20$ minutes?
+\rateditem{3} A country has $\$10$ billion in circulation. Its banks receive $\$50$ million a day, replacing all old bills they receive with new ones. Initially all bills are old. Assuming the bills circulate uniformly, when will $90\%$ of the money in circulation consist of new bills?
+\rateditem{3} A $400$-gal tank holds $64$ gal of water containing $2$ lb of salt. Brine containing $0.5$ lb/gal flows in at $5$ gal/min. The well-mixed solution drains at $3$ gal/min. Find the amount of salt at time $t$ and when the tank fills.
+\rateditem{3} A tank contains $10$ g of salt dissolved in $10$ L of water. Pure water enters at $10$ L/h and the well-mixed solution drains at $5$ L/h. How much salt remains after three hours?
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Heating and cooling.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} A pie cools from $40^\circ$C to $30^\circ$C in one hour in a kitchen kept at $20^\circ$C. Under Newton's law of cooling, find the cooling constant and the temperature at time $t$.
+\rateditem{1} A turkey at $350^\circ$F is removed from an oven and left in a $75^\circ$F room. An hour later it is at $300^\circ$F. Find a model for its temperature using Newton's law of cooling.
+\rateditem{2} A turkey at $40^\circ$F is placed in a $350^\circ$F oven. Its temperature is $120^\circ$F an hour later. Assuming Newton's law of heating, find its temperature as a function of time. When does it reach $200^\circ$F?
+\rateditem{2} Coffee at $100^\circ$F cools in a $50^\circ$F room. Its initial cooling rate is $40^\circ$F per hour. Write and solve an initial value problem for the temperature $t$ hours later.
+\rateditem{2} Coffee cools at a rate proportional to the difference between its temperature and the room temperature of $20^\circ$C. It cools from $80^\circ$C to $60^\circ$C in 5 minutes. Find $k$ in $T^{\prime}=k(T-20)$. How long after it was poured will it reach $40^\circ$C?
+\rateditem{3} A body in a $68^\circ$F room measures $74^\circ$F at 5 a.m. and $72^\circ$F at 6 a.m. Assuming Newton's law of cooling and an initial temperature of $98.6^\circ$F, estimate the time of death.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Orthogonal trajectories.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{2} Find the orthogonal trajectories of the hyperbolas $xy=k$.
+\rateditem{2} Find and sketch the orthogonal trajectories of $x=ky^2$.
+\rateditem{2} Find the orthogonal trajectories of $x^2y=k$.
+\rateditem{3} An ant starts at $(0,1)$ and follows a path perpendicular to every curve $y=Ae^x$ it crosses. Where does it meet the $x$-axis?
+\rateditem{3} Find the orthogonal trajectories of the family $y^2=kx^5$, where $k$ is constant.
+\rateditem{3} Find and sketch the orthogonal trajectories of the curves $y=x^3+C$. Sketch both families together.
+\rateditem{3} Find the differential equation and general solution for the orthogonal trajectories of $y^4=kx^3$. Sketch at least three curves from each family.
+\rateditem{3} Find the orthogonal trajectories of $y=1/(k+x)$.
+\rateditem{3} Find the orthogonal trajectories of $y^2=kx^3$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Other applications of differential equations.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} A mass on a spring obeys $s''=-4s$, where $s$ is displacement from equilibrium in centimeters and time is in seconds. It is released from rest 6 cm above equilibrium. Taking upward as positive, find $s(t)$ and the first time the mass passes through equilibrium.
+\rateditem{1} Nitrogen dioxide decomposes at a rate proportional to the square of its concentration. Write an initial value problem for the concentration and define your variables and constants.
+\rateditem{2} At each point on the graph of $y=f(x)$ for $x>0$, the tangent slope is three times the slope of the line from the origin to that point. Find $f$ if $f(1)=1$.
+\rateditem{2} In a chemical reaction the product concentration $y$ satisfies $y'=k(a-y)^2$, where $k,a>0$ and $y(0)=0$. Find $y(t)$. What happens to the concentration and the reaction rate as $t\to\infty$?
+\rateditem{2} A weight on a spring satisfies $y''+8y'+15y=0$. Find the general displacement. If $y(0)=0$ and $y'(0)=-4$, find $y(1)$.
+\rateditem{2} Leaves fall into an empty yard at a constant rate and decompose at a rate proportional to the mass present. Write and solve an initial value problem for the mass after $t$ hours.
+\rateditem{2} A hose supplies $90$ gal/min to a pool. Water leaks at $0.01V$ gal/min when the volume is $V$ gallons. Starting empty, when does the volume reach $5{,}000$ gal? Will an $11{,}000$-gal pool overflow? If it starts with $10{,}000$ gal instead, what happens over time?
+\rateditem{2} Water drains from a basin at a rate such that the water depth decreases in proportion to the square root of the depth. The depth drops from 36 cm to 25 cm in 2 minutes. Measured from the start, when will the basin be empty?
+\rateditem{2} A festival needs a repair fund of \$10,000. The fund starts with \$2,000, earns interest continuously at 4\% per year, and receives donations at a constant rate of \$1,200 per year. Set up and solve an initial value problem to determine when the fund reaches its target.
+\rateditem{2} A response $y$ to a stimulus of strength $s>0$ satisfies $dy/ds=ky/s$, where $k>0$. Find the general solution. If $y(1)=1$ and $y(2)=3/2$, find $y(3)$ exactly.
 \rateditem{3} A spherical hailstone melts at a rate such that its volume decreases in proportion to its surface area. Use $V=\tfrac43\pi r^3$ and $A=4\pi r^2$ to find how the radius changes with time. If the radius falls from 3 cm to 2 cm in 4 minutes, how much longer will the hailstone last?
-% Collection 7.1
 \rateditem{3} An ice cube keeps its shape as it melts on a hot plate. Its volume decreases at a rate proportional to the area of the face touching the plate. After 5 minutes, one eighth of its original volume remains. How many more minutes will it take to melt completely?
 \rateditem{3} A rower stops rowing while her boat is moving at 4 m/s. Drag slows the boat at a rate proportional to its speed. After 5 seconds the speed is 2 m/s. If this model continues to hold, what total distance will the boat coast?
+\rateditem{3} A mass on a submerged spring has height $H$ in meters above a reference point, with $H''+4H'+4H=0$. Find the general solution. Then find $H(t)$ if the mass starts $2$ m above the reference point and moves downward at $7$ m/s. When does it reach its lowest point?
+\rateditem{3} Find a function $y$ satisfying $y(x)=1+\int_0^x e^{\sqrt t}y(t)^2\,dt$ near $x=0$ for $x\ge0$.
+\rateditem{3} A $0.5$ kg mass starts $5$ cm from equilibrium at rest and satisfies $x''+60x=0$. Find $x(t)$. If a damper adds a force of $-0.3x'$ newtons, with velocity in m/s, when does the amplitude first drop below $1$ cm?
 \end{enumerate}
-
-
-
+\end{multicols}
 
 \end{document}

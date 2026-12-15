@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.82cm,y=.49cm]
+  \draw[worksheetrule,thin] (0,-2) grid[xstep=.82cm,ystep=.49cm] (6,3);
+  \draw[worksheet axis] (-.2,0)--(6.45,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-2.2)--(0,3.45) node[above] {$f(x)$};
+  \foreach \k in {0,...,6} \node[below,font=\scriptsize] at (\k,-2) {$\k$};
+  \foreach \k in {-2,-1,1,2,3} \node[left,font=\scriptsize] at (0,\k) {$\k$};
+  \draw[worksheet curve] (0,-2) .. controls (1,-.7) and (1.4,.35) .. (2,.35)
+    .. controls (2.4,.35) and (2.7,-.3) .. (3,-.3)
+    .. controls (3.85,-.3) and (4.55,3) .. (5,3)
+    .. controls (5.35,3) and (5.6,2.75) .. (6,2.5);
+\end{tikzpicture}

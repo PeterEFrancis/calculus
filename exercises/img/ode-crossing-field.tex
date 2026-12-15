@@ -1,0 +1,15 @@
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.82cm]
+\foreach \x in {-3,-2.75,...,3}{
+  \foreach \y in {-3,-2.75,...,3}{
+    \draw[worksheetteal,line width=.53pt,shift={(\x,\y)},rotate={atan(\x*(\y*\y-1))}] (-.094,0)--(.094,0);
+  }
+}
+\draw[worksheet axis] (-3.2,0)--(3.3,0) node[right] {$x$};
+\draw[worksheet axis] (0,-3.2)--(0,3.3) node[above] {$y$};
+\foreach \t in {-3,-2,-1,1,2,3}{
+  \node[below,fill=white,inner sep=1pt] at (\t,0) {\scriptsize $\t$};
+  \node[left,fill=white,inner sep=1pt] at (0,\t) {\scriptsize $\t$};
+}
+\end{tikzpicture}
+\end{center}

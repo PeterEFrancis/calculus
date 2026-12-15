@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1.85cm,y=.33cm,font=\scriptsize]
+  \draw[worksheetrule,thin] (0,10) grid[xstep=.925cm,ystep=.33cm] (3,20);
+  \draw[worksheet axis] (0,10)--(3.17,10) node[right] {$x$};
+  \draw[worksheet axis] (0,10)--(0,20.6) node[above] {$f(x)$};
+  \foreach \k in {0,.5,1,1.5,2,2.5,3} \node[below] at (\k,10) {$\k$};
+  \foreach \k in {10,12,...,20} \node[left] at (0,\k) {$\k$};
+  \draw[worksheet curve] (0,10) .. controls (.4,14.6) and (.9,15.75) .. (1.5,15.75)
+    .. controls (2.1,15.75) and (2.5,15.75) .. (3,20);
+\end{tikzpicture}

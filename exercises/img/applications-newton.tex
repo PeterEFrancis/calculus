@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=2.9cm,y=1.95cm]
+  \draw[worksheet axis] (-.08,0) -- (2.17,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-.43) -- (0,1.16);
+  % A cubic Bezier representation of 749/750 - x^2 + x^3/3.
+  \draw[worksheet curve] (0,.998667) .. controls (.666667,.998667)
+      and (1.333333,-.334667) .. (2,-.334667);
+  \node[above] at (1,.33) {$g$};
+  \foreach \x in {.4,1.12918,1.33617,1.74375}
+    \fill[worksheetink] (\x,0) circle (1.75pt);
+\end{tikzpicture}

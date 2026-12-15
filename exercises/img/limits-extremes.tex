@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=0.43cm,y=0.48cm,font=\scriptsize]
+  \draw[worksheetrule,thin,step=1] (-8,-3) grid (8,3);
+  \draw[worksheet axis] (-8,0) -- (8.32,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-3) -- (0,3.32) node[left] {$y$};
+  \foreach \x in {-8,-6,-4,-2,2,4,6,8}
+    \draw[worksheet axis,-] (\x,1.6pt) -- (\x,-1.6pt) node[below] {$\x$};
+  \foreach \y in {-2,1,2}
+    \draw[worksheet axis,-] (1.6pt,\y) -- (-1.6pt,\y) node[left] {$\y$};
+  \draw[worksheet curve] (-8,2) -- (-6,-2);
+  \draw[worksheet curve] (-6,0) .. controls (-5,.8) and (-4.6,1) .. (-4,1) .. controls (-2.8,1) and (-1.35,-1) .. (-.45,-1) .. controls (-.1,-1) and (-.06,2.5) .. (-.05,3.4);
+  \draw[worksheet curve] (.04,-3.3) .. controls (.08,2.5) and (.5,1.4) .. (2,0) .. controls (2.6,-.6) and (3.4,-1) .. (4,-1) -- (6,-1);
+  \draw[worksheet curve] (6,2) .. controls (6.22,1.1) and (7,0.37) .. (8,0.28);
+  \foreach \pt in {(-6,0),(2,1),(6,1)}
+    \filldraw[worksheet point] \pt circle[radius=2pt];
+  \foreach \pt in {(-6,-2),(-4,1),(2,0),(6,2),(6,-1)}
+    \filldraw[worksheet open point] \pt circle[radius=2pt];
+\end{tikzpicture}

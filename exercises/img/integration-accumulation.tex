@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=3.1cm,y=1.18cm]
+  \draw[worksheetrule,thin] (0,-1) grid[xstep=.62cm,ystep=.59cm] (1,1);
+  \draw[worksheet axis] (-.04,0)--(1.07,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-1.1)--(0,1.18);
+  \foreach \k in {-1,1} \node[left,font=\scriptsize] at (0,\k) {$\k$};
+  \node[below,font=\scriptsize] at (1,-1) {$1$};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};
+  \ifcase\accumcurve
+    \draw[worksheet curve] (0,-1)--(.5,1)--(1,-1);
+  \or
+    \draw[worksheet curve,domain=0:1,samples=60] plot (\x^6,\x);
+  \or
+    \draw[worksheet curve,domain=0:1,samples=80] plot (\x,{cos(540*\x)});
+  \or
+    \draw[worksheet curve,domain=0:1,samples=60] plot (\x,{sin(180*\x)});
+  \or
+    \draw[worksheet curve] (0,-1)--(.5,-1) (.5,1)--(1,1);
+    \draw[worksheet open point] (.5,-1) circle[radius=1.8pt];
+    \draw[worksheet point] (.5,1) circle[radius=1.8pt];
+  \or
+    \draw[worksheet curve,domain=0:1,samples=80] plot (\x,{.5*cos(540*\x)-.5});
+  \or
+    \draw[worksheet curve] (0,1)--(1,-1);
+  \or
+    \draw[worksheet curve] (0,1)--(.5,-1)--(1,1);
+  \or
+    \draw[worksheet curve] (0,0)--(1,-1);
+  \or
+    \draw[worksheet curve] (0,0)--(1,1);
+  \or
+    \draw[worksheet curve,domain=0:1,samples=60] plot (\x,{-sin(180*\x)});
+  \or
+    \draw[worksheet curve] (0,-1)--(1,1);
+  \fi
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.25cm,y=1.2cm,font=\scriptsize]
+  \draw[worksheetrule,thin,step=1] (-2,-1) grid (2,1);
+  \draw[worksheet axis] (-2,0) -- (2.32,0) node[right] {$x$};
+  \draw[worksheet axis] (0,-1) -- (0,1.32) node[left] {$y$};
+  \foreach \x in {-2,-1,1,2}
+    \draw[worksheet axis,-] (\x,1.6pt) -- (\x,-1.6pt) node[below] {$\x$};
+  \foreach \y in {-1,1}
+    \draw[worksheet axis,-] (1.6pt,\y) -- (-1.6pt,\y) node[left] {$\y$};
+  \draw[worksheet curve] (-1.5,.5) -- (-.5,1) -- (0,0) -- (1,-.5) -- (1.5,.25);
+  \foreach \pt in {(-1.5,.5),(-.5,1),(0,0),(1,-.5),(1.5,.25)}
+    \filldraw[worksheet point] \pt circle[radius=2pt];
+\end{tikzpicture}

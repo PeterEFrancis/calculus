@@ -1,82 +1,921 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{worksheet}
+\usepackage{needspace}
+\linespread{0.95}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
+\setlist*[enumerate,1]{topsep=2pt,itemsep=3pt}
+\setlist*[enumerate,2]{topsep=1pt,itemsep=1pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{18pt}
+\setlength{\multicolsep}{2pt}
+\geometry{left=.65in,right=.65in,top=.65in,bottom=.57in,headheight=22pt,headsep=10pt,footskip=23pt}
+\setlength{\headwidth}{\textwidth}
+\AtBeginEnvironment{multicols}{\raggedcolumns\raggedright\interlinepenalty=10000\relax}
 
 \begin{document}
 \worksheettitle{Sequences and Series}
 
-\subsection{Determine whether each series converges or diverges. If it converges, find its sum; If not, say why.}
-
+\Needspace{100pt}
+\subsection{Sequences.}
+Find the limit of each sequence or show that it does not converge.
 \begin{multicols}{3}
 \begin{enumerate}
+\rateditem{0} $\displaystyle a_n=\frac{n^3+4}{n^3-2n^2+4}$
+\rateditem{0} $\displaystyle a_n=\frac{n^3+2n+4}{2n(n^2+1)}$
+\rateditem{0} $a_n=1+(-1)^n$
+\rateditem{0} $a_n=n\ln(1/n)$
+\rateditem{0} $a_n=\sin(\pi+1/n)$
+\rateditem{0} $a_n=\ln((n+1)/n)$
+\rateditem{0} $a_n=ne^n$
+\rateditem{0} $a_n=e^n+\ln(n+4)$
+\rateditem{0} $a_n=1+(-1/3)^n$
+\rateditem{0} $\displaystyle a_n=\frac{\sqrt n}{\sqrt n+1}$
+\rateditem{0} $\displaystyle a_n=\frac{n^2+2}{n+1000}$
+\rateditem{0} $a_n=e^{1+1/n}$
+\rateditem{0} $\displaystyle a_n=\frac{9^{n+1}}{10^n}$
+\rateditem{0} $\displaystyle a_n=\sqrt{\frac{n^2+1}{16n^2-1}}$
+\rateditem{1} $\displaystyle a_n=\frac{n^2+3}{e^n}$
+\rateditem{1} $\displaystyle a_n=\frac{1+\ln n}{n^{1/3}}$
+\rateditem{1} $\displaystyle a_n=(-1)^n\frac{n^3+n+4}{n^3-2n^2+4}$
+\rateditem{1} $\displaystyle a_n=\frac{n^2+3}{(2n-1)3^n}$
+\rateditem{1} $\displaystyle a_n=\frac{2^n+\sin n}{n!}$
+\rateditem{1} $\displaystyle a_n=\frac1{1+(-2)^n}$
+\rateditem{1} $\displaystyle a_n=\frac{(2n)!}{(3n)!}$
+\rateditem{1} $a_n=(-1)^{n}3^{1/n}$
+\rateditem{1} $\displaystyle a_n=\frac{(\ln n)^2}{n}$
+\rateditem{1} $\displaystyle a_n=\frac{2^{3n}}{3^{2n+1}}$
+\rateditem{1} $\displaystyle a_n=\frac{(-1)^nn^3+2n}{n(n+1)(n+2)}$
+\rateditem{1} $\displaystyle a_n=\frac{\sin(n\pi/8)}{2+\sqrt n}$
+\rateditem{1} $a_n=n\sin(\pi/n)$
+\rateditem{1} $\displaystyle a_n=\frac{3-n^2}{n^3-n(n^2-1)}$
+\rateditem{1} $\displaystyle a_n=\frac{(1+n!)^2}{(1-n!)^2},\ n\ge2$
+\rateditem{1} $\displaystyle a_n=\sqrt{\frac{n+3^n}{3^n+5}}$
+\rateditem{1} $\displaystyle a_n=\frac{\sin(\sqrt[3]n)}{\sqrt n}$
+\rateditem{1} $\displaystyle a_n=\frac{2^n}{n!}$
+\rateditem{1} $a_n=\sqrt[n]{2n}$
+\rateditem{1} $\displaystyle a_n=\cos\frac{n\pi}{n+\pi}$
+\rateditem{1} $\displaystyle a_n=\left(1-\frac3n\right)^{9n}$
+\rateditem{1} $a_n=(-1)^n\sin(1/n)$
+\rateditem{1} $\displaystyle a_n=\frac{\ln n+5}{7n}$
+\rateditem{1} $a_n=n\sin(1/n)$
+\rateditem{1} $\displaystyle a_n=\frac{1+(-1)^n n}n$
+\rateditem{1} $\displaystyle a_n=\tan\frac{3n\pi}{7+12n}$
+\rateditem{1} $a_n=n\cos(n\pi/2)$
+\rateditem{1} $\displaystyle a_n=\frac{\ln(\ln n)}{\sqrt n},\quad n\ge2$
+\rateditem{1} $\displaystyle a_n=\frac{\cos(3n)}{n^2+n}$
+\rateditem{1} $a_n=\sin(\pi/2+\pi n)$
+\rateditem{1} $\displaystyle a_n=\frac{2n^4+\cos(n\pi)}{(1+3n)(2+n^3)}$
+\rateditem{1} $\displaystyle a_n=\frac{(n+5)(n+6)(n+12)}{2n^2+24n+36}$
+\rateditem{1} $\displaystyle a_n=\frac{\sqrt{n^2+5}}{n^2}+\cos\frac\pi n$
+\rateditem{1} $\displaystyle a_n=\frac{126e^{1/n}+1}{\cos(1/n^2)}$
+\rateditem{1} $\displaystyle a_n=\frac{e^n+e^{-n}}{e^{2n}-1}$
+\rateditem{1} $\displaystyle a_n=\frac{(2n-1)!}{(2n+1)!}$
+\rateditem{1} $\displaystyle a_n=2-\frac{\cos n}{\sqrt n}$
+\rateditem{1} $\displaystyle a_n=\frac{\sin^2 n}{n}$
+\rateditem{1} $\displaystyle a_n=\frac{(-1)^nn^4}{3n^4+1}$
+\rateditem{1} $\displaystyle a_n=\frac n{1+\sqrt{4n^2+1}}$
+\rateditem{1} $a_n=1+\cos(n)/n^2$
+\rateditem{1} $a_n=\ln(n+2)-\ln(n+1)$
+\rateditem{1} $a_n=\arctan(n!)$
+\rateditem{1} $\displaystyle a_n=\frac{\sqrt n}{1+\sqrt{n+1}}$
+\rateditem{1} $\displaystyle a_n=(-1)^n\frac{n+4}{n^3-2n^2+4}$
+\rateditem{1} $a_n=n(1-e^{1/n})$
+\rateditem{1} $\displaystyle a_n=\frac{\sin(5n)}{2n}$
+\rateditem{1} $\displaystyle a_n=\frac n{(\ln n)^2},\quad n\ge2$
+\rateditem{1} $\displaystyle a_n=(-1)^n\frac{n^4}{2+3n^3+n^4}$
+\rateditem{1} $\displaystyle a_n=\frac{\cos n}{n^3}$
+\rateditem{1} $\displaystyle a_n=\frac{n^2+\sin n}{(3n+1)(n-2)},\quad n\ge3$
+\rateditem{1} $\displaystyle a_n=\frac{n^2n!}{(n+2)!}$
+\rateditem{1} $\displaystyle a_n=\frac{(-5)^n}{n!}$
+\rateditem{1} $\displaystyle a_n=\frac{(2n^2+3)^3}{(3n-1)^2(n^2+5)^2}$
+\rateditem{1} $a_n=\ln(3n+2)-\ln(n+1)$
+\rateditem{1} $\displaystyle a_n=\frac{n^2}{\sqrt{n^4-1}},\quad n\ge2$
+\rateditem{1} $a_n=\pi+(-1)^n$
+\rateditem{1} $\displaystyle a_n=\frac{\ln(2n)}n$
+\rateditem{1} $\displaystyle a_n=\left(1+\frac2n\right)^n$
+\rateditem{2} $\displaystyle a_n=\frac{(2^n+1)\cos(n\pi/8)}{5^n}$
+\rateditem{2} $\displaystyle a_n=\sqrt[n^2]{n^5}$
+\rateditem{2} $a_n=\sin\lfloor\pi+1/n\rfloor$
+\rateditem{2} $\displaystyle a_n=\frac{2^n}{1+2^{-n}}-2^n$
+\rateditem{2} $\displaystyle a_n=\frac{5n!}{2^n+1}$
+\rateditem{2} $a_n=n^2\ln(1+1/n^2)$
+\rateditem{2} $a_n=n^2(1-\cos(1/n))$
+\rateditem{2} $\displaystyle a_n=1+\frac{\sin(n\pi/2)\ln n}{n}$
+\rateditem{2} $a_n=n^2(1-e^{1/n})$
+\rateditem{2} $\displaystyle a_n=\frac{n\sin n}{2n-3}$
+\rateditem{2} $a_n=\sqrt{2n+1}-\sqrt{2n-1}$
+\rateditem{2} $\displaystyle a_n=\frac{\ln(64n^2+1)-\ln(n^2+n)}4$
+\rateditem{2} $\displaystyle a_n=\frac{(-1)^nn!}{n^n}$
+\rateditem{2} $\displaystyle a_n=\frac1n\int_0^n\sin x\,dx$
+\rateditem{2} $\displaystyle a_n=\frac{1\cdot3\cdot5\cdots(2n-1)}{(2n)^n}$
+\rateditem{2} $\displaystyle a_n=\frac{\ln(1+e^n)}n$
+\rateditem{3} $a_n=n^3\sin(2/n)-2n^2$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Patterns and behavior of sequences.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} Let $a_n=n/(n^2+1)$ for $n\ge1$. Is $(a_n)$ monotone? Find the limits of $(a_n)$ and $((-1)^na_n)$.
+\rateditem{1} Find a formula for $1,\frac35,\frac4{10},\frac5{17},\frac6{26},\ldots$ and determine its limit.
+\rateditem{1} Does $1,1+\tfrac12,1+\tfrac12+\tfrac13,\ldots$ converge?
+\rateditem{1} Give a formula for the sequence $\sin(3)/3,\sin(5)/9,\sin(7)/27,\ldots$ and find its limit.
+\rateditem{1} Give an example of a bounded sequence that diverges.
+\rateditem{1} Is $a_n=n/(n+4)$ increasing? Find its limit.
+\rateditem{1} Is $a_n=n2^{-n}$ decreasing for $n\ge2$? Find its limit.
+\rateditem{1} Give a formula for $1,\tfrac25,\tfrac3{10},\tfrac4{17},\tfrac5{26},\ldots$ and find its limit.
+\rateditem{1} Give a formula for $-\tfrac14,\tfrac29,-\tfrac3{16},\tfrac4{25},\ldots$ and find its limit.
+\rateditem{1} Give a formula for $a_n$ if $a_1=\frac{\cos 5}{2}$, $a_2=\frac{\cos 8}{4}$, $a_3=\frac{\cos 11}{8}$, $a_4=\frac{\cos 14}{16}$, $\ldots$
+\rateditem{1} For $a_n=\cos(n)/2^n$, find $a_1$, $a_3$ and $a_{10}$ and $\lim_{n\to\infty}a_n$. Decide whether $\sum_{n=1}^\infty a_n$ converges.
+\rateditem{1} For $a_n=(2+3n)/(2n+1)$, find its limit and decide whether $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty(-1)^na_n$ converge.
+\rateditem{1} For $b_n=(n^2+2n)/n^3$, find its limit and decide whether $\sum_{n=1}^\infty b_n$ converges.
+\rateditem{1} Does $3,2,1,-1,-2,-3,\frac12,-\frac12,\frac13,-\frac13,\ldots$ increase or decrease?
+\rateditem{1} Give a formula for the sequence $1,6,11,16,\ldots$
+\rateditem{1} Give a formula for the sequence $\frac34,\frac9{16},\frac{27}{64},\ldots$
+\rateditem{2} Let $a_n=2n-\sqrt n$ for $n\ge1$. Is $(a_n)$ monotone? Is it bounded above or below? Do $(a_n)$ and $((-1)^n/a_n)$ converge?
+\rateditem{2} Give a formula for $a_n$ if the first terms are $\frac12,\frac47,\frac12,\frac8{19},\frac5{14},\frac4{13},\frac7{26},\frac{16}{67},\ldots$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Recursively defined sequences.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} Let $a_1=1$ and $a_{n+1}=(a_n+5)/2$. Does the sequence converge? If so, find its limit.
+\rateditem{1} Assuming it converges, find the limit of $\sqrt{12},\sqrt{12+\sqrt{12}},\sqrt{12+\sqrt{12+\sqrt{12}}},\ldots$.
+\rateditem{1} Let $a_1=6$ and $a_{n+1}=2a_n/3$. Find the first four terms and a formula for $a_n$.
+\rateditem{1} Let $a_0=0$ and $a_{n+1}=a_n^2-2$. List the first five terms and find the limit.
+\rateditem{1} Let $a_{n+1}=6-a_n$. Does the sequence converge if $a_1=1$? What if $a_1=3$?
+\rateditem{2} Let $a_1=\sqrt2$ and $a_{n+1}=\sqrt{2a_n}$. Given that the sequence is increasing and bounded above, explain why it converges and find its limit.
+\rateditem{2} Let $a_1=1$ and $a_{n+1}=-a_n^2+4a_n-1$. Find the first six terms. Does the sequence converge? If so, find its limit.
+\rateditem{2} Let $a_1=1$ and $a_{n+1}=1/(1+a_n)$. Assuming convergence, find the limit.
+\rateditem{2} Let $a_1=10$ and $a_{n+1}=a_n/5+100$. Show that $(a_n)$ is increasing and that $0\le a_n\le125$. Find its limit.
+\rateditem{2} Let $a_1=3$ and $a_{n+1}=(a_n+1)/2$. Show that $b_n=a_n-1$ is geometric and find a formula for $b_n$.
+\rateditem{2} Let $u_1=\sqrt2$ and $u_{n+1}=\sqrt{2+u_n}$. If $1+2u_n$ converges, find its limit.
+\rateditem{2} If $a_1=1$ and $a_{n+1}=a_n/(2n)$, does $\sum a_n$ converge?
+\rateditem{2} If $a_1=1$ and $a_{n+1}=(n+1)a_n/(2n+3)$, does $\sum a_n$ converge?
+\rateditem{2} Suppose $a_1=4$ and $a_{n+1}=4-3/a_n$. Assuming convergence, find the limit.
+\rateditem{2} Let $a_1=1$ and $a_{n+1}=\sqrt{7-3a_n}$. Does the sequence converge?
+\rateditem{3} Let $a_0=0$ and $a_{n+1}=\sqrt{6+a_n}$. Prove that the sequence converges and find its limit.
+\rateditem{3} Let $a_1=\pi$ and $a_{n+1}=(a_n+\pi^2)/\pi$. Prove convergence and find the limit.
+\rateditem{3} Let $a_1=2$ and $a_{n+1}=3/(4-a_n)$. Show that $1\le a_n\le2$ and that $(a_n)$ is decreasing. Find its limit.
+\rateditem{3} Let $a_0=0$ and $a_{n+1}=\sqrt{3+2a_n}$. Prove convergence and find the limit.
+\rateditem{3} Evaluate the continued fraction $\displaystyle 1+\cfrac{2}{1+\cfrac2{1+\cdots}}$.
+\rateditem{3} Let $a_0=\pi/4$ and $a_{n+1}=\sin a_n$. Prove convergence and find the limit.
+\rateditem{3} Let $a_1=14$ and $a_{n+1}=\sqrt{7a_n}$. Determine whether it converges. If so, find the limit.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Sums of series.}
+Determine whether each series converges. If it does, find its sum.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{0} $\displaystyle \sum_{n=0}^\infty \frac1{3^n}$
+\rateditem{0} $\displaystyle \sum_{n=0}^\infty \frac{3^n}{5^{n+2}}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty (0.4)^n$
 \rateditem{1} $\displaystyle \sum_{k=0}^{\infty} \frac{2^{k+1}}{3^k}$
 \rateditem{1} $\displaystyle \sum_{n=0}^{\infty}(-1)^n \frac{5}{4^n}$
 \rateditem{1} $\displaystyle \sum_{k=10}^{\infty} \frac{3^{k-1}}{2^k}$
 \rateditem{1} $\displaystyle \sum_{n=3}^{\infty}(-1)^n \frac{3}{2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-9)^{n-1}}{10^n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{7^n-2^n}{3^n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{5^{2n+7}}{3^{10n-4}}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty e^{4-2n}$
+\rateditem{1} $16+12+9+\frac{27}4+\cdots$
+\rateditem{1} $4-3+\frac94-\frac{27}{16}+\cdots$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{3^n}{5^{2n-1}}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac1{5^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^{3n-1}}{3^{2n+2}}$
+\rateditem{1} $2-\sqrt2+1-\frac{\sqrt2}2+\frac12-\cdots$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{2^{n+2}}{(\sqrt5)^n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{2^{2n+1}}{5^n}$
 \rateditem{2} $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^{2}+5n+6}$
 \rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{3}{n(n+3)}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \left[\left(-\frac13\right)^n+\frac{1}{2^n}\right]$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{1}{4n^2-1}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{2^n-3^n}{7^n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{1}{7^{(-1)^nn}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{1}{n^2+n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{2^{n+1}+(-5)^n}{2^{2n+1}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{2^n+1}{3^{n+2}}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \left[\frac{(-6)^n}{5^{n+1}}+\frac{2^n}{3^n}\right]$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \left[\frac{3\cdot5^n}{6^{n+1}}+\frac{(-2)^n}{3^n}\right]$
+\rateditem{2} $\displaystyle \sum_{n=5}^\infty \frac{5^n-3^n}{7^{n+2}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{2}{n(n+2)}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \left(\frac1{\sqrt n}-\frac1{\sqrt{n+1}}\right)$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \left(\frac1{n^2}-\frac1{(n+3)^2}\right)$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \ln\frac{n^2+n}{n^2+3n+2}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{2+(-3)^n}{4^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac2{n^2+4n+3}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac1{4n^2-9}$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty \frac2{n^2-1}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \left(\sin\frac1n-\sin\frac1{n+1}\right)$
 \rateditem{3} $\displaystyle \sum_{n=1}^{\infty}\left( \frac{1}{n^2+n} + \frac{3^{2n}}{14^n}\right)$
+\rateditem{3} $\displaystyle \sum_{n=1}^\infty \left(\frac{3}{n(n+3)}+\frac1{(-10)^n}\right)$
 \end{enumerate}
 \end{multicols}
 
-\subsection{True or False? Explain.}
+\Needspace{100pt}
+\subsection{Geometric series and applications.}
+\begin{multicols}{2}
 \begin{enumerate}
-\rateditem{1} There exists an infinite geometric series with sum -4 and first term -1.
+\rateditem{1} Write $2.1\overline{79}$ as a fraction.
+\rateditem{1} Write $-4.\overline5$ as a fraction.
+\rateditem{1} Write $1.0\overline{54}$ as a fraction.
+\rateditem{1} Write $1.\overline{06}$ as a fraction.
+\rateditem{1} Write $1.2\overline{346}$ as a fraction.
+\rateditem{1} Write $3.5\overline{741}$ as a fraction.
+\rateditem{1} Write $0.\overline{12}$ as a fraction.
+\rateditem{1} Walk $1$ mi north, $1/4$ mi south, $1/16$ mi north, and so on. Where do you end up?
+\rateditem{1} Give a geometric series with infinitely many nonzero terms and sum $e$.
+\rateditem{1} A rhubarb plant yields $40$ lb in year one and $25\%$ less each year thereafter. Find its total yield over infinitely many years.
+\rateditem{1} Can an infinite geometric series have sum $-4$ and first term $-1$? Explain.
+\rateditem{2} A ball is dropped from $90$ ft. Each bounce returns it to two-thirds of its previous height. How far does it travel in all?
+\rateditem{2} Find $A$ such that $\displaystyle\sum_{k=2}^\infty A(2/9)^k=5$.
+\rateditem{2} A $0.8$ g flea carries two fleas one eighth its weight. If every flea carries two smaller fleas in this ratio, find their total weight.
+\rateditem{2} Put these in increasing order. Explain. \[ \sum_{n=0}^\infty\frac1{3\cdot4^n},\quad 0.5,\quad\sum_{n=1}^\infty\frac1{n^2},\quad\sum_{n=1}^\infty\frac1{n^5} \]
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Partial sums.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} If $\sum_{k=1}^n a_k=1-2^{-n}$, find $a_1$, $a_2$, $a_3$, the tenth partial sum, $\sum_{n=1}^\infty a_n$ and $\lim_{n\to\infty}a_n$.
+\rateditem{2} If $\sum_{k=0}^n a_k=(n+2)/(n+3)$, find $a_k$ for all $k\ge0$ and the sum of the infinite series.
+\rateditem{2} Let $a_n=(n^2+1)/(n+2n^2)$ and $s_n=\sum_{k=1}^n a_k$. Find $s_1$ and $s_2$. Which sequences are bounded, monotone or convergent? Does $\sum(-1)^n a_n$ converge?
+\rateditem{2} Suppose $s_n=\sum_{k=1}^n b_k=(3n^2-2n)/(1-2n^2)$. Find $b_1,b_2$, the sum of the series and $\lim_{n\to\infty} b_n$.
+\rateditem{2} If $\sum_{k=1}^n a_k=(n-1)/(n+1)$, find $a_n$ and $\sum_{n=1}^\infty a_n$.
+\rateditem{3} Find a formula for the partial sums of $\displaystyle\sum_{n=1}^\infty(-1)^n\left(\cos\frac{\pi}{2n}-\cos\frac{\pi}{2(n+2)}\right)$. Does the series converge? If so, find its sum.
+\rateditem{3} Find the partial sums of $\sum_{n=1}^\infty 1/(4n^2-12n+5)$ and determine its sum.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{True or false? Explain.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{0} $\displaystyle\lim_{n\to\infty}\sqrt[n]{2}=0$.
+\rateditem{0} The harmonic series diverges.
+\rateditem{1} Every increasing sequence tends to $+\infty$.
+\rateditem{1} Every sequence unbounded above is increasing.
+\rateditem{1} $\sum_{n=1}^\infty(-5/4)^n=4/9$.
+\rateditem{1} $\sum_{n=1}^\infty 1/n^p$ converges for $p=-2$.
+\rateditem{1} If a series diverges, its partial sums tend to $+\infty$.
+\rateditem{1} If $a_n\to0$, then $\sum a_n$ converges.
+\rateditem{1} If $a_n,b_n>0$ and $\sum a_n$ diverges, then $\sum(a_n+b_n)$ diverges.
+\rateditem{1} The series $1-x+x^2-x^3+\cdots$ converges for every $x$.
+\rateditem{1} Every increasing sequence bounded below converges.
+\rateditem{2} If $\sum b_n^2$ converges, then $\sum b_n$ converges.
+\rateditem{2} If $\sum |a_n|$ diverges, then $\sum a_n$ diverges.
+\rateditem{2} If $a_n>0$ and $na_n\to3$, then $\sum a_n$ converges.
+\rateditem{2} If $a_n>0$ and $a_{n+1}/a_n\to2$, then $\sum a_n$ diverges and $\sum a_n/3^n$ converges.
+\rateditem{2} If $\sum a_n$ diverges, then $\sum(a_n+1)$ diverges.
+\rateditem{2} If a power series converges at $-2$ and $5$, it converges at $2$.
+\rateditem{2} If both $\sum a_n$ and $\sum b_n$ diverge, then $\sum(a_n+b_n)$ diverges.
+\rateditem{2} If $a_n>0$ and $\sum a_n$ converges, then $\sum\sin(a_n)$ converges absolutely.
 \rateditem{3} If $\displaystyle f(x)=\sum_{n=0}^\infty a_n x^n$ and $b>0$ is in the domain of $f$, then $-b$ is also in the domain of $f$.
+\rateditem{3} Suppose $a_n\ge0$ and $\sum a_n$ converges. The sequence $(a_n)$ and each of the series $\sum 1/(2+a_n)$, $\sum\sqrt{a_n}$ and $\sum a_n^2$ must converge. Evaluate each claim separately.
 \rateditem{5} There exists a real function $f$ for which $\displaystyle\int_{-\infty}^\infty f(x) \ dx$ is finite but $\displaystyle\lim_{x\to\infty} f(x) \neq 0$.
 \end{enumerate}
+\end{multicols}
 
-
-\subsection{Determine whether each series converges or diverges.}
+\Needspace{100pt}
+\subsection{Series with algebraic terms.}
+Determine whether each series converges or diverges. Justify your answers.
 \begin{multicols}{3}
 \begin{enumerate}
-\rateditem{0} $\displaystyle \sum_{n=1}^{\infty}( \arctan(n)+n)$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{n+1}{n+\sqrt n}$
+\rateditem{0} $\displaystyle \sum_{n=0}^\infty n\pi$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{2n^2+n}{3n^2+1}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{1}{n^3}$
+\rateditem{0} $\displaystyle \sum_{n=3}^\infty \frac{2n^2+3}{n^2-4}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{n}{\sqrt{n+3}}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{4n}{n+1/n}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac{n-2}{2n^2-5}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{n^3+n}{n^5-n^3+2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^3+1}{n^4+2n+3}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{\sqrt{n^2+1}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{2n^2+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n}{n^2+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{\sqrt{2n+3}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{2n-1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \sqrt{\frac{n+2}{n^4}}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac{\sqrt n+1}{\sqrt{n^2-1}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \left(\frac{3n^3+n^2+4}{n^5-2}\right)^{1/3}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^2+6}{4n^4-5}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n+3}{n^3+3n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{5n^3-2n-1}{n+2n^8}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{5\sqrt n}{5+n^5}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{n+2}{n^2+5n-7}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \sqrt[n]{3n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{2+\sqrt[3]n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^3+5}{(n^2+2)(n^3+3)}$
+\rateditem{1} $\displaystyle \sum_{n=3}^\infty \frac{n^2+5}{(n^2-1)(n^2-4)}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n+1}{n^2-n+3}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{3n^2}{5n^5+n^3+2n+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^2}{\sqrt{n^8-n+1}}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{3n^2-1}{n^3-n+3}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{\sqrt{n^3+1}}$
+\rateditem{1} $\displaystyle \sum_{n=10}^\infty \frac5{n^2-2n+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{n^3+800}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{n^2+2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^2+4n}{n^3+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{3n^2}{2n^3+3}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac{1}{\sqrt n\sqrt{n-1}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n+5}{\sqrt{n^5+n^2}}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac{1}{\sqrt{n^4-2}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{4\sqrt n-2}{3n^2}$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty \sqrt{\frac{n^2-2}{n^5+2n+3}}$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Series with exponential and factorial terms.}
+Determine whether each series converges or diverges. Justify your answers.
+\begin{multicols}{3}
+\begin{enumerate}
 \rateditem{0} $\displaystyle \sum_{k=1}^{\infty} \frac{1}{k \sqrt{k}}$
 \rateditem{0} $\displaystyle \sum_{n=1}^{\infty}\frac{1}{\sqrt[4]{n^3}}$
-\rateditem{0} $\displaystyle \sum_{n=2}^{\infty}\left(\frac{\sin(100)}{\pi}\right)^n$
-\rateditem{1} $\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^n}{n!}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \left(\frac54\right)^{2n}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{5^{n+2}}{5^n+7}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{1+4^n}{1+3^n}$
 \rateditem{1} $\displaystyle \sum_{n=1}^{\infty} \frac{2^{2 n}+(-1)^n}{5^n}$
 \rateditem{1} $\displaystyle \sum_{k=0}^{\infty} \frac{k}{e^k}$
 \rateditem{1} $\displaystyle \sum_{n=2}^{\infty} \frac{1}{n^2-1}$
 \rateditem{1} $\displaystyle \sum_{n=1}^{\infty} \frac{n}{n^3+4 n-3}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{e^{-n}}{n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty ne^{-n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \left(\frac1{n^2}+\frac{7^n}{6^{n+1}}\right)$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\pi^{n-1}}{n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{e^n}{n!}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{1+n^{2}2^{-n}}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{1}{3^n-2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{7^{3n}}{n^2\,10^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\sqrt n}{3^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^2+n+1}{2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{2^n-1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^3}{3^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (n^2+1)e^{-n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^n+7^n}{5^n+6^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \left(1+\frac1n\right)^n$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^{2n}}{n3^n}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty n!e^{-2n}$
+\rateditem{1} $\displaystyle \sum_{n=5}^\infty \frac{3^n+e^{-n}}{2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{3^n\sqrt n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac1{e^n+n^{3/5}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^n}{5^{n-1}+3^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{10{,}000}{1+2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n+(-1)^n}{n^2+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{5^{2n}}{n^2\,9^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac5{3^n-n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{3^n}{\sqrt{4^n+1}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{1+n2^{-n}}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac{3^n}{7^n+2}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{n!}{e^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^{10}}{2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^n}{5^n+3^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{5^{n-1}}{(n+1)^2\,4^{n+2}}$
+\rateditem{2} $\displaystyle \sum_{n=2}^{\infty}\frac{(2n)!}{2^nn^2}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(n+2)!}{n!\,5^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n+1}{e^{\sqrt n}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n2^n}{\sqrt{5^n+1}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n^n}{3^nn!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(n!)^2 3^n}{(2n)!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{2n^2+(-1)^n}{n^3+1}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{3^n}{\sqrt{2^n+10^n}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{10^nn!}{(2n)!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty n^2e^{-n^3}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{ne^{2n}}{(2n)!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty n^3e^{-n^4}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{1\cdot3\cdot5\cdots(2n-1)}{(2n-1)!}$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Series with logarithms or trigonometric functions.}
+Determine whether each series converges or diverges. Justify your answers.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{0} $\displaystyle \sum_{n=1}^{\infty}( \arctan(n)+n)$
+\rateditem{0} $\displaystyle \sum_{n=2}^{\infty}\left(\frac{\sin(100)}{\pi}\right)^n$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \ln n$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \cos(1/n)$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \frac{n^2}{10^6+n^2+\sin n}$
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty \cos(n\pi/2)$
 \rateditem{1} $\displaystyle \sum_{n=0}^{\infty} \frac{\sin ^2(n)}{1+n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\ln n}{\sqrt n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \sin(1.2\pi n)$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n^2+2}{n\ln n+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\sin n+\sqrt n}{n^4}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\arctan n}{1+n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\cos^7(2n)}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\sin(n^2)}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty \frac{2+\cos(n^2)}{\sqrt n-1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\ln n}{n!}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\ln n}{n+3}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n+\sin n}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{3}{n^3+3n+\ln n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{1+\sin n}{10^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \cos(e^{-n})$
 \rateditem{2} $\displaystyle \sum_{n=2}^{\infty} \frac{\ln(n)}{n}$
 \rateditem{2} $\displaystyle \sum_{n=2}^{\infty} \frac{1}{n \ln (n)}$
 \rateditem{2} $\displaystyle \sum_{n=2}^{\infty}\frac{1}{n(\ln(n))^3}$
-\rateditem{2} $\displaystyle \sum_{n=2}^{\infty}\frac{(2n)!}{2^nn^2}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \sin\left(\frac{1}{n^3+2n+3}\right)$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{\ln n}{n^2}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \ln\frac{n^2}{n^2+1}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \sin(1/n^2)$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(\ln n)^2}{n^3}$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty \frac1{n\sqrt{\ln n}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty (\arctan(1/n))^n$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \tan\frac{n}{n^3+2n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \tan^2(1/n)$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{100pt}
+\subsection{Absolute and conditional convergence.}
+Decide whether each series converges absolutely, converges conditionally, or diverges.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{0} $\displaystyle \sum_{n=1}^\infty (-1)^n$
+\rateditem{0} $\displaystyle \sum_{n=0}^\infty (-1)^nn$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{4(-1)^n}{\ln(n+1)}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n+1}}{1+n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^{n+1}\cos\frac{1}{n^3+2n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^n3^{1/n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{\sqrt n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\cos n}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{n^{1/3}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{0.5-2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^n\frac{n^2-1}{n^6+n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^n\left(\frac{n+1}{3n+2}\right)^3$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n+1}e^{2n}}{2n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n\cos n}{n^2+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{\arctan n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n+1}n}{1000+5^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{\sqrt[3]{n^2}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n\sqrt n}{(2n)!}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{n\sqrt n}{(-2)^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^n\frac{n!+1}{n!}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^nn}{n+1}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n+1}n}{\sqrt{n^2+1}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^n2^{-1/n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{n^2+2n-2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2(-1)^n}{3^n+n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^n\frac{n}{3n-2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty (-1)^nn^{-3/2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\cos(2n^2)}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{\cos(3n\pi/5)}{n^6+4}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{2n+3}}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{\sin(3n\pi/7)}{n^2+1}$
+\rateditem{1} $\displaystyle \sum_{n=3}^\infty \frac{(-1)^n(n+1)}{3n^2+2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\cos^3 n}{2^n}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n+1}n}{\sqrt{n^2+4}}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\cos n}{n^4}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\sin(4n)}{4^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(2n)!}{(-2)^{3n+1}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n n}{n^2+1}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(2^n+1)\cos(n\pi/8)}{5^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \sin\left(\frac{(-1)^n}{n}\right)$
+\rateditem{2} $\displaystyle \sum_{n=10}^\infty \frac{2^n-n^5}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty (-1)^n\frac{(n+1)^7}{4^{3n-2}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-2)^{n-1}n!}{(2n)!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^nn^43^n}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n+1}n^2}{n^3+1}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-3)^n}{(2n)!}$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty \frac{(-1)^{n+1}}{(\ln n)^2}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}\sqrt n}{n+1}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n\ln(n^2)}n$
+\rateditem{3} $\displaystyle \sum_{n=1}^\infty (-1)^n\left(\frac1n-\frac1{n+\sqrt n}\right)$
+\end{enumerate}
+\end{multicols}
 
-\newpage
-\subsection{Find the interval of convergence for the following power series.}
+\Needspace{100pt}
+\subsection{Series involving a sequence.}
+Let $(a_n)$ be a decreasing sequence of positive numbers with limit $0$. Determine whether each series converges.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{1+a_n}{5+n^{-2}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty (a_n-a_{n+1})$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty (-1)^n\left(3a_n+\frac{1}{\ln n}\right)$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Series estimates and error bounds.}
 \begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} Use ten terms to approximate $\sum_{n=0}^\infty(-1)^n/(1+n^2)$ and bound the error.
+\rateditem{1} How many terms of $\sum_{n=1}^\infty (-1)^n/n^4$ guarantee an error below $0.0005$?
+\rateditem{1} For $\sum_{n=1}^\infty(-1)^n/(n^2+2)$, how many terms guarantee an error below $0.01$?
+\rateditem{1} If $5+5/3+5/9+\cdots$ is approximated by its first $50$ terms, what is the exact error?
+\rateditem{2} How many terms of $\sum_{k=1}^\infty 1/k^3$ suffice to guarantee an error below $0.01$?
+\rateditem{2} The sum of $\sum_{k=1}^\infty 1/k^2$ is $\pi^2/6$. How many terms guarantee an error of at most $0.001$?
+\rateditem{2} Bound the error in approximating $\sum_{n=0}^\infty 1/(1+n^2)$ by its first ten terms.
+\rateditem{2} For $\sum_{n=1}^\infty(-1)^{n-1}3/(n+1)$, how many terms guarantee an error under $0.0005$?
+\rateditem{2} How many terms of $\sum_{n=1}^\infty n^{-3/2}$ suffice for an error at most $0.002$?
+\rateditem{2} Determine whether $\sum_{n=3}^\infty1/(n(\ln n)^2)$ converges. Sketch the rectangles and curve that illustrate the integral test and explain the comparison.
+\rateditem{2} How many terms of $\sum_{n=1}^\infty(-1)^{n+1}/(2^nn^2)$ suffice for an error below $0.01$?
+\rateditem{2} Find the sum of $\sum_{n=1}^\infty(-1)^nn/2^n$. How many terms guarantee an error below $0.05$?
+\rateditem{2} Approximate $\sum_{n=1}^\infty(-1)^{n-1}/n^2$ to within $1/18$. Use as few terms as possible. Is your estimate high or low?
+\rateditem{2} Decide whether $\sum_{n=1}^\infty n/(n^2+1)^2$ converges. Show the comparison with an improper integral on a labeled sketch and bound the error from using the first ten terms.
+\rateditem{2} Find an $N$ guaranteeing that $\sum_{n=1}^N 1/n>50$.
+\rateditem{2} Bound the error above and below when the first three terms approximate $\sum_{n=1}^\infty 3/10^n$. Find the exact error.
+\rateditem{2} How many terms of $\sum_{n=1}^\infty 1/n^4$ guarantee an error of at most $10^{-5}$?
+\rateditem{3} Approximate $\sum_{n=1}^\infty ne^{-4n}$ to within $0.01$ using as few terms as possible. Is the estimate high or low? Find the exact sum.
+\rateditem{3} For $\sum_{n=1}^\infty n^2/2^n$, find an $N$ guaranteeing that the tail after $N$ terms is below $0.001$. Give a corresponding approximation.
+\rateditem{4} For $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{(n+1)(2n)!\,2^n}$, find the least number of terms needed for error below $10^{-3}$. Give the estimate as a fraction. Is it high or low? Find the exact sum.
+\rateditem{4} Approximate $\sum_{n=1}^\infty(-1)^n/((2n+3)3^n)$ to within $0.01$ using as few terms as possible. Is the estimate high or low? Find the exact sum.
+\rateditem{4} Approximate $\sum_{n=1}^\infty(-1)^{n-1}/((n+2)n!\,2^n)$ to within $0.001$ using as few terms as possible. Is your estimate high or low? Find the exact sum.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Parameters and convergence.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} For what $x$ does $\sum_{n=1}^\infty(\ln x)^n$ converge?
+\rateditem{1} For which $x$ does $\sum_{n=1}^\infty e^{nx}$ converge?
+\rateditem{1} For which $x$ does $\sum_{n=0}^\infty(-7x)^n/4^n$ converge? Find its sum for those $x$.
+\rateditem{1} For which $x$ does $\sum_{n=1}^\infty(-1)^n(x+1)^n/2^n$ converge? Find its sum there.
+\rateditem{2} For which nonzero real $r$ does $\sum_{n=1}^\infty r^{-2^n}$ converge?
+\rateditem{2} For which $p$ does $\sum_{n=2}^\infty 1/(n(\ln n)^p)$ converge?
+\rateditem{2} For which $c$ does $\sum_{n=0}^\infty(7c)^{n+1}/2^{2n+1}$ converge? Find its sum for those $c$.
+\rateditem{2} For which $p$ does $\sum_{n=1}^\infty p^n n!/(2n)!$ converge?
+\rateditem{3} For which $p$ does $\sum_{n=1}^\infty n^p\sin^2(1/n)$ converge?
+\rateditem{4} For which $p$ does $\displaystyle\sum_{n=1}^\infty\left(\frac{n^p}{n^3+6n^2+11n+6}+\frac{5^{n/2}}{3^{n+p}}\right)$ converge? Choose one such $p$ and find the exact sum.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Intervals of convergence.}
+Find the radius and interval of convergence of each power series.
+\begin{multicols}{3}
 \begin{enumerate}
 \rateditem{1} $\displaystyle\sum_{n=0}^\infty \left(\frac{x}{4e}\right)^n$
 \rateditem{1} $\displaystyle\sum_{n=1}^{\infty} \frac{n+1}{(2n+1)!}x^n$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n(3x)^n}{n!}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{x^n}{n^2}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^n(x+2)^n}{(n+2)!}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{(3x-1)^n}{4^n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{1+2^n}{e^n}x^n$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{x^n}{n!}$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty (-1)^nnx^n$
+\rateditem{1} $\displaystyle \sum_{n=2}^\infty n!x^n$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{n^2}{e^n}x^n$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{n+1}{2^nn!}x^n$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{(n+1)!}{(2n+1)!}x^n$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{2^n}{n!}x^n$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \sqrt n\,x^n$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{n(x+1)^n}{5^n}$
 \rateditem{2} $\displaystyle\sum_{n=1}^\infty \frac{(-1)^nx^n}{3^n(n+1)}$
 \rateditem{2} $\displaystyle\sum_{n=0}^{\infty} \frac{n^{3 n+1}}{4^{3 n}}(2 x-7)^n$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty n!(x-1)^{2n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(2x+1)^n}{n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n(x-2)^n}{2^n\sqrt n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(x+2)^n}{\sqrt{2n+3}}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-2)^n(x+3)^n}{4n+1}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n(x+1)^n}{4^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{4^n(x-2)^n}{3n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(2x-1)^n}{n^2}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n(x-3)^n}{n2^n}$
+\rateditem{2} $\displaystyle \sum_{n=10}^\infty \frac{(3x+2)^n}{n^2}$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty \frac{(x-4)^n}{n^{2/3}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{\ln n}{\ln(n+1)}x^n$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{3^nx^n}{n^3}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n(x-1)^n}{n^{1/3}}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(x-2)^n}{3^n(1+3n)}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(3x-1)^n}{n^2\,2^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(x-7)^n}{3^n(\sqrt n+1)}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(x+3)^n}{2^n(3n^2+1)}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(2x-1)^n}{n\,3^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^nn8^n(x+1)^n}{3^{2n+1}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty n2^nx^n$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{x^n}{n+4}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{n(x+2)^n}{2^n(1+3n)}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}(2x)^n}{n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(3x+2)^n}{n\,2^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n(3x-1)^n}{\sqrt{n+5}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{5^n(x+1)^n}{\sqrt{n+4}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{4^n(x-2)^n}{\sqrt{4n+1}}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{x^n}{n\,2^n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(x/2)^{2n}}{n^2+1}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^{n+1}(x-2)^n}{n^2+1}$
+\rateditem{2} $\displaystyle \sum_{n=2}^\infty \frac{nx^n}{\ln n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{x^n}{n^{\sqrt n}}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{x^{2n+1}}{2n-1}$
+\rateditem{2} $\displaystyle \sum_{k=1}^\infty \frac{(2k+1)^k}{k^k}x^k$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n+1}{2n\,3^n}x^n$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{x^n}{n3^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^{n-1}(3x)^n}{n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n(x-3)^n}{(n+1)4^n}$
+\rateditem{3} $\displaystyle \sum_{n=0}^\infty \frac{n(x-2)^{3n}}{(n+1)(n+2)}$
+\rateditem{3} $\displaystyle \sum_{n=1}^\infty \frac{(3n)!\,x^n}{(n!)^3}$
+\rateditem{3} $\displaystyle \sum_{n=2}^\infty \frac{(2x-3)^n}{n\ln n}$
 \end{enumerate}
 \end{multicols}
 
-
-\subsection{Taylor and Maclaurin Series.}
+\Needspace{100pt}
+\subsection{Properties of power series.}
+\begin{multicols}{2}
 \begin{enumerate}
-\rateditem{1} Write a third degree Taylor Polynomial for $\sqrt{x}$ centered at $x = 4$.
-\rateditem{2} Find all antiderivatives of $\cos(x^2)$ using Maclaurin series.
-\rateditem{3} Use Taylor series to evaluate $\displaystyle\int_0^1x\cos(x)^3\ dx$.
+\rateditem{1} Suppose $f(x)=1+2(x-3)+3(x-3)^2+4(x-3)^3+\cdots$. Find the Taylor series of $f'$ about $3$.
+\rateditem{1} Identify the functions represented by $\sum_{k=0}^\infty x^k$, $\sum_{k=0}^\infty3^kx^{2k}$ and $\sum_{k=0}^\infty x^k/k!$. Where does each representation hold?
+\rateditem{2} A power series for $f(x)$ centered at $0$ converges on $[-4,4)$. Find the interval of convergence for the series for $f(-2x)$.
+\rateditem{2} Let $f(x)=\sum_{n=1}^\infty 2^nx^n/n$. Find a power series for $f'$. Give the radius and interval of convergence of both series.
+\rateditem{2} A power series converges at $-1$ and diverges at $1$. Which of $2$, $-2$, $4$ and $10$ could lie in its interval of convergence?
+\rateditem{2} Given $g(x)=\sum_{n=0}^\infty x^n/3^n$, express $g(x)^2$ as a single power series.
+\rateditem{2} If $\sum c_n4^n$ diverges, what can you conclude about $\sum c_nx^n$ at $x=2,-8,-4$?
+\rateditem{2} Let $f(x)=\sum_{n=0}^\infty n(x-1)^n/2^n$. Find its interval of convergence and $f'(1)$.
+\rateditem{2} For $f(x)=\sum_{n=1}^\infty(n+1)x^n/(6n^3)$, determine the interval of convergence and express $\int_{-1}^1f(x)\,dx$ as a series.
+\rateditem{2} Let $f(x)=\sum_{n=1}^\infty x^n/n$. Find its radius of convergence, show that $f'(x)=1/(1-x)$ for $|x|<1$, and give a closed formula for $f$.
+\rateditem{2} Give a closed formula for $1+2x+x^2+2x^3+x^4+2x^5+\cdots$ and its interval of validity.
+\rateditem{2} Let $f(x)=\sum_{n=1}^\infty(3x+5)^n/\sqrt n$. Find its domain and a series for $\int f(x)\,dx$.
+\rateditem{2} Let $f(x)=\sum_{n=1}^\infty x^n/n^2$. Estimate $f(-1/2)$ with four terms. How many terms guarantee an error less than $0.0001$?
+\rateditem{2} Find the radius and interval of convergence of $f(x)=\sum_{n=1}^\infty x^n/n^3$. How many terms guarantee an error below $0.0001$ at $x=-0.1$?
+\rateditem{3} Suppose $0<a_n<b_n<c_n$ for $n\ge1$, $\sum a_n(-7)^n$ diverges and $\sum c_n3^n$ converges. What can you conclude about the radius of convergence of $\sum b_n(x+1)^n$?
+\rateditem{3} Let $f(x)=\sum_{n=1}^\infty nx^{n-1}$. Find the domain, sketch the graph, and compute $f'(1/2)$ and $\int_0^{1/2}f(x)\,dx$.
+\rateditem{3} A series $\sum c_n(x+2)^n$ converges at $-4$ and diverges at $4$. For $x=-2,-1,0,2,6$, say whether it must converge, must diverge or could do either.
+\rateditem{3} Derive the Taylor series for $1/x$ about $1$ directly, then recover it from the series for $\ln x$ and from a geometric series.
+\rateditem{3} Let $f(x)=\sum_{n=1}^\infty\sqrt n\,x^n$. Find $\lim_{x\to0}(f(x)-x)/x^2$. Expand $g(x)=\int_0^x(f(u)-u)/u^2\,du$ as a power series. Find both intervals of convergence.
+\rateditem{3} Let $f(x)=\sum_{n=1}^\infty x^n/\sqrt n$. Evaluate $\lim_{x\to0}(f(x)-x)/x^2$ and find the Maclaurin series of $\int_0^x(f(u)-u)/u^2\,du$. Give both intervals of convergence.
+\rateditem{3} Let $f(x)=\sum_{n=0}^\infty(-1)^n(2n+1)x^n/3^n$. Find the radius of convergence. Expand an antiderivative as a power series. Give the terms through degree two in the series for $\cos(x)f(x)$.
+\rateditem{4} Suppose $c_n\ge0$, $\sum c_n3^n$ converges and $\sum c_n(-5)^n$ diverges. For $x=1,-1,7,-7,4,-4,-3$, decide whether $\sum c_nx^n$ must converge, must diverge or could do either. Repeat for $\sum nc_n2^n$, $\sum c_n^2$ and $\sum(-1)^nc_n^2\,4^n$.
 \end{enumerate}
+\end{multicols}
 
-\subsection{Fractals}
-You may have to look up definitions of the fractals in this section.
+\Needspace{100pt}
+\subsection{Taylor polynomials and error estimates.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} Find the third-degree Taylor polynomial of $\sqrt{x}$ centered at $4$.
+\rateditem{1} Approximate $\sqrt2$ with the third-degree Taylor polynomial of $\sqrt{x}$ centered at $1$. Graph the polynomial and the function together.
+\rateditem{1} Find the first four terms of the Taylor series for $\ln x$ centered at $5$.
+\rateditem{1} Find the fourth-degree Taylor polynomial of $\cos(2x)$ at $\pi$.
+\rateditem{1} Approximate $\sqrt5$ using the second-degree Taylor polynomial of $\sqrt{x}$ about $4$.
+\rateditem{1} Find the tenth-degree Maclaurin polynomial of $\sin(x^2)$.
+\rateditem{1} Find the second-degree Taylor polynomial of $\ln(1+x)$ about $2$.
+\rateditem{2} For $f(x)=\sin(2x)$, find the third-degree Taylor polynomial about $a=\pi/4$. Bound the error for $|x-a|<10^{-5}$.
+\rateditem{2} Find the first three nonzero terms of the Maclaurin series of $e^x\cos(2x)$.
+\rateditem{2} Approximate $\cos 1$ with the fourth-degree Maclaurin polynomial of $\cos x$ and bound the error.
+\rateditem{2} Approximate $e^{1/2}$ with the third-degree Maclaurin polynomial of $e^x$ and bound the error.
+\rateditem{2} Use the Maclaurin series of $\sin x$ to estimate $\sin(15^\circ)$ to three decimal places.
+\rateditem{2} Use the Maclaurin series of $e^x$ to estimate $1/e$ to three decimal places.
+\rateditem{2} Use a Maclaurin polynomial to approximate $\sin(1/2)$ with error below $10^{-6}$.
+\rateditem{2} Approximate $\cos(0.1)$ to three decimal places using a Maclaurin series. Justify the accuracy.
+\rateditem{2} Find the second-degree Maclaurin polynomial of $\ln(1+x)$ and bound its error on $[0,0.1]$.
+\rateditem{2} Approximate $\sqrt{4.2}$ with a Taylor polynomial to within $0.0001$.
+\rateditem{2} Use a series to approximate $\sqrt[10]{1/e}$ to three decimal places.
+\rateditem{2} Choose a center for a second-degree Taylor polynomial of $\sqrt[3]x$ to approximate $\sqrt[3]{25}$. Justify your choice and bound the error.
+\rateditem{2} Find the coefficients of $1,x,x^2,x^3$ in the Maclaurin series of $\tan x$.
+\rateditem{2} Expand $e^x$ about $2$, then find the third-degree Taylor polynomial of $2x^2+e^x$ at $2$.
+\rateditem{2} Find the second-degree Taylor polynomial of $\arccos x$ about $1/2$.
+\rateditem{2} Find the second-degree Taylor polynomial of $x^x$ about $1$.
+\rateditem{2} Approximate $\arctan(1/2)$ with its third-degree Maclaurin polynomial. Give a fraction in lowest terms.
+\rateditem{2} Bound the error of the degree-four Maclaurin polynomial of $x\sin x$ on $[-1,1]$.
+\rateditem{2} Bound the error of the cubic Taylor polynomial of $x\ln x$ centered at $1$ on $[0.5,1.5]$.
+\rateditem{2} Bound the error of the cubic Taylor polynomial of $x^{2/3}$ centered at $1$ on $[0.8,1.2]$.
+\rateditem{2} Find the third-degree Maclaurin polynomial of $e^{-x^2/3}\ln(1+x)$.
+\rateditem{2} Use the fifth-degree Maclaurin polynomial of $f(x)=\arctan(2x)-2x$ to estimate $f(0.1)$.
+\rateditem{2} Find the quadratic Taylor polynomial of $\sqrt x$ about $1$. Bound the error on $[1/2,3/2]$.
+\rateditem{2} Find the second-degree Taylor polynomial of $\sqrt[3]{x}$ centered at $8$. Use it to estimate $\sqrt[3]{9}$ and bound the error.
+\rateditem{2} Approximate $1/\sqrt e$ by a fraction with error below $0.01$. Is your estimate high or low?
+\rateditem{2} Estimate $\sin 1$ to three decimal places and $\cos(1/2)$ to within $0.001$.
+\rateditem{3} Let $f(x)=1+x+2x^2+\frac23x^3+\frac52x^4+\frac1{15}x^7$. Find its third-degree Taylor polynomial at $1$ and give an error bound on $[1/2,3/2]$.
+\rateditem{3} Find the first four nonzero terms of the Maclaurin series for $2/(e^x+e^{-x})$.
+\rateditem{3} Find the second-degree Taylor polynomial $T_2$ of $xe^{2x}$ at $1$. Show that $|xe^{2x}-T_2(x)|\le4e^3|x-1|^3$ for $0.5\le x\le1.5$.
+\rateditem{3} Find the degree-$n$ Maclaurin polynomial of $1/(1+x)$. What is the least $n$ giving an error below $0.00005$ throughout $[0,0.1]$?
+\rateditem{3} Find the second-degree Taylor polynomial of $\sin(x^2)$ about $\sqrt\pi$ and bound the error on $[0,2\sqrt\pi]$.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Power series for algebraic functions.}
+Find the Taylor series about the indicated center and give its radius and interval of convergence. Unless otherwise specified, center the series at $0$.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{1} $\displaystyle f(x)=\frac{4x^3}{1+x^4}$
+\rateditem{1} $\displaystyle f(x)=\frac{x}{x^2+9}$
+\rateditem{1} $\displaystyle f(x)=\frac{2}{3+x^2}$
+\rateditem{1} $\displaystyle f(x)=\frac{1}{1+4x^2}$
+\rateditem{1} $\displaystyle f(x)=\frac{2}{3x-5}$
+\rateditem{1} $\displaystyle f(x)=\frac1{1+x^3}$
+\rateditem{1} $\displaystyle f(x)=\frac{x^3}{4x+1}$
+\rateditem{1} $f(x)=1+x+x^2,\quad a=2$
+\rateditem{1} $f(x)=(x-3)^3+x^2-2,\quad a=-2$
+\rateditem{1} $\displaystyle f(x)=\frac{x^3}{1+x}$
+\rateditem{1} $f(x)=1/x,\quad a=-2$
+\rateditem{1} $\displaystyle f(x)=\frac{x^2}{x+2}$
+\rateditem{1} $\displaystyle f(x)=\frac{2x^2}{8-x^3}$
+\rateditem{1} $\displaystyle f(x)=\frac{3x}{3-2x}$
+\rateditem{1} $f(x)=2x^3-x^2+3x+2,\ a=-1$
+\rateditem{1} $\displaystyle f(x)=\frac{x}{2-x^3}$
+\rateditem{1} $\displaystyle f(x)=\frac{x}{1-4x^2}$
+\rateditem{1} $f(x)=x^3,\quad a=1$
+\rateditem{2} $\displaystyle f(x)=\frac1{\sqrt{1+x}}$
+\rateditem{2} $\displaystyle f(x)=\frac{1}{(1+x)^2}$
+\rateditem{2} $f(x)=(1-2x)^{-3}$
+\rateditem{2} $\displaystyle f(x)=\frac1{3x+2},\quad a=-1$
+\rateditem{2} $\displaystyle f(x)=\left(\frac{x}{2-x}\right)^3$
+\rateditem{2} $\displaystyle f(x)=\frac3{(2+4x)^4}$
+\rateditem{2} $f(x)=1/x^3,\quad a=2$
+\rateditem{2} $\displaystyle f(x)=\frac{x}{(1-3x)^2}$
+\rateditem{2} $\displaystyle f(x)=\frac{-6x}{(2+x^2)^2}$
+\rateditem{2} $\displaystyle f(x)=\frac{3x^2}{(8+x^3)^2}$
+\rateditem{2} $f(x)=2/x^2,\quad a=3$
+\rateditem{2} $\displaystyle f(x)=\frac{x}{(1-x)^2}$
+\rateditem{2} $f(x)=1/x^2,\quad a=7$
+\rateditem{2} $\displaystyle f(x)=\frac{1}{(1-x)^3}$
+\rateditem{3} $f(x)=(1+x)^{1/3}$
+\rateditem{3} $\displaystyle f(x)=\frac{2x-1}{x^2-2x-8}$
+\rateditem{3} $f(x)=\sqrt{x},\quad a=1$
+\rateditem{3} $\displaystyle f(x)=\frac{x^4}{x^2-3x+2}$
+\rateditem{3} $\displaystyle f(x)=\frac1{6-5x+x^2}$
+\rateditem{4} $\displaystyle f(x)=\frac1{1-x^2-2x^4}$
+\rateditem{4} $\displaystyle f(x)=\frac1{5-12x^2+4x^4}$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Power series for exponential, logarithmic and trigonometric functions.}
+Find the Taylor series about the indicated center and give its radius and interval of convergence. Unless otherwise specified, center the series at $0$.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{1} $f(x)=e^{-x^2}$
+\rateditem{1} $f(x)=\ln x,\quad a=1$
+\rateditem{1} $f(x)=\arctan(x/3)$
+\rateditem{1} $f(x)=x\cos(2x)$
+\rateditem{1} $f(x)=e^{2x^5}$
+\rateditem{1} $f(x)=x\cos(x^2)$
+\rateditem{1} $f(x)=\sin x,\quad a=\pi$
+\rateditem{1} $f(x)=\ln(x/2),\quad a=2$
+\rateditem{1} $f(x)=\arctan x$
+\rateditem{1} $f(x)=\ln(1-x)$
+\rateditem{1} $f(x)=x^5\sin(x^2)$
+\rateditem{1} $f(x)=\cos(3x)$
+\rateditem{1} $f(x)=xe^{-2x}$
+\rateditem{1} $f(x)=xe^{x^4/2}$
+\rateditem{1} $f(x)=\sin(2x)$
+\rateditem{1} $f(x)=x^3e^{x^3}$
+\rateditem{1} $f(x)=\cos(x/3)$
+\rateditem{1} $f(x)=2^x$
+\rateditem{1} $f(x)=\cos x,\quad a=\pi/2$
+\rateditem{1} $f(x)=e^{2x^3}$
+\rateditem{1} $f(x)=e^x,\quad a=2$
+\rateditem{1} $f(x)=\sin(x^3)$
+\rateditem{2} $g(x)=\ln(1+x^4)$
+\rateditem{2} $f(x)=e^{3x},\quad a=2/3$
+\rateditem{2} $\displaystyle f(x)=\frac{2}{\sqrt3}\arctan\frac{x}{\sqrt3}$
+\rateditem{2} $f(x)=\cos x,\quad a=\pi/3$
+\rateditem{2} $\displaystyle f(x)=\ln\frac{1+x}{1-x}$
+\rateditem{2} $f(x)=\ln(5-x)$
+\rateditem{2} $f(x)=\sin x,\quad a=\pi/4$
+\rateditem{2} $f(x)=x\arctan x$
+\rateditem{2} $f(x)=\ln(x+3),\quad a=-1$
+\rateditem{2} $\displaystyle f(x)=\frac{1-\cos x}{x^2}$
+\rateditem{2} $f(x)=\ln(1+2x)$. Also expand $f'(x)$.
+\rateditem{2} $f(x)=xe^x+3^x,\quad a=2$
+\rateditem{2} $f(x)=\cos(3x),\quad a=\pi/2$
+\rateditem{2} $f(x)=\sin^2(x/2)$
+\rateditem{2} $f(x)=-x^2\ln(1+x)$
+\rateditem{2} $f(x)=2\sin x,\quad a=\pi/6$
+\rateditem{2} $f(x)=x^2\arctan(x/3)$
+\rateditem{2} $\displaystyle f(x)=\frac{\ln(1+2x)}x$
+\rateditem{2} $f(x)=(x-1)^3\ln x,\quad a=1$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Integrals and power series.}
+Express each integral as a series. For indefinite integrals, use powers of $x$ centered at $0$ and give the radius of convergence.
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} $\displaystyle \int\frac{x^3}{1-x}\,dx$
+\rateditem{2} $\displaystyle\int\cos(x^2)\,dx$
+\rateditem{2} For $f(x)=x^2\ln(1+x^2/2)$, find the Maclaurin series and its radius of convergence. Write $\int_0^1 f(x)\,dx$ as a series.
+\rateditem{2} $\displaystyle \int\frac{x}{1+x^3}\,dx$
+\rateditem{2} $\displaystyle \int_0^1 x\cos(x^3)\,dx$
+\rateditem{2} For $f(x)=x\sin(x/5)$, find Maclaurin series for $f$ and its antiderivatives. State where each series converges.
+\rateditem{2} $\displaystyle \int\frac{e^x-1}{x}\,dx$
+\rateditem{2} $\displaystyle \int_0^1 x^2\cos(x^2)\,dx$
+\rateditem{2} $\displaystyle \int e^{-x^4}\,dx$
+\rateditem{2} $\displaystyle \int_0^x\frac{\sin(t^2)}t\,dt$
+\rateditem{2} Find Maclaurin series for $x/(1-x^2)$ and an antiderivative.
+\rateditem{2} $\displaystyle\int_0^{0.6}\arctan x\,dx$. Estimate the integral using the first four nonzero terms.
+\rateditem{3} $\displaystyle\int_0^1 x\cos^3 x\,dx$
+\rateditem{3} For $f(x)=3/(1+2x^3)$, find the Maclaurin series of $f$ and $\int f(x)\,dx$. Can the latter be used to estimate $\int_0^1 f(x)\,dx$? Explain.
+\rateditem{3} Find Maclaurin series for $\int\ln(1+x^2)\,dx$ and $x\ln(1+x^2)-2x+2\arctan x$. Explain how the series are related.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Approximate definite integrals.}
+Find a Maclaurin series for an antiderivative. Use it to estimate the given integral to three decimal places.
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{2} $\displaystyle \int_0^{0.2}\frac{dx}{1+x^5}$
+\rateditem{2} $\displaystyle \int_0^{0.4}\ln(1+x^4)\,dx$
+\rateditem{2} $\displaystyle \int_0^1\sin(x^2)\,dx$
+\rateditem{2} $\displaystyle \int_0^1e^{x^3}\,dx$
+\rateditem{2} $\displaystyle \int_0^1 e^{-x^2}\,dx$
+\rateditem{2} $\displaystyle \int_0^1\frac{\sin x}x\,dx$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Recognize sums of power series.}
+Find each sum.
+\begin{multicols}{3}
+\begin{enumerate}
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{2^n}{5^n n!}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{2^n}{n!}$
+\rateditem{1} $\displaystyle \sum_{n=1}^\infty \frac{\pi^{n-1}}{e^n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{\pi^n}{2^n}$
+\rateditem{1} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n\pi^{n+2}}{6^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{1}{n2^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n}{2^n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n\pi^{2n+1}}{6^{2n+1}(2n+1)!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n(n+1)}{3^n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n}{2n+1}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^nx^{4n}}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-\ln 2)^n}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n(\pi/2)^{2n+1}}{(2n+1)!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{\pi^{n+1}}{2^n n!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{(-1)^n(\ln5)^n}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{n+1}{3^n}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{1}{n\pi^n}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!\,3^{2n}}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{2^n(\ln3)^n}{n!}$
+\rateditem{2} $\displaystyle \sum_{n=0}^\infty \frac{(-1)^n\pi^{2n}}{9^n(2n)!}$
+\rateditem{2} $\displaystyle \sum_{n=1}^\infty \frac{n2^n}{3^n}$
+\rateditem{3} $\displaystyle \sum_{n=0}^\infty \frac{n^2}{2^n}$
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Applications of Taylor series.}
+\begin{multicols}{2}
+\begin{enumerate}
+\rateditem{1} Evaluate $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$ using a series.
+\rateditem{1} Evaluate $1+6(-1/2)+15(-1/2)^2+20(-1/2)^3+15(-1/2)^4+6(-1/2)^5+(-1/2)^6$.
+\rateditem{1} Find the coefficient of $x^7$ in the Maclaurin series of $e^x+\cos x+x^5$.
+\rateditem{1} If $f^{(20)}(0)=19!\,2^{19}$, find the coefficient of $x^{20}$ in the Maclaurin series of $f$.
+\rateditem{2} Evaluate $\displaystyle\lim_{x\to0}\frac{\sin x-x+x^3/6}{x^5}$ using a series.
+\rateditem{2} Expand $f(x)=1/(2+x^2)$ at $0$ and find $f^{(20)}(0)$.
+\rateditem{2} Evaluate $\displaystyle\lim_{x\to0}\frac{x^2e^x}{\cos x-1}$ using a series.
+\rateditem{2} Find $f^{(5)}(0)$ for $f(x)=x^2e^{-2x}$ using a power series.
+\rateditem{2} Evaluate $\displaystyle\lim_{x\to0}\frac{e^{-x^4}+x^4-1}{x^8}$ using series.
+\rateditem{2} Find the Maclaurin series of $f(x)=2/(1+x^2)$ and compute $f^{(20)}(0)$.
+\rateditem{2} Expand $e^{x-1}$ about $1$ and evaluate $\displaystyle\lim_{x\to1}\frac{e^{x-1}-x}{(x-1)^2}$.
+\rateditem{2} Evaluate $\displaystyle\lim_{x\to0}\frac{x-\sin x}{x^3}$.
+\rateditem{2} Evaluate $\displaystyle\lim_{x\to0}\frac{1-\cos x}{e^x-1-x}$.
+\rateditem{2} Find the sum of $\displaystyle \sum_{n=0}^\infty \frac{3^ne^2}{n!}$.
+\rateditem{2} Show that $\sum_{n=0}^\infty4(-1)^n/(2n+1)$ converges to $\pi$. How many terms guarantee an error below $0.01$?
+\rateditem{3} Find the fourth-degree Maclaurin polynomial of the solution of $y''=xy'+y$ with $y(0)=2$, $y'(0)=-1$.
+\rateditem{3} Find a power series centered at $0$ for the general solution of $y'=x^2y$.
+\rateditem{3} Verify that $y=1+x+x^2+\sum_{n=3}^\infty 2x^n/n!$ solves $y'=y+x$. Find the radius of convergence and express $y$ in elementary functions.
+\rateditem{3} Expand $f(x)=1/(1-x)$ and $(x-3)f'(x)$ in powers of $x-3$. Where does each series converge?
+\rateditem{3} Find the limit at $0$ of $(1-2x^2-\cos(2x))/x^4$ and express an antiderivative as a power series.
+\rateditem{3} Derive the Maclaurin series of $\sinh x$ and $\cosh x$ given that each is the other's derivative, $\sinh0=0$ and $\cosh0=1$. Show that $\cosh x=\cos(ix)$ and $\sinh x=-i\sin(ix)$.
+\rateditem{3} Evaluate $\displaystyle\lim_{x\to0}\frac{\cos(2x)-e^{-x^2}+x^2}{x^3\sin x}$ using series.
+\rateditem{3} Find the first five terms of the Maclaurin series of the solution to $y'=xy+1$, $y(0)=2$.
+\rateditem{3} Evaluate $\displaystyle\lim_{x\to0}\frac{e^{2x}-1-2x-2x^2}{x-x^2/2-\ln(1+x)}$ using series.
+\rateditem{3} A mass is modeled by $m(v)=m_0/\sqrt{1-v^2/c^2}$. Find its second-degree Maclaurin polynomial and use it to estimate the speed at which $m$ is $10\%$ larger than $m_0$.
+\rateditem{3} Find the first three nonzero terms of the Maclaurin series of the solution of $yy'=xy+1$, $y(0)=1$.
+\rateditem{3} Find the first three terms of the Maclaurin series of $\sqrt{x+4}$. Evaluate $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2\cos x-x/4}{x\sin x}$.
+\rateditem{3} Expand $(1+x^2)^{3/2}+3\cos x$ about $0$. Evaluate $\displaystyle\lim_{x\to0}\frac{(1+x^2)^{3/2}+3\cos x-4}{x^4}$.
+\rateditem{3} Solve $y''=2+y'$, $y(0)=1$, $y'(0)=-1$ as a Maclaurin series, then express the sum in closed form.
+\rateditem{3} Let $y''+y'-xy=0$, $y(0)=1$ and $y'(0)=0$. Find the fourth-degree Maclaurin polynomial. Is $y(0.5)>1$? Justify your answer.
+\rateditem{3} Solve $y'=x^2y$, $y(0)=1$ as a power series. Give its radius of convergence and identify its sum.
+\rateditem{3} Find a recurrence for the Maclaurin coefficients of a solution of $y''+x^2y=0$. Which two coefficients determine the rest?
+\rateditem{3} Solve $y'=xy$, $y(0)=1$ as a power series and in closed form. What familiar series do you recover?
+\rateditem{3} Approximate $\int_0^1 x^2\cos(x^3)\,dx$ by a series with error below $1/(12\cdot720)$.
+\rateditem{3} Expand $\int_0^x dt/(1+t^4)$ as a Maclaurin series. How many terms guarantee an error below $2^{-16}$ at $x=1/2$? Can the same series estimate the integral at $x=2$?
+\rateditem{3} Approximate $\displaystyle\int_{0.1}^{0.2}\frac{\sin(x^3)}{x^2}\,dx$ to four decimal places using a series. Justify the accuracy.
+\rateditem{4} A solution of $y''=y'+(x-1)y$ satisfies $y(0)=1$ and $y'(0)=0$. Find its fourth-degree Maclaurin polynomial.
+\rateditem{4} Solve $y''+x^2y=0$, $y(0)=1$, $y'(0)=0$ as a power series about $0$.
+\rateditem{4} Let $J_0(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{2^{2n}(n!)^2}$. Find $J_0(1)$ to three decimal places and verify that $x^2J_0''+xJ_0'+x^2J_0=0$.
+\rateditem{4} Let $f(x)=\sum_{n=0}^\infty(-1)^nx^{2n}/(2n+1)!$. Find its domain and verify that $xf''+2f'+xf=0$. Estimate $\int_0^1f(x)\,dx$ to within $0.01$.
+\rateditem{4} Let $f(x)=\sum_{n=0}^\infty(-4)^nx^{2n}/(2n+1)!$ and $g(x)=\int_0^xu^2f(u)\,du$. Find $\lim_{x\to0}(f(x)-1)/x^2$ and the Maclaurin series for $g$. Give both intervals of convergence and evaluate $g(\pi/3)$.
+\rateditem{4} Find the fourth-degree Maclaurin polynomial for the solution of $y''+y'-xy=0$, $y(0)=1$, $y'(0)=0$. Is $y(1/2)>1$? Justify your answer.
+\rateditem{4} For a polynomial $p$ and positive integer $n$, prove $\displaystyle\lim_{x\to0}x^{-n}p(x)e^{-1/x^2}=0$.
+\rateditem{5} For $x\notin\pi\mathbb Z$, let $f(x)=1/x+\sum_{n=1}^\infty(1/(x-n\pi)+1/(x+n\pi))$. Prove absolute convergence of the paired series. Show that $xf(x)\to1$ as $x\to0$, $f$ is odd, $f(x+\pi)=f(x)$ and $f(\pi/2)=0$. Name a familiar function with these properties.
+\end{enumerate}
+\end{multicols}
+
+\Needspace{100pt}
+\subsection{Fractals.}
+Look up the definitions of the fractals as needed.
 \begin{enumerate}
 \rateditem{1} Find the area of the \href{https://en.wikipedia.org/wiki/Sierpi\%C5\%84ski_triangle}{Sierpinski Triangle}.
 \rateditem{2} Find the area and perimeter of the \href{https://en.wikipedia.org/wiki/Koch_snowflake}{Koch Snowflake}.
 \rateditem{3} Find the area of the \href{https://en.wikipedia.org/wiki/T-square_(fractal)}{T-square fractal}.
 \rateditem{4} Estimate the area under the Weierstrass function $\displaystyle w(x)=\sum_{k=1}^{\infty} \frac{\sin \left(2^k x\right)}{\sqrt{2}^k}$ on the interval $[0,1]$.
 \end{enumerate}
-
-
-
-
 
 \end{document}

@@ -1,5 +1,5 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet-figures}
+\usepackage{worksheet-figures,needspace}
 \linespread{0.95}
 \titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
 \setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
@@ -12,39 +12,68 @@
 \AtBeginEnvironment{multicols}{\raggedcolumns\raggedright\interlinepenalty=10000\relax}
 
 \begin{document}
+\interlinepenalty=10000\raggedbottom
 \worksheettitle{Limits and Continuity}
 
+\Needspace{7\baselineskip}
 \subsection{Read limits and function values from graphs.}
 For each indicated input $a$, read $f(a)$, $\lim_{x\to a^-}f(x)$, $\lim_{x\to a^+}f(x)$, and $\lim_{x\to a}f(x)$. Decide whether $f$ is continuous there. Explain any quantity you cannot read as a finite number.
 \begin{multicols}{2}
 \begin{enumerate}
     % Collection 2.5(a)
-    \rateditem{0} $a=0,2$\par\smallskip
-    \resizebox{.78\linewidth}{!}{\input{img/limits-smooth}}
+    \rateditem{0} $a=0,2$\par\nobreak\smallskip\nobreak
+    \resizebox{.70\linewidth}{!}{\input{img/limits-smooth}}
     % Collection 2.6
-    \rateditem{0} $a=1$\par\smallskip
-    \resizebox{.78\linewidth}{!}{\input{img/limits-step}}
+    \rateditem{0} $a=1$\par\nobreak\smallskip\nobreak
+    \resizebox{.70\linewidth}{!}{\input{img/limits-step}}
     % Collection 2.5(b)
-    \rateditem{1} $a=2,3$\par\smallskip
-    \resizebox{.78\linewidth}{!}{\input{img/limits-holes}}
-    \columnbreak
+    \rateditem{1} $a=2,3$\par\nobreak\smallskip\nobreak
+    \resizebox{.70\linewidth}{!}{\input{img/limits-holes}}
+    % MAT 125 Fall 2024 homework
+    \rateditem{1} $a=5,9$\par\nobreak\smallskip\nobreak\resizebox{.76\linewidth}{!}{\input{img/limits-jump-and-hole}}
+    % MAT 125 Spring 2020 midterm 1
+    \rateditem{1} $a=2,4$\par\nobreak\smallskip\nobreak\resizebox{.76\linewidth}{!}{\input{img/limits-jump-infinite}}
+    % MAT 131 Fall 2018
+    \rateditem{1} $a=2,3,4$. Which breaks are removable?\par\nobreak\smallskip\nobreak\resizebox{.72\linewidth}{!}{\input{img/limits-endpoints}}
     % Original worksheet E
-    \rateditem{2} Use $a=2$ in the graph below. Grid lines are one unit apart on each axis. Estimate heights between them. Within the displayed interval, classify each discontinuity and give the intervals of continuity. At which inputs does a finite limit exist with the point missing or at a different height?
-    \par\smallskip\input{img/limits-piecewise}
+    \rateditem{2} $a=2$. Each grid step is one unit. Classify all breaks and give the intervals of continuity. Where does a finite limit exist but differ from the value of $f$ or occur at a missing point?
+    \par\nobreak\smallskip\nobreak\resizebox{.85\linewidth}{!}{\input{img/limits-piecewise}}
     % Collection 2.72
-    \rateditem{2} Use the graphs of $f$ and $g$ below. Apply the four readings above to $f$ at $0$ and to both functions at $1$. Find $\lim_{x\to1}(f(x)-g(x))$ and $\lim_{x\to3}(2f(x)-f(3))$. Show how the graphs give your results.
-    \par\smallskip\resizebox{\linewidth}{!}{\input{img/limits-functions}}
+    \rateditem{2} Use $a=0$ for $f$ and $a=1$ for $f$ and $g$. Find $\lim_{x\to1}(f(x)-g(x))$ and $\lim_{x\to3}(2f(x)-f(3))$.
+    \par\nobreak\smallskip\nobreak\resizebox{.96\linewidth}{!}{\input{img/limits-functions}}
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{2} $a=-3,-1,2$. At each break, is $f$ continuous from either side? Also find $\lim_{x\to4}(f(x/2)+f(x+1))$.\par\nobreak\smallskip\nobreak\resizebox{.86\linewidth}{!}{\input{img/limits-left-continuity}}
+    % MAT 131 Fall 1998 sample midterm
+    \rateditem{2} $a=0,3$. Find $\lim_{x\to-2}f(x)/f(x+1)$ and $\lim_{x\to-2}f(x+1)/f(x)$. Does $f(x+1)/f(x-4)$ have a limit at $0$?\par\nobreak\smallskip\nobreak\resizebox{.86\linewidth}{!}{\input{img/limits-traces}}
+    % MAT 125 Spring 2018 midterm 1
+    \rateditem{2} $a=-3,-1,0,1,2$. Also find $\lim_{x\to2}(x-2)f(x)$. Which discontinuities belong to the domain?\par\nobreak\smallskip\nobreak\resizebox{.86\linewidth}{!}{\input{img/limits-multiple-breaks}}
+    % MAT 131 Spring 2014 midterm 1
+    \rateditem{2} $a=-3,1$. For which $c$ is $\lim_{x\to c} f(x)=2$? Where is $f$ increasing or decreasing? Is it one-to-one?\par\nobreak\smallskip\nobreak\resizebox{.86\linewidth}{!}{\input{img/limits-levels}}
+    % MAT 125 Spring 1999
+    \rateditem{2} $a=-6,-4,0,2,6$. At which breaks is $f$ continuous from the right? Also find $\lim_{x\to4}(f(x/2)-f(-x)/2)$.\par\nobreak\smallskip\nobreak\resizebox{.90\linewidth}{!}{\input{img/limits-extremes}}
+    % MAT 125 Fall 2004
+    \rateditem{2} $a=1,2,3,4$. Find $\lim_{x\to2}\frac{f(x-1)}{f(x+1)}$.\par\nobreak\smallskip\nobreak\resizebox{.86\linewidth}{!}{\input{img/limits-point-values}}
+    % MAT 131 Fall 1999
+    \rateditem{2} $a=-2,-1,1,2,3$. Also find $\lim_{x\to -\infty}f(x)$ and $\lim_{x\to -1^-}\cos(f(x))$, assuming the left branch approaches the $x$-axis. Is $f(f(1))$ defined?\par\nobreak\smallskip\nobreak\resizebox{.86\linewidth}{!}{\input{img/limits-two-asymptotes}}
+    % MAT 131 Spring 2004 review
+    \rateditem{3} Use $a=0$ for both functions and $a=2$ for $g$. Find the following limits.\par\nobreak $\lim_{x\to1}(2f(x)-3g(x))$, $\lim_{x\to-1}f(g(x))$, $\lim_{x\to0}f(x)/g(x)$, $\lim_{x\to0}f(x)/(x+3)$, and $\lim_{x\to0}[f(x)]^2$.\par\nobreak\smallskip\nobreak\resizebox{.49\linewidth}{!}{\input{img/limits-combination-f}}\hfill\resizebox{.49\linewidth}{!}{\input{img/limits-combination-g}}
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Estimate a limit from a table.}
 \begin{enumerate}
     % Collection 2.1
     \rateditem{2} Let $f(x)=(2-\sqrt{4-x})/x$ on $(-\infty,0)\cup(0,4)$. Make a table for $x=\pm1,\ \pm0.1,\ \pm0.01,\ \pm0.001$. Estimate the limit at zero. Find the exact limit and justify it. Give a continuous function $g$ on $(-\infty,4)$ that agrees with $f$ on its domain.
+    % MAT 131 Fall 2022
+    \rateditem{2} Let $f(x)=(\sqrt{1+x}-1)/x$ on $(-1,0)\cup(0,\infty)$. Make a table for $x=\pm1,\pm0.1,\pm0.01,\pm0.001$, marking undefined values. Estimate and then prove the limit at $0$. Extend $f$ continuously to $(-1,\infty)$.
+    % MAT 131 Fall 2022
+    \rateditem{3} Evaluate $f(x)=(1+x)^{1/x}$ at $x=1,10,100,1000$. Estimate its limit as $x\to\infty$. If the limit exists, why must it be at least $1$?
     % Collection 2.4 and 2.44(e)
     \rateditem{4} Let $f(x)=x\ln(1+1/x)$ for $x>0$. Make a table for $x=1,10,100,1000$ and estimate the limit at infinity. Assuming the limit $L$ exists, prove $0\le L\le1$. Find the exact value of $L$ and evaluate $\lim_{x\to\infty}x\ln\bigl(x/(x+1)\bigr)$.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Sketch a graph from prescribed limits.}
 Draw one function satisfying all the conditions in each problem. Mark specified point values, open endpoints, and asymptotes.
 \begin{enumerate}
@@ -55,9 +84,27 @@ Draw one function satisfying all the conditions in each problem. Mark specified 
     \rateditem{2} $f(-2)=4$, $f(1)=1$, $\lim_{x\to1^-}f(x)=0$, and $\lim_{x\to1^+}f(x)=1$.
     At $-1$ the left-hand limit is $-\infty$ and the right-hand limit is $+\infty$.
     As $x\to-\infty$, $f(x)\to2$; as $x\to+\infty$, $f(x)\to-1$.
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $f$ is increasing on $\R$, with $\lim_{x\to2^-} f(x)=-1$, $\lim_{x\to2^+} f(x)=2$, $f(1)\ne2$, and $\lim_{x\to3}f(x)=4$.
+    % MAT 131 Spring 2006
+    \rateditem{2} $f$ is defined on $[-2,2]$ and is continuous except at $\pm1$. At $-1$ the left and right limits are $-1$ and $0$. At $1$ the limit is $1$ and the value is $2$.
+    % MAT 131 Practice midterms
+    \rateditem{2} $\lim_{x\to1^-} f(x)=1$, $\lim_{x\to1^+} f(x)=-\infty$, $\lim_{x\to3^-} f(x)=0$, and $\lim_{x\to3^+} f(x)$ does not exist. Let $f(1)=0$ and $f(3)=2$.
+    % MAT 125 Spring 2016 midterm 1
+    \rateditem{3} $f(2)=2$ but $\lim_{x\to2}f(x)$ exists and differs from $2$. Also, $\lim_{x\to1}f(x)=1$, $\lim_{x\to0^\pm}f(x)=\pm\infty$, $\lim_{x\to\infty}f(x)=0$, and $\lim_{x\to-\infty}f(x)=-\infty$. Include a horizontal tangent at $x=-1$.
+    % MAT 125 Spring 2009
+    \rateditem{3} $f(0)=0$, $f(1)=f(2)=3$, $f(3)=10$. At $3$, the left and right limits are $7$ and $-3$. At $-2$ they are $\infty$ and $-\infty$, and at $1$ they are $5$ and $\infty$. Also $\lim_{x\to\infty}f(x)=0$ and $\lim_{x\to-\infty}f(x)=-\infty$.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{3} $f$ is even, $f(0)=0$, $\lim_{x\to0^+}f(x)=1$, $\lim_{x\to1}f(x)=\infty$, and $\lim_{x\to-\infty}f(x)=-1$. It decreases on $(-1,0)$ and $(1,\infty)$.
+    % MAT 131 Practice exams
+    \rateditem{3} $f$ is even and continuous except at $-2$ and $2$. At $-2$, the left limit is $+\infty$ and the right limit is $-\infty$. The line $y=x+1$ is an asymptote as $x\to\infty$. Also $f(0)=1$ and $f(3)=4$.
+    % MAT 125 Spring 2009
+    \rateditem{3} $f(0)=0$, $f(1)=f(2)=3$, and $f(7)=11$. The left and right limits are $5$ and $+\infty$ at $1$, $-\infty$ and $+\infty$ at $2$, and $3$ and $-3$ at $7$. As $x\to-\infty$, $f(x)\to-\infty$. As $x\to\infty$, $f(x)\to0$.
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{4} The function $f$ is one-to-one from $(-3,7)$ onto $(-4,6)$, with $f^{-1}(4)=5$. Its only discontinuities occur at $3$ and $4$. It is continuous from the right at $3$ and from the left at $4$.
 \end{enumerate}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Sketch elementary functions and describe their limiting behavior.}
 Sketch the elementary functions, label their asymptotes, and justify the requested limits.
 \begin{multicols}{2}
@@ -68,21 +115,24 @@ Sketch the elementary functions, label their asymptotes, and justify the request
 \rateditem{0} Find the limits of $\ln x$ as $x\to\infty$, $x\to0^+$, and \mbox{$x\to0^-$}. Explain which approaches are possible in its domain.
 % existing C7
 \rateditem{1} $\displaystyle \lim_{x\to \infty}\arctan(x)$
-    \columnbreak
 % Collection 2.17
 \rateditem{2} Sketch $y=1/x$ and $y=1/x^2$. For each, find both one-sided limits and the two-sided limit at $0$, and both end limits. How do the graphs and limiting behavior of $1/x^n$ differ for odd and even positive integers $n$?
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{The \texorpdfstring{$\varepsilon$--$\delta$}{epsilon-delta} definition of a limit.}
 Use the $\varepsilon$--$\delta$ definition of a limit.
 \begin{multicols}{2}
 \begin{enumerate}
     \rateditem{1} Write the inputs satisfying $0<|x-2|<0.1$ and the outputs satisfying $|f(x)-3|<0.2$ in interval notation.
     \rateditem{1} For $f(x)=2x+1$, find the largest $\delta$ that guarantees $|f(x)-3|<0.1$ whenever $0<|x-1|<\delta$.
+    % MAT 125 Spring 2020
+    \rateditem{1} Find a $\delta$ that works at $a=0$ for $f(x)=x^2$, $L=0$, and $\varepsilon=1/4$. How large can $\delta$ be?
+    % MAT 125 Spring 2020
+    \rateditem{1} Find a $\delta$ that works at $a=0$ for $f(x)=2x$, $L=0$, and $\varepsilon=1$. How large can $\delta$ be?
     \rateditem{2} On the graph below, mark the band $|f(x)-3|<1$. Find the largest $\delta$ for which $0<|x-2|<\delta$ keeps the graph inside that band. Would changing $f(2)$ affect your answer?
-    \par\smallskip\input{img/limits-epsilon-delta}
-    \columnbreak
+    \par\nobreak\smallskip\nobreak\input{img/limits-epsilon-delta}
     \rateditem{2} Prove that $\lim_{x\to-1}(4-3x)=7$. Give a choice of $\delta$ for every $\varepsilon>0$.
     \rateditem{3} Prove that $\lim_{x\to0}x^2=0$. Does $\delta=\varepsilon$ work for every $\varepsilon>0$?
     \rateditem{3} Prove that $\lim_{x\to2}x^2=4$.
@@ -92,6 +142,7 @@ Use the $\varepsilon$--$\delta$ definition of a limit.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{True or false?}
 Mark each statement true or false. Justify each true statement and give a counterexample to each false one. For claims about a finite point $a$, assume the function is defined on a punctured interval about $a$.
 \begin{multicols}{2}
@@ -110,77 +161,223 @@ Mark each statement true or false. Justify each true statement and give a counte
     \rateditem{1} If $\lim_{x\to a}f(x)$ is finite, then $f(a)$ is defined.
     % Original worksheet A1
     \rateditem{1} If $\lim_{x\to a}f(x)$ does not exist, then $f(a)$ is undefined.
-    \columnbreak
     % Original worksheet A4
     \rateditem{1} If $\lim_{x\to a}f(x)$ is finite, then $f$ is continuous at $a$.
     % Collection 2.50(f)
     \rateditem{1} Whenever $\lim_{x\to\infty}f(x)$ has no finite value, $f(x)$ tends to either $+\infty$ or $-\infty$.
+    % MAT 131 Spring 2018 midterm 1
+    \rateditem{1} If $f$ and $g$ are both discontinuous at $a$, then $f+g$ is discontinuous at $a$.
+    % MAT 131 Spring 2017 midterm 1
+    \rateditem{1} If $f$ and $g$ are continuous on $[0,1]$, then so is $f/g$.
+    % MAT 131 Spring 2017 midterm 1
+    \rateditem{1} If $f$ and $g$ are discontinuous at $a$, then $fg$ is discontinuous at $a$.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{1} A function has at most two vertical asymptotes.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{1} If $f$ has a removable discontinuity at $a$, its two one-sided limits at $a$ are equal.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{1} If $x=a$ is a vertical asymptote of the graph of $f$, then $f(a)$ is undefined.
+    % MAT 131 Fall 2007
+    \rateditem{1} If $f$ is continuous everywhere, so is $f(x)/\sin x$.
+    % MAT 131 Fall 2007
+    \rateditem{1} A continuous function can have at most two horizontal asymptotes.
+    % MAT 131 Fall 2002
+    \rateditem{1} If $f(3)=g(3)=0$, then $\lim_{x\to3}f(x)/g(x)$ does not exist.
+    % MAT 131 Fall 2010
+    \rateditem{1} If $\lim_{x\to\infty}f(x)$ has no finite value, then $f(x)$ tends to $+\infty$ or $-\infty$ as $x\to\infty$.
+    % MAT 125 Fall 2013
+    \rateditem{1} The limit $\lim_{t\to2}(t^2-4)/(t-2)$ does not exist because $0/0$ is undefined.
     % Collection 2.50(c)
     \rateditem{2} An even function cannot have two different horizontal asymptotes.
     % Collection 2.26(c)
     \rateditem{2} If an odd function has horizontal asymptote $y=0$ as $x\to\infty$, then it also has horizontal asymptote $y=0$ as $x\to-\infty$.
     % Collection 2.23(c)
     \rateditem{2} An odd function with a horizontal asymptote always has two distinct horizontal asymptotes.
+    % MAT 131 Spring 2018 midterm 1
+    \rateditem{2} An even function defined on $\R$ cannot have two distinct horizontal asymptotes.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{2} The function $f(x)=|x|\cos x$ has a jump at zero.
+    % MAT 131 Fall 2007
+    \rateditem{2} If $f(x)\to\infty$ and $g(x)$ has a finite limit as $x\to a$, then $f(x)g(x)$ cannot have a finite limit.
     % Collection 2.24(c)
     \rateditem{3} An odd function with a finite right-hand limit at $0$ must have a two-sided limit there.
+    % MAT 131 Fall 2021 and 2022 practice
+    \rateditem{3} Every increasing function on an open interval has finite one-sided limits at every interior point.
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Find one-sided limits from piecewise formulas.}
 Sketch each function, marking open and closed endpoints. At each join or excluded input, give the function value and both one-sided limits. List all inputs with a two-sided limit, give the intervals of continuity, and classify each discontinuity.
 
-\begingroup
-\newcommand{\piecewisecell}[2]{%
-  \begin{minipage}[c]{.49\linewidth}
-    \begin{enumerate}[start=#1,nosep]
-      #2
-    \end{enumerate}
-  \end{minipage}}
-\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\begin{multicols}{2}
+\begin{enumerate}
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $f(x)=\begin{cases}x,&0\le x\le2,\\3-x,&2<x<5.\end{cases}$\par Give the domain and range.
 % Collection 2.35(a)
-\piecewisecell{1}{\rateditem{1} $f(x)=\begin{cases}-\sqrt{-x},&x\le0,\\ \sqrt{x},&x>0.\end{cases}$} &
-% Collection 2.60
-\piecewisecell{5}{\rateditem{2} $f(x)=\begin{cases}\sqrt{-x},&x<0,\\3-x,&0\le x<3,\\(x-3)^2,&x>3.\end{cases}$} \\ \noalign{\vskip 3pt}
+\rateditem{1} $f(x)=\begin{cases}-\sqrt{-x},&x\le0,\\ \sqrt{x},&x>0.\end{cases}$
 % Collection 2.11
-\piecewisecell{2}{\rateditem{1} $f(x)=\begin{cases}3+x,&x<-1,\\ x^2,&-1\le x<1,\\ 2-x,&x\ge1.\end{cases}$} &
-% Original worksheet F
-\piecewisecell{6}{\rateditem{2} $f(t)=\begin{cases}1+t,&t<0,\\ t^2+1,&0\le t<1,\\ 3,&t=1,\\ t+4,&t>1.\end{cases}$} \\ \noalign{\vskip 3pt}
+\rateditem{1} $f(x)=\begin{cases}3+x,&x<-1,\\ x^2,&-1\le x<1,\\ 2-x,&x\ge1.\end{cases}$
 % Collection 2.56
-\piecewisecell{3}{\rateditem{1} $f(x)=\begin{cases}-|x|,&x<0,\\x^2,&0\le x\le2,\\x-4,&x>2.\end{cases}$} &
-% Collection 2.73
-\piecewisecell{7}{\rateditem{2} $f(t)=\begin{cases}t+1,&t<0,\\ \dfrac{t}{t-1},&t\ge0,\ t\ne1.\end{cases}$} \\ \noalign{\vskip 3pt}
+\rateditem{1} $f(x)=\begin{cases}-|x|,&x<0,\\x^2,&0\le x\le2,\\x-4,&x>2.\end{cases}$
 % Collection 2.66
-\piecewisecell{4}{\rateditem{1} $f(x)=\begin{cases}x+1,&x<0,\\e^x,&x\ge0.\end{cases}$}
-\end{tabular*}\par
-\endgroup
+\rateditem{1} $f(x)=\begin{cases}x+1,&x<0,\\e^x,&x\ge0.\end{cases}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{1} $f(x)=\begin{cases}\cos x,&x\le0,\\x,&x>0.\end{cases}$
+% MAT 131 Fall 2016 midterm 1
+\rateditem{1} $f(x)=\begin{cases}x^2,&0\le x\le2,\\3,&2<x<5.\end{cases}$\par Give the domain and range.
+% MAT 125 Fall 2014 final
+\rateditem{1} $f(x)=\begin{cases}1-x,&x\le0,\\x/(x-1),&x>0.\end{cases}$
+% MAT 125 Spring 2009
+\rateditem{1} $f(x)=\begin{cases}(x^2-4x)/(x^2-16),&x\ne\pm4,\\21,&x=4.\end{cases}$
+% MAT 125 Spring 2007 midterm 1
+\rateditem{1} $g(x)=\begin{cases}(x-1)/(x+3),&x<1,\\x+3,&x\ge1.\end{cases}$
+% MAT 125 Spring 2008
+\rateditem{1} $f(x)=\begin{cases}x/(x+1),&x>0,\\1-x,&x\le0.\end{cases}$
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=\begin{cases}1/x,&x<1,\\x+1,&x\ge1.\end{cases}$
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=\begin{cases}x,&x\le0,\\1/(x^2-1),&x>0.\end{cases}$
+% MAT 125 Spring 1999
+\rateditem{1} $f(x)=\begin{cases}x^3,&x<0,\\\tan x,&0\le x<\pi/4,\\1,&x\ge\pi/4.\end{cases}$
+% MAT 125 Summer 2016
+\rateditem{1} $f(x)=\begin{cases}e^x,&x<0,\\\sqrt x,&x\ge 0.\end{cases}$
+% MAT 125 Spring 1999
+\rateditem{1} $f(x)=\begin{cases}x^{2/3},&x<0,\\\tan x,&0\le  x\le \pi/4.\end{cases}$
+% MAT 125 Spring 2006
+\rateditem{1} $f(x)=\begin{cases}\frac1{x-1},&x\ge 0,\\x+1,&x<0.\end{cases}$
+% MAT 125 Spring 2009
+\rateditem{1} $f(x)=\begin{cases}\frac{x^2-3x}{x^2-9},&x\ne3,\\21,&x=3.\end{cases}$
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=\begin{cases}x+1,&x\le -1,\\1/x,&x>-1.\end{cases}$
+% Collection 2.60
+\rateditem{2} $f(x)=\begin{cases}\sqrt{-x},&x<0,\\3-x,&0\le x<3,\\(x-3)^2,&x>3.\end{cases}$
+% Original worksheet F
+\rateditem{2} $f(t)=\begin{cases}1+t,&t<0,\\ t^2+1,&0\le t<1,\\ 3,&t=1,\\ t+4,&t>1.\end{cases}$
+% Collection 2.73
+\rateditem{2} $f(t)=\begin{cases}t+1,&t<0,\\ \dfrac{t}{t-1},&t\ge0,\ t\ne1.\end{cases}$
+% MAT 131 Fall 2018 midterm 1
+\rateditem{2} $f(x)=\begin{cases}x^2,&x<-2,\\2x+1,&-2\le x<0,\\1,&x=0,\\e^x,&x>0.\end{cases}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{2} $f(x)=\begin{cases}\frac1{x+10},&x<-10,\\x^2-25,&-10\le x<-5,\\\sqrt{x+5},&x\ge-5.\end{cases}$
+% MAT 125 Fall 2008
+\rateditem{2} $f(x)=\begin{cases}3x^2,&x<-1,\\3\tan(\pi x/4),&-1\le x\le1,\\3x^3,&x>1.\end{cases}$
+% MAT 125 Fall 2000
+\rateditem{2} $f(x)=\begin{cases}x,&x\le-1,\\1/x,&-1<x<1,\\x+1,&x\ge1.\end{cases}$
+% MAT 125 Fall 1998
+\rateditem{2} $f(x)=\begin{cases}x^2,&x\le 0,\\1-x,&0<x<1,\\1,&x=1,\\x^2-1,&1<x<3,\\0,&x>3.\end{cases}$
+% MAT 131 Fall 2010
+\rateditem{3} $f(x)=\begin{cases}\sqrt{x^2-2x}-x,&x\ge 2,\\\frac{|x|-2}{|x|-1},&x<2,\ |x|\ne1,\\3,&|x|=1.\end{cases}$ Also find both limits at infinity.
+\end{enumerate}
+\end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Choose a parameter for continuity.}
-Find every value of $c$ that makes $f$ continuous on $\R$. Give both one-sided limits and the function value at the join. Sketch the resulting function.
-{\setlength{\columnsep}{6pt}\begin{multicols}{3}
+Choose the parameter or parameters so that $f$ is continuous on its stated domain, or on $\R$ if none is given. Find both one-sided limits and the function value at each join. Sketch the resulting function.
+{\begin{multicols}{2}
 \begin{enumerate}
     % Original worksheet D2
     \rateditem{1} \mbox{$f(x)=\begin{cases}2x+c,&x<2,\\x^2+cx+1,&x\ge2.\end{cases}$}
     % Collection 2.16
     \rateditem{1} \mbox{$f(x)=\begin{cases}cx^2+2x,&x<2,\\x^3-cx,&x\ge2.\end{cases}$}
+    % MAT 125 Fall 2024 final
+    \rateditem{1} $f(x)=\begin{cases}5c-19x^3,&x<1,\\2x^2+3x+c,&x\ge1.\end{cases}$
+    % MAT 125 Fall 2024 homework
+    \rateditem{1} $f(x)=\begin{cases}4cx+13,&x<2,\\3cx^2-5x+7,&x\ge2.\end{cases}$
+    % MAT 125 Fall 2019 midterm 1
+    \rateditem{1} $f(x)=\begin{cases}cx^3-3,&x\le2,\\x^2-5x+2c,&x>2.\end{cases}$
+    % MAT 125 Summer 2018 midterm 1
+    \rateditem{1} $f(x)=\begin{cases}x^2+1,&x\le2,\\x^2-4x+c,&x>2.\end{cases}$
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{1} $f(x)=\begin{cases}x^{20}+4x,&x<-1,\\x+c,&x\ge -1.\end{cases}$
+    % MAT 125 Fall 2016 midterm 1
+    \rateditem{1} $f(x)=\begin{cases}x^3-1,&x\le2,\\x^2-5x+c,&x>2.\end{cases}$
+    % MAT 125 Spring 2018 midterm 1
+    \rateditem{1} $f(x)=\begin{cases}cx+2+\ln2,&x<1,\\2cx^2+x,&x\ge 1.\end{cases}$
+    % MAT 125 Midterm 1 practice
+    \rateditem{1} $f(x)=\begin{cases}x^2-4x+1,&x<3,\\x^2+cx+2,&x\ge 3.\end{cases}$
+    % MAT 125 Midterm 1 practice
+    \rateditem{1} $f(x)=\begin{cases}cx^2+6x-4,&x<2,\\3x^2+cx+1,&x\ge 2.\end{cases}$
+    % MAT 125 Spring 2015 midterm 1
+    \rateditem{1} $f(x)=\begin{cases}cx+5,&x<3,\\x^2-x,&x\ge 3.\end{cases}$
+    % MAT 131 Spring 2006
+    \rateditem{1} $f(x)=\begin{cases}x^2+c,&x<2,\\cx+1,&x\ge 2.\end{cases}$
+    % MAT 131 Fall 2002
+    \rateditem{1} $f(x)=\begin{cases}x+1,&x<1,\\c,&x=1,\\3x^2,&x>1.\end{cases}$
+    % MAT 131 Practice exams
+    \rateditem{1} $f(x)=\begin{cases}cx^2-1,&x<-1,\\x^3+1,&x\ge -1.\end{cases}$
+    % MAT 132 Summer 2009 prerequisite exam
+    \rateditem{1} $f(x)=\begin{cases}x+1,&x<1,\\3-cx^2,&x\ge 1.\end{cases}$
     % Original worksheet D1
     \rateditem{2} \mbox{$f(x)=\begin{cases}2x,&x\le c,\\x^2+1,&x>c.\end{cases}$}
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $f(x)=\begin{cases}x-5,&x<c,\\x^2-5,&x\ge c.\end{cases}$
+    % MAT 125 Spring 2016 midterm 1
+    \rateditem{2} $f(x)=\begin{cases}c \tan(\pi x/4),&0<x<1,\\5x^2+x,&x\ge1.\end{cases}$
+    % MAT 125 Practice problems
+    \rateditem{2} $f(x)=\begin{cases}\cos x+x \sin(1/x),&x\ne0,\\c,&x=0.\end{cases}$
+    % MAT 125 Sample final
+    \rateditem{2} $f(x)=\begin{cases}3cx^2+4x+1,&x<1,\\2x^2-3cx-1,&x\ge 1.\end{cases}$
+    % MAT 131 Spring 2004 final review
+    \rateditem{3} $f(x)=\begin{cases}2-x,&x<-3,\\x^2-c,&-3\le x<2,\\x+1,&x\ge2.\end{cases}$\par First check both joins for $c=-2$.
+    % MAT 125 Fall 2016 midterm 1
+    \rateditem{3} $f(x)=\begin{cases}x^3+ax^2+3bx-17,&x\le1,\\4ax^2-2bx-20,&1<x<2,\\ax^2+4bx+4,&x\ge2.\end{cases}$
+    % MAT 125 Midterm 1 practice
+    \rateditem{3} $f(x)=\begin{cases}ax^2+2bx-4,&x<1,\\x^2+4ax+b,&1\le x\le2,\\3bx^2-6ax+2,&x>2.\end{cases}$
+    % MAT 125 Midterm 1 practice
+    \rateditem{3} $f(x)=\begin{cases}3x^2-5ax+2b,&x<1,\\-x^2+2ax+b,&1\le x\le2,\\x^2-3ax+3b,&x>2.\end{cases}$
+    % MAT 125 Midterm 1 practice
+    \rateditem{3} $f(x)=\begin{cases}ax^3+3bx^2+5,&x<-1,\\x^2-2ax+6b,&-1\le x\le1,\\x^3+ax+2b,&x>1.\end{cases}$
+    % MAT 131 Spring 2018 midterm 1
+    \rateditem{4} $f(x)=\begin{cases}x+1,&x<0,\\\displaystyle \lim_{t\to x}\frac{t^2}{c \sin^2 t+t^3},&x\ge 0.\end{cases}$
+    % MAT 131 Spring 2017 midterm 1
+    \rateditem{4} $f(x)=\begin{cases}x^2+3,&x\le0,\\\displaystyle \lim_{t\to x}\frac{t}{c \sin t+t},&x>0.\end{cases}$
 \end{enumerate}
 \end{multicols}}
 
+\Needspace{11\baselineskip}
 \subsection{Find intervals of continuity and classify discontinuities.}
 Give the domain and intervals of continuity in interval notation. At each break or domain boundary, find the available one-sided limits and sketch the local behavior. Classify each discontinuity and show how to fill any hole.
 \begin{multicols}{2}
 \begin{enumerate}
     % Collection 2.14(a)
     \rateditem{1} $f(x)=\dfrac{x^2+2x-1}{5-3x}$
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{1} $f(x)=|x+3|$
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{1} $f(x)=\cos x$
+    % MAT 131 Fall 2013
+    \rateditem{1} $f(x)=\frac{2x^3-5}{x^2+x-6}$
+    % MAT 131 Fall 2013
+    \rateditem{1} $f(x)=\ln|x|$
+    % MAT 131 Summer 2008
+    \rateditem{1} $f(x)=e^{1/x}$
+    % MAT 131 Summer 2008
+    \rateditem{1} $f(x)=\ln(\sqrt{4-x})$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\frac{2x^2-6x}{\sqrt{x-2}}$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\frac{\sqrt{x-2}}{2x^2-6x}$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\frac{x^2-4x}{x \sqrt{x+2}}$
+    % MAT 131 Fall 2018
+    \rateditem{1} $f(x)=\frac{\log(x^2-4)}x$
     % Collection 2.14(b)
     \rateditem{2} $f(x)=\dfrac{\ln x+e^x}{x^2-1}$
     % Collection 2.37(b)
     \rateditem{2} \mbox{$f(x)=\dfrac{x+2}{x^3+x^2-2x}$}
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $f(x)=\ln(x^2-3x)$
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $f(x)=\frac{x^2+x+2}{x^2-9}$
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $f(x)=\lfloor x\rfloor$, the greatest integer at most $x$. Give both one-sided limits at each integer.
+    % MAT 125 Fall 2009
+    \rateditem{2} $f(x)=\frac{e^x}{4-e^{1/x}}$
+    % MAT 125 Spring 2015
+    \rateditem{2} $f(x)=\frac{e^x}{2-e^{1/x}}$
     % Collection 2.37(a)
     \rateditem{3} $f(x)=\dfrac{x}{\sqrt{x^2-x}}$
-    \columnbreak
     % Original worksheet G1
     \rateditem{3} $f(x)=\begin{cases}
         \dfrac{\sin(3x^2)}{x-1},&x\ge0,\ x\ne1,\\[2pt]
@@ -195,41 +392,116 @@ Give the domain and intervals of continuity in interval notation. At each break 
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Classify discontinuities in quotients with absolute values and radicals.}
 Write the maximal domain as a union of open intervals. Simplify and sketch each branch. List excluded inputs in increasing order. At each, find both one-sided limits, classify the discontinuity, and give a continuous extension if possible.
 \begin{multicols}{2}
 \begin{enumerate}
+    % MAT 125 Spring 2008
+    \rateditem{1} $f(x)=\frac{x+|x|}{2x^2}$
+    % MAT 131 Spring 2020 midterm 1
+    \rateditem{2} $f(x)=\dfrac{x^2+x}{|x+1|}$. Also give the range.
+    % MAT 131 Spring 2019 midterm 1
+    \rateditem{2} $f(x)=\dfrac{x^2-x-2}{|x-2|}$. Also give the range.
     % Collection 2.33
     \rateditem{2} $f(x)=\dfrac{|x(x+1)^2|}{x(x+1)^2}$
     % Collection 2.29 and 2.31: same original domain, same values
     \rateditem{2} $f(x)=\dfrac{x|x+1|}{x^2+x}$. Show that $\dfrac{x\sqrt{x^2+2x+1}}{x(x+1)}$ has the same domain and values.
+    % MAT 125 Practice problems
+    \rateditem{2} $f(x)=\frac{x^2-4}{|x-2|}$
     % Collection 2.27
     \rateditem{3} $f(x)=\dfrac{\sqrt{x^2(x+1)^2}}{x(x+1)}$
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Connect continuity, symmetry, and asymptotes.}
 Give the domain, intervals of continuity, and any even or odd symmetry. Give the one-sided limits at each discontinuity and classify it. Find the limits at unbounded ends and equations of all horizontal and vertical asymptotes. Sketch the graph.
-\begin{multicols}{2}
-\begin{enumerate}
+\begin{multicols}{3}
+\begin{enumerate}[series=continuitygraphs,itemsep=1pt]
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} $f(x)=\frac{9x^2+10}{x^2-10x+21}$
+    % MAT 125 Fall 2009
+    \rateditem{1} $f(x)=\frac{x^2-4x}{2(x^2-16)}$
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} $f(x)=\frac{x^2-2x-3}{x^2-5x+6}$
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} $f(x)=\frac1{e^x+1}$
+    % MAT 125 Spring 2015
+    \rateditem{1} $f(x)=\frac{x^2-2x}{5(x^2-4)}$
+    % MAT 125 Fall 2002
+    \rateditem{1} $f(x)=\frac{3x^2-3x+2}{x^2-1}$
+    % MAT 131 Spring 2020 midterm 1
+    \rateditem{2} $f(x)=\frac{2x^2+4x}{x^2-4}$
     % Collection 2.70
     \rateditem{2} $f(x)=|1+1/x|$
+    % MAT 125 Fall 2008
+    \rateditem{2} $f(x)=\frac{4-x^2}{(x+3)^2}$
+    % MAT 125 Spring 2008
+    \rateditem{2} $f(x)=\frac{x^2+5x}{x^2-x-2}$
+    % MAT 125 Spring 2008
+    \rateditem{2} $f(x)=\frac{e^x}{e^x-1}$
+    % MAT 131 Fall 2007
+    \rateditem{2} $f(x)=\frac{5x^3+2x}{x^3-x}$
+    % MAT 125 Fall 2002
+    \rateditem{2} $f(x)=\frac{2x^2+4x+2}{x(x-2)}$
+    % MAT 125 Fall 2002
+    \rateditem{2} $f(x)=\frac{x^3-3x+1}{x^3+x}$
+    % MAT 131 Fall 2002
+    \rateditem{2} $f(x)=\frac{3x^2+4x-1}{x^2+3x-4}$
+    % MAT 131 Fall 2000
+    \rateditem{2} $f(x)=\frac{x^2+2x+1}{(x^2-x-2)(x-3)}$
+    % MAT 125 Fall 2000
+    \rateditem{2} $f(x)=\frac{2x^2+4x+2}{x^2-2}$
+    % MAT 125 Fall 2000
+    \rateditem{2} $f(x)=\frac{x^2+1}{x^2-3x+2}$
+    % MAT 131 Practice exams
+    \rateditem{2} $f(x)=\frac{x^2+x}{x^2-4x+3}$
+    % MAT 131 Practice exams
+    \rateditem{2} $f(x)=\frac{x^3+3x^2+2x}{x^2-4x+3}$
+    % MAT 131 Practice midterms
+    \rateditem{2} $f(x)=\frac1{1+e^{1/x}}$
+    % MAT 131 Practice midterms
+    \rateditem{2} $f(x)=\frac{x^2-1}{x^2+2x-3}$
+    % MAT 125 Fall 1998
+    \rateditem{2} $f(x)=\frac{(3x)^2}{4x^2+4x-8}$
+    % MAT 125 Fall 2014 practice
+    \rateditem{2} $f(x)=\frac{\sin^2(2x)}{x^2}$
+\end{enumerate}
+\end{multicols}
+\noindent
+\begin{minipage}[t]{.26\linewidth}\raggedright
+\begin{enumerate}[resume=continuitygraphs]
     % Collection 2.51
     \rateditem{3} $f(x)=\dfrac{3x-5}{2-x}$. Also find the inverse and carry out the same analysis for it. Sketch both on the same axes, labeling the asymptotes and showing how each branch approaches them. How are the two graphs related?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.29\linewidth}\raggedright
+\begin{enumerate}[resume=continuitygraphs]
+    % MAT 131 Fall 2019 midterm 1
+    \rateditem{3} $f(x)=\dfrac{\sin x}{x-x^2}$
+    % MAT 131 Spring 2019 midterm 1
+    \rateditem{3} $f(x)=\dfrac{x^2-4}{x+3}$. Find the zeros and any slant asymptotes.
     % Collection 2.36
     \rateditem{3} $f(x)=\dfrac{1-\sqrt{1-4x^2}}{2x}$
     % Collection 2.48
     \rateditem{3} $f(x)=\dfrac{\sqrt{x^2+1}-\sqrt{x+1}}{x}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.40\linewidth}\raggedright
+\begin{enumerate}[resume=continuitygraphs]
+    % MAT 131 Spring 2010
+    \rateditem{3} $f(x)=\frac{2^x-x^2}{x^2-3x+2}$. Estimate the range and find $\lim_{x\to 3}f(x)$.
     % Collection 2.52
-    \rateditem{4} $f(x)=\begin{cases}
+    \rateditem{4} $\medmuskip=2mu\thickmuskip=3mu f(x)=\begin{cases}
       \sqrt{x^2-2x}-x,& x\ge2,\\
-      (|x|-2)/(|x|-1),& x<2,\ |x|\ne1,\\
+      \dfrac{|x|-2}{|x|-1},& x<2,\,|x|\ne1,\\
       3,& |x|=1.
     \end{cases}$\quad Examine $-1,0,1,2$ individually.
 \end{enumerate}
-\end{multicols}
+\end{minipage}\par
 
+\Needspace{7\baselineskip}
 \subsection{Reason about limits and continuity.}
 Justify each calculation and conclusion.
 {\linespread{0.92}\selectfont
@@ -237,74 +509,182 @@ Justify each calculation and conclusion.
 \begin{enumerate}[leftmargin=16pt,labelsep=6pt,itemsep=1pt]
     % Collection 2.10(a--c)
     \rateditem{0} As $x\to-3$, suppose $f(x)\to5$, $g(x)\to-4$, and $h(x)\to-1$. Find the limits of $2f(x)+3g(x)$, $[g(x)]^3$, and $\sqrt{3-h(x)}$.
+    % MAT 125 Spring 2020 midterm 1
+    \rateditem{0} As $x\to1$, $f(x)\to4$, $g(x)\to-1$, and $h(x)\to2$. Find the limits of $f(x)-h(x)^3+3$ and $(g(x)+1)/h(x)$.
+    % MAT 131 Fall 2018
+    \rateditem{0} As $x\to2$, $f(x)\to7$, $g(x)\to-1$, and $h(x)\to-5$. Find $\lim_{x\to2}f(x)h(x)$.
     % Collection 2.58(a)
     \rateditem{1} Suppose $f$ and $g$ are continuous, $f(1)=2$, and $\lim_{x\to1}(10f(x)-5g(x))=5$. Find $g(1)$.
     % Collection 2.24(h)
     \rateditem{1} Suppose $f$ is continuous everywhere and $\lim_{h\to0}h f(h)$ exists. Must $f(0)=0$? Explain.
+    % MAT 125 Fall 2006 practice 1
+    \rateditem{1} If $f,g$ are continuous, $f(1)=4$, and $\lim_{x\to1}(3f(x)-2g(x))=8$, find $g(1)$.
+    % MAT 131 Fall 2012 practice
+    \rateditem{1} If $\lim_{x\to0}f(x)/x^2=1$, find $\lim_{x\to0}f(x)$.
+    % MAT 131 Spring 2014
+    \rateditem{1} Suppose $f$ is even and $g$ is odd on $[-1,1]$. If $\lim_{x\to0^+}f(x)=5$ and $\lim_{x\to1^-}g(x)=5$, find $\lim_{x\to0^-}f(x)$ and $\lim_{x\to-1^+}g(x)$.
+    % MAT 125 Spring 2020
+    \rateditem{1} Let $f(x)=1/(1+x)$ and $g(x)=1/(x-3)$. Find both one-sided limits of $f(g(x))$ at $3$. Does the two-sided limit exist?
+    % MAT 125 Spring 2020
+    \rateditem{1} Let $f(x)=3x$ and $g(x)=1/(x-6)$. Find both one-sided limits of $g(f(x))$ at $2$. Does the two-sided limit exist?
+    % MAT 125 Fall 2004 homework
+    \rateditem{1} Suppose $\lim_{x\to3}f(x)=-3$, $\lim_{x\to3}g(x)=10$. Find the limit at $3$ of $2f(x)/(g(x)-f(x))$.
+    % MAT 125 Fall 2004
+    \rateditem{1} A continuous function $T$ takes values $5,7,3,-1,-4$ at $x=0,1,2,3,4$, respectively. Find the secant line from $x=2$ to $x=3$. Must $T$ have a zero between those inputs?
+    % MAT 131 Fall 2012
+    \rateditem{1} If $f$ and $g$ are continuous, $f(1)=2$, and $\lim_{x\to1}(10f(x)-5g(x))=5$, find $g(1)$.
     % Collection 2.13 (closure laws); 2.50(a), 2.25(j) (contrapositive),
     % 2.24(d) (contrapositive for a square); existing worksheet A3.
     \rateditem{2} For $f,g$ continuous at $a$, express the limits of their sum, difference, product, and quotient using $f(a),g(a)$. State when the quotient law applies. For arbitrary $f,g$ defined near $a$, what does discontinuity of $fg$ imply about the factors? Can $f^2$ be discontinuous at $a$ if $f$ is continuous there?
     % Collection 2.53(b)
     \rateditem{2} Suppose $\lim_{x\to0} f(x)/x^2=1$. What can you conclude about $\lim_{x\to0} f(x)$?
-    \columnbreak
     % Collection 2.23(j), 2.26(j) (equivalent).
     \rateditem{2} Suppose $f+g$ is continuous everywhere. If $f$ is continuous everywhere, must $g$ be continuous everywhere? If one summand is discontinuous at a point, what can you conclude about the other at that point?
     % Collection 2.24(j)
     \rateditem{2} Suppose $f$ and $g$ are nowhere zero on $\R$, and both $f$ and $g/f$ are continuous everywhere. Can $g$ be discontinuous at any point? Explain.
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $f$ has domain $[-3,4]$ and is continuous on $(-3,1)$ and $(1,4)$, with a discontinuity at $1$ and $f(2)=3$. Which limits must exist as $x$ approaches $2$ from either side, $4$ from the left, and $1$ from the right? Give the values that are determined.
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} As $x\to2$, $f(x)+g(x)\to4$ and $f(x)-g(x)\to-3$. Find the limits of $f$, $g$, $3f-g$ and $fg$.
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} For which values of $a$ does $\lim_{x\to1}(x^2-ax-1)/(x-1)$ exist? Evaluate the limit.
+    % MAT 131 Fall 2013 midterm 2
+    \rateditem{2} Can $f(x)=x \sqrt{1+1/x^2}$ be extended continuously to $0$? Explain.
+    % MAT 131 Spring 2006
+    \rateditem{2} If $f$ has asymptotes $x=3$ and $y=2$, what asymptotes do they give for $2f(2x)+1$?
+    % MAT 131 Fall 1999
+    \rateditem{2} Suppose $f$ is continuous on $[0,5]$, with $f(0)=-5$, $f(2)=10$, $f(3)=0.1$, $f(4)=0.01$, and $f(5)=0.001$. Which conclusions must hold, which are impossible, and which cannot be decided? The limit at $2$ is $10$, $f$ has a zero, the range is $[0,5]$, $0.1\le  f(2.5)\le 10$, and $f$ has an inverse.
+    % MAT 131 Fall 1999
+    \rateditem{2} Trains depart on the hour and take two hours to reach the city. Arriving exactly on the hour means missing that train. Let $T(x)$ be the hours from your arrival at the station $x$ hours after noon until you reach the city. Sketch $T$ for $0\le  x\le 3$. Find its one-sided limits at $1$ and $2$ and its limit at $1.5$.
+    % MAT 131 Practice midterms
+    \rateditem{2} For which $c$ is $\lim_{x\to -2}\frac{x^2+cx+c-3}{x^2+2x}$ finite? Find the limit.
+    % MAT 131 Fall 2012
+    \rateditem{2} State the limit law for a product. Give an example where $\lim_{x\to0} f(x)g(x)$ exists although neither factor has a limit.
     % Collection 2.53(a), 2.57 (shared product law), 2.50(b).
     \rateditem{3} State the product law for limits. Give two factors with no limits at $a$ whose product has a limit. Can you define their values at $a$ to make the product continuous there?
+    % MAT 125 Fall 2006 practice final
+    \rateditem{3} If $f$ is continuous on $\R$, express $\lim_{x\to\infty} f((1-1/x)^x)$ in terms of $f$.
+    % MAT 131 Fall 2002
+    \rateditem{3} A continuous function satisfies $f(0)=-4.3$ and $2x-5\le f(x)\le x^2-4$ for all $x$. Which limits at $0,1,2$ can you determine? Find an interval of length $2$ containing a zero.
     % Collection 2.23(d), 2.26(d), 2.25(d).
     \rateditem{4} Can $f$ be continuous on $\R\setminus\{a\}$ with a jump at $a$, yet $f^2$ have a removable discontinuity there? Can a choice of $f(a)$ make $f^2$ continuous while $f$ keeps its jump? Could this work for an infinite discontinuity?
 \end{enumerate}
 \end{multicols}}
 
 \setlist*[enumerate,1]{itemsep=1pt}
+\Needspace{7\baselineskip}
 \subsection{Interpret the Intermediate Value Theorem.}
 Decide whether each claim follows from the stated hypotheses. Prove it or sketch a counterexample.
 \begin{enumerate}
     % Collection 2.23(i), 2.24(i) (negation), 2.26(i) (contrapositive).
     \rateditem{1} If $f$ is continuous on $[a,b]$ and $L$ lies between $f(a)$ and $f(b)$, then some $c\in[a,b]$ satisfies $f(c)=L$. If such an $L$ is missing from the range, what can you conclude about continuity on $[a,b]$?
+    % MAT 125 Fall 2006 practice 1
+    \rateditem{1} $h$ is continuous on $[1,2]$, $h(1)=2$, and $h(2)=17$. Then $h(c)=12$ for some $c\in(1,2)$.
     % Collection 2.50(g)
     \rateditem{2} If $f$ is continuous on $[a,b]$ and $L$ lies outside the interval between $f(a)$ and $f(b)$, then no $c\in[a,b]$ \mbox{satisfies $f(c)=L$}.
     % Collection 2.25(i)
     \rateditem{2} For a continuous function on $[a,b]$, each value strictly between $f(a)$ and $f(b)$ is attained at most once.
+    % MAT 125 Fall 2014 final
+    \rateditem{2} Which of $f(x)=x/|x|$ and $g(x)=\cos^2 x-x^2$ satisfy the hypotheses of the Intermediate Value Theorem on each interval $[0,2]$, $[3,4]$, and $[-3,4]$? Which intervals contain a zero of each function?
+    % MAT 125 Spring 2009
+    \rateditem{2} If $f(x)=1/(x+1)+1/(x-3)+\sin(\pi x/2)$ on $(-1,3)$, then $f$ has a zero in this interval.
+    % MAT 125 Spring 2018 midterm 1
+    \rateditem{2} For $h(x)=3/x+3/(x-2)+\cos(\pi x)$, find $h(1)$ and the limits at both ends of $(0,2)$. Must $h$ have a zero in $(0,1)$ or in $(1,2)$?
+    % MAT 125 Fall 2002
+    \rateditem{2} Does $f(x)=(x^3+3x+2)/(x-1)$ have a zero in $[-2,0]$? In $[0,2]$?
+    % MAT 131 Fall 2002
+    \rateditem{2} If $f$ is continuous with $f(1)=3$ and $f(2)=5$, then $3\le f(1.5)\le5$.
+    % MAT 131 Spring 2004 review
+    \rateditem{3} The equation $x^4-x+3=0$ has a real root.
+    % MAT 131 Fall 2021 and 2022 practice
+    \rateditem{4} An increasing function on $(a,b)$ that takes every intermediate value on each closed subinterval must be continuous.
 \end{enumerate}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Locate roots of equations.}
 Prove that each equation has a solution in each interval listed for it. If no interval is given, find an interval of length $1$ containing a solution and justify your choice.
 \begin{multicols}{2}
 \begin{enumerate}
+    % MAT 125 Spring 2020 midterm 1
+    \rateditem{1} $x^3-5x^2+6x-1=0,\quad[1,2]$.
     % Original worksheet H2
     \rateditem{1} $x^2=e^x+4,\quad [-3,0]$.
     % Collection 2.50(d)
     \rateditem{1} $x^3+\cos x=0$.
     % Collection 2.64(a)
     \rateditem{1} $3x^4-x^3+8x+2=0$.
+    % MAT 125 Fall 2006 practice final
+    \rateditem{1} $x+e^x=0$.
+    % MAT 131 Spring 2016 midterms
+    \rateditem{1} $x^5+7x+1=0,\quad[-1,1]$.
+    % MAT 131 Fall 2021 and 2022 practice
+    \rateditem{1} $x^5-\cos(\pi x/2)=0,\quad[-1,1]$.
+    % MAT 131 Fall 2008 midterms
+    \rateditem{1} $e^x-e^{-x}=1$.
+    % MAT 131 Fall 2007
+    \rateditem{1} $x \tan x=1,\quad [0,\pi/2)$.
+    % MAT 131 Spring 2006
+    \rateditem{1} $x^4-17x+3=0$.
+    % MAT 131 Spring 2006
+    \rateditem{1} $x^3+3x=\sqrt{x^2+1},\quad(0,1)$.
+    % MAT 125 Fall 2002
+    \rateditem{1} $e^x=2-x,\quad[0,1]$.
+    % MAT 125 Fall 2000
+    \rateditem{1} $x^4+x-5=0,\quad[1,2]$.
+    % MAT 131 Practice exams
+    \rateditem{1} $x^3+3x^2+4x-5=0,\quad (0,1)$.
+    % MAT 125 Spring 1999
+    \rateditem{1} $x^5-3x+1=0,\quad(0,1)$.
+    % MAT 125 Spring 2006
+    \rateditem{1} $x^3-x-1=0$.
+    % MAT 125 Fall 2014 practice
+    \rateditem{1} $x^3=3x-1,\quad(0,1)$.
     % Collection 2.74
     \rateditem{2} $x^3-1/(x+1)=0$.
     % Collection 2.64(b)
     \rateditem{2} $\cos(3x)=1/3$.
 % Collection 2.58(b)
     \rateditem{2} $x=x^{13}+1$.
-    \columnbreak
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $\log_{10}(x)+x=3$.
+    % MAT 131 Spring 2004 midterm 1 review
+    \rateditem{2} $\sin(\tan x)=1/2$.
+    % MAT 131 Spring 2016 midterms
+    \rateditem{2} $\sin(x^2)=2/21,\quad[0,\sqrt{\pi/2}]$.
+    % MAT 125 Fall 2014 midterm 1
+    \rateditem{2} $2^x=3-2x$.
+    % MAT 125 Spring 2007 midterm 1
+    \rateditem{2} $1+\sin(\pi x^2/4)-3x=0,\quad[0,1]$.
+    % MAT 131 Fall 2000
+    \rateditem{2} $x^3/3-x^2-x+1=0,\quad[0,2],\ [3,6]$. Does the equation also have a negative solution?
+    % MAT 125 Fall 1998
+    \rateditem{2} $x^3+x=8,\quad(1,2)$. Narrow the interval to length $1/4$.
+    % MAT 125 Spring 2009
+    \rateditem{2} $\frac1{x-1}+\frac1{x-3}+\cos(\pi x)=0,\quad (1,3)$.
+    % MAT 131 Fall 2018
+    \rateditem{2} $\frac12(x+|x|)=3\sin|x|,\quad (2,3)$.
     % Original worksheet H1
     \rateditem{3} $\tan(\cos x)=1/(x^2+1),\quad [0,2]$.
     % Collection 2.3
     \rateditem{3} $x\cos x-1=0,\quad n=1,2,3,\ldots$\par
         $\bigl(2n\pi-\tfrac{\pi}{2},\,2n\pi\bigr),\quad
         \bigl(2n\pi,\,2n\pi+\tfrac{\pi}{2}\bigr)$.
+    % MAT 131 Spring 2004 final review
+    \rateditem{3} $\tfrac12 x^3-x^2-x+1=0$. Find three disjoint intervals of length at most $1$, each containing a root.
+    % MAT 131 Fall 2022
+    \rateditem{3} $\tan x=x,\quad\bigl((n-\tfrac12)\pi,(n+\tfrac12)\pi\bigr),\ n=0,1,2,\ldots$.
     % Original worksheet H3
     \rateditem{4} $\ln(x^2-1)=\csc x,\quad [6,8]$.
 \end{enumerate}
 \end{multicols}
 
 \setlength{\columnsep}{14pt}
-\setlist*[enumerate,1]{leftmargin=16pt,labelsep=6pt,itemsep=2pt,ref=\arabic*}
+\setlist*[enumerate,1]{leftmargin=16pt,labelsep=6pt,itemsep=1.55pt,ref=\arabic*}
 
+\Needspace{7\baselineskip}
 \subsection{Limits at finite inputs.}
 Evaluate each limit and justify your answer.
-\begin{multicols}{4}
+\begin{multicols}{3}
 \begin{enumerate}
 % Collection 2.7a
 \rateditem{0} $\displaystyle \lim_{x\to1}(3x^2+4x-9)$
@@ -332,19 +712,147 @@ Evaluate each limit and justify your answer.
 \rateditem{0} $\displaystyle \lim_{x\to\pi^-}\frac{\sin x}{1-\cos x}$
 % Collection 2.35e
 \rateditem{0} $\displaystyle \lim_{x\to1}\frac{\ln(5^x)}x$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to 5}\frac{x^2-3x-10}{x+5}$
+% MAT 131 Summer 2019 final
+\rateditem{0} $\displaystyle\lim_{\theta\to \pi/2}\frac{1-\sin\theta}{\csc\theta}$
+% MAT 125 Summer 2018 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to -2}\frac{x^2-3x-10}{x-2}$
+% MAT 125 Fall 2006 practice final
+\rateditem{0} $\displaystyle\lim_{x\to \pi/3}\tan(7x)\cos(4x)$
+% MAT 125 Spring 2005 midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to 0^+}\sqrt{x+4}$
+% MAT 125 Spring 2005 midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to 2}(x^3+x)$
+% MAT 125 Spring 2008 practice final
+\rateditem{0} $\displaystyle\lim_{x\to -1}(x^3+7x^2-1)$
+% MAT 131 Spring 2004 final review
+\rateditem{0} $\displaystyle\lim_{x\to 3}e^{x^3-3x^2}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{0} $\displaystyle\lim_{x\to \pi/4}e^{\cos x}$
+% MAT 131 Fall 2017 final
+\rateditem{0} $\displaystyle\lim_{x\to 1}\frac{\arctan x}{1+x}$
+% MAT 131 Fall 2016 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to 1}\left(1+\frac{\sin x}x\right)$
+% MAT 125 Spring 2016 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to 3}e^x \ln x$
+% MAT 125 Fall 2014 final
+\rateditem{0} $\displaystyle\lim_{x\to -1}\frac{x(x+1)}{2x}$
+% MAT 131 Summer 2014
+\rateditem{0} $\displaystyle\lim_{x\to 1}e^{x^3-x}$
+% MAT 125 Spring 1999
+\rateditem{0} $\displaystyle\lim_{x\to 0}\left(\ln(e^{2x})-\cos x\right)$
+% MAT 125 Spring 2002
+\rateditem{0} $\displaystyle\lim_{h\to 0}\sin(\pi/3+h)$
+% MAT 131 Spring 2014
+\rateditem{0} $\displaystyle\lim_{x\to 1}(1+x+x^3)\cos(\pi x)$
+% MAT 131 Fall 2013
+\rateditem{0} $\displaystyle\lim_{x\to 3}\frac{x^2-9}{x^2+2x-3}$
+% MAT 125 Spring 2018 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to \pi/4}x^2\tan x$
+% MAT 125 Midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to 5}(3x+12)$
+% MAT 125 Midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to 5}\frac{x^2-4x+1}{x^2+3}$
+% MAT 125 Midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to 0}\frac{3\cos x}5$
+% MAT 125 Midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to 0}\frac{3\sin x}5$
+% MAT 125 Spring 2015 midterm 1
+\rateditem{0} $\displaystyle\lim_{h\to -1}\frac{(x+h)^2-x^2}h$
+% MAT 125 Spring 2014 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to 7}\frac{4x^2-5x+1}{x^4+3x^2-x}$
+% MAT 125 Spring 2007 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to 2}xe^{x-2}$
+% MAT 131 Fall 2008 midterms
+\rateditem{0} $\displaystyle\lim_{x\to \pi/2}\frac{\sin x}x$
+% MAT 125 Spring 2008
+\rateditem{0} $\displaystyle\lim_{x\to -1}(x^2+2x+3)$
+% MAT 125 Spring 2005
+\rateditem{0} $\displaystyle\lim_{x\to \pi^-}\frac{\tan x}x$
+% MAT 131 Fall 2007
+\rateditem{0} $\displaystyle\lim_{x\to 1}\frac{x}{|x|}$
+% MAT 131 Spring 2006
+\rateditem{0} $\displaystyle\lim_{x\to -1}\frac{x^2+3x+2}{x^2+4x+5}$
+% MAT 131 Spring 2006
+\rateditem{0} $\displaystyle\lim_{x\to -1}\frac{x^2-5x+4}{x^2+1}$
+% MAT 125 Fall 2002
+\rateditem{0} $\displaystyle\lim_{t\to 1}\frac{t^2+1}{t+1}$
+% MAT 125 Fall 2002
+\rateditem{0} $\displaystyle\lim_{x\to \pi}\ln(\cos(2x))$
+% MAT 125 Fall 2002
+\rateditem{0} $\displaystyle\lim_{x\to 1}\cos(x^2-1)$
+% MAT 125 Fall 2002
+\rateditem{0} $\displaystyle\lim_{x\to \pi}2^{2\sin x}$
+% MAT 125 Fall 2002
+\rateditem{0} $\displaystyle\lim_{x\to \pi/4}\sqrt{\sin^2 x+1}$
+% MAT 131 Fall 2002
+\rateditem{0} $\displaystyle\lim_{x\to \pi/2}e^{\sin x}$
+% MAT 131 Fall 2002
+\rateditem{0} $\displaystyle\lim_{x\to 0}\frac{1+\sin x}{1-\sin x}$
+% MAT 125 Fall 2000
+\rateditem{0} $\displaystyle\lim_{t\to 2}\frac{t^2+1}{\sqrt{t+2}}$
+% MAT 125 Spring 2020
+\rateditem{0} $\displaystyle\lim_{x\to 0}(2\cos(2x))^2+5$
+% MAT 125 Spring 2020
+\rateditem{0} $\displaystyle\lim_{x\to 0}(1-x \tan x)$
+% MAT 125 Fall 2004 homework
+\rateditem{0} $\displaystyle\lim_{x\to 1}(x+4)^4(x^2-4)$
+% MAT 125 Fall 2004 homework
+\rateditem{0} $\displaystyle\lim_{x\to 3}\frac{x^2-5}{x^2-2}$
+% MAT 125 Fall 2004
+\rateditem{0} $\displaystyle\lim_{x\to 2}x \ln x$
+% MAT 125 Spring 2004 practice
+\rateditem{0} $\displaystyle\lim_{x\to -1^+}|x|$
+% MAT 125 Spring 2004 practice
+\rateditem{0} $\displaystyle\lim_{x\to -2^+}\sqrt{x+4}$
+% MAT 125 Spring 2004 practice
+\rateditem{0} $\displaystyle\lim_{x\to 2^-}(x^3+x)$
+% MAT 125 Spring 2006
+\rateditem{0} $\displaystyle\lim_{x\to 1}(x^2+x-1)$
+% MAT 125 Fall 2009
+\rateditem{0} $\displaystyle\lim_{h\to -3}\frac{(x+h)^2-x^2}h$
+% MAT 125 Fall 2014 practice
+\rateditem{0} $\displaystyle\lim_{x\to 1}\frac{x^2-6x-7}{x-7}$
+% MAT 125 Spring 2015
+\rateditem{0} $\displaystyle\lim_{x\to 0}\frac{\cos(3x)}{3x+6}$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{0} $\displaystyle\lim_{x\to -2}\frac{x^3+2x^2-1}{5-3x}$
+% MAT 125 Fall 2004
+\rateditem{0} $\displaystyle\lim_{h\to 0}\cos(\pi/3+h)$
 % Collection 2.71
 \rateditem{1} $\displaystyle \lim_{x\to1}e^{x^2-x-1}$\newline Between which consecutive integers does the answer lie?
+% MAT 131 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 1}e^{(\ln x)/x}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to \pi}\left(\sin x+e^{-\sqrt{(x-\pi)^2}}\right)$
+% MAT 131 Practice exams
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\frac{\cos x}{\ln x}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to \pi}\left(\sin x+e^{-\sqrt[7]{(x-\pi)^2}}\right)$
+% MAT 125 Spring 2006
+\rateditem{1} Find $\lim_{x\to1}e^{x^2-x-1}$. Between which consecutive integers does it lie?
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\ln(\cos x)}{\cos x}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^2-5x+4}{x^2+1}$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{One-sided limits, domain, and vertical asymptotes.}
-In 1--\ref{lim:first-both-sides-end} and \ref{lim:radical-both-sides-start}--\ref{lim:last-both-sides}, give both one-sided limits and the two-sided limit. Identify any vertical asymptote and explain any restriction on the domain. In the remaining problems, evaluate the indicated limit. Justify your answers.
+\setlist*[enumerate,1]{itemsep=2pt}
+Evaluate each indicated limit. For a two-sided limit, also give both one-sided limits. Identify any vertical asymptote and explain any restriction on the domain. Justify your answers.
 \begin{multicols}{3}
 \begin{enumerate}
 % Collection 2.19
 \rateditem{0} $\displaystyle\lim_{x\to3}\frac{2x}{x-3}$
 % Collection 2.49e
 \rateditem{0} $\displaystyle \lim_{x\to2}\frac{3x}{x-2}$
+% MAT 125 Fall 2024 homework
+\rateditem{0} $\displaystyle\lim_{x\to 7}\frac{12x+84}{x-7}$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac1{x^3}$
 % Collection 2.49f
 \rateditem{1} $\displaystyle \lim_{x\to2}\frac{3x}{|x-2|}$
 % Collection 2.65a
@@ -355,6 +863,10 @@ In 1--\ref{lim:first-both-sides-end} and \ref{lim:radical-both-sides-start}--\re
 \rateditem{1} $\displaystyle \lim_{x \rightarrow 1^+} \frac{x^2+x+1}{x^2-1}$
 % existing C4
 \rateditem{1} $\displaystyle \lim_{x\to 6}\frac{10}{x^2-36}$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{2}{x^3-8}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 7}\frac8{x^2-49}$
 % Collection 2.35i, Collection 2.35j
 \rateditem{1} $\displaystyle\lim_{x\to0}\frac{\cos x}{x}$
 % existing B3
@@ -365,7 +877,7 @@ In 1--\ref{lim:first-both-sides-end} and \ref{lim:radical-both-sides-start}--\re
 % Collection 2.35b
 \rateditem{1} $\displaystyle \lim_{x\to0}\frac{x+|x|}{x}$
 % existing C6, Collection 2.26a
-\rateditem{1} $\displaystyle \lim_{x\to\pi/2^+} \tan(x)$
+\rateditem{1} $\displaystyle \lim_{x\to(\pi/2)^+} \tan(x)$
 % Collection 2.63, expression 2
 \rateditem{1} $\displaystyle \lim_{x\to0^+}\frac{\tan x-1}{x}$
 % Collection 2.35x
@@ -373,13 +885,139 @@ In 1--\ref{lim:first-both-sides-end} and \ref{lim:radical-both-sides-start}--\re
 \rateditem{1}\label{lim:first-both-sides-end} $\displaystyle \lim_{x\to0}\frac{1}{|\sin x|}$
 % Collection 2.35y
 \rateditem{1}\label{lim:log-square-input} $\displaystyle \lim_{x\to0}\ln(x^2)$
+% MAT 131 Fall 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{y\to -1^+}\ln(y+1)$
 \rateditem{1} $\displaystyle \lim_{x\to0^+}(\ln x)^2$\newline Compare with \ref{lim:log-square-input}.
 % Collection 2.21
 \rateditem{1} $\displaystyle\lim_{x\to0^-} e^{1/x}$
 % Collection 2.30b
 \rateditem{1} $\displaystyle \lim_{x\to0}e^{-1/x^2}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac1{|x|}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\ln x$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x+2}{x-2}$
+% MAT 125 Spring 2005 midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{x}{|x|}$
+% MAT 125 Spring 2005 midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x+1}{x-1}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{1} $\displaystyle\lim_{x\to 7}\frac{x-7}{|x-7|}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{1} $\displaystyle\lim_{t\to 37}\frac{t}{t-37}$
+% MAT 131 Spring 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\cot x$
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $\displaystyle\lim_{t\to 0}\frac{3e^t-2}{3t}$
+% MAT 131 Fall 2017 final
+\rateditem{1} $\displaystyle\lim_{x\to 2^-}\frac{x+7}{x^2-4}$
+% MAT 125 Spring 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 4^+}\frac{x^2-9}{(x-3)(x-4)}$
+% MAT 131 Fall 1998 sample final
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^2+9}{x-3}$
+% MAT 131 Fall 1998 sample midterm
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{x^2-25}{x^2-5x}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\frac{\sin x}{x^2}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\frac{\cos x}{x^3}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 3^+}\frac{x^7-1}{x-3}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^7+1}{x^2-1}$
+% MAT 131 Spring 2016 final
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\frac{\tan x-3}{2x}$
+% MAT 131 Summer 2014
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\ln(\sin x)$
+% MAT 131 Summer 2014
+\rateditem{1} $\displaystyle\lim_{x\to 1^+}\frac{x^2-9}{x^2+2x-3}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^2-8x+19}{x-3}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 3^+}x^2\ln(x-3)$
+% MAT 131 Fall 2017 practice
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^2+1}{x^2-1}$
+% MAT 131 Spring 2014
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac2x$
+% MAT 131 Fall 2013
+\rateditem{1} $\displaystyle\lim_{v\to 4^+}\frac{4-v}{|4-v|}$
+% MAT 125 Spring 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 2^+}\frac{x^3-4x^2+1}{(x-5)(x-2)}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac5{x-2}$
+% MAT 125 Spring 2015 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 4^+}\frac{x^2-9}{x-4}$
+% MAT 125 Spring 2007 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{2+\sqrt x}{2-\sqrt x}$
+% MAT 125 Practice midterm 2
+\rateditem{1} $\displaystyle\lim_{x\to 1^-}\ln(x^2-4x+3)$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{|x|}{x^2}$
+% MAT 131 Summer 2008
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^2-x+6}{x^2-9}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to -2^+}\frac{x^2-3x+2}{x^2-4}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to 1^-}e^{1/(x-1)}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{t\to 3^+}\frac{t^2-2t-8}{t^2-t-6}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{t\to 3^+}\frac{t+5}{t^2-9}$
+% MAT 131 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to 2^+}\frac{x+1}{x^2-4}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 3^+}\ln(x^2-4x+3)$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^2-4x+12}{x-3}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x}{x-3}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle\lim_{x\to -2}\frac{x}{x+2}$
+% MAT 131 Practice exams
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{\cos x}{\ln x}$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{1} $\displaystyle\lim_{x\to 1}\ln|x^2-1|$
+% MAT 125 Spring 2020
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\left(\frac{x}{3|x|}-7x\right)$
+% MAT 125 Spring 2020
+\rateditem{1} $\displaystyle\lim_{x\to 0}\left(\frac{3|x|}x+7x\right)$
+% MAT 125 Spring 2020
+\rateditem{1} $\displaystyle\lim_{x\to 0}x\left(\frac{3|x|}x+7x\right)$
+% MAT 125 Summer 2016
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}\frac{\cos x}{x^2}$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle\lim_{x\to -9^+}\frac{x+8}{x+9}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x-4}{x-2}$
+% MAT 125 Spring 2004 practice
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^2+1}{x-1}$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x^2-2x-3}{x^2-5x+6}$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x}{(x-2)^2}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{3x^2-15x+19}{x-2}$
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{|x|^3}{x^3}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x}{(x-4)^2}$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x-2}{|x-2|}$
+% MAT 126 Gateway
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{1+\sin x}{\tan x}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to 1^+}e^{1/(x-1)}$
+% MAT 125 Fall 2004
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x}{(x-3)^2}$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0^+}\frac{\ln x}{x}$
+% MAT 131 Summer 2019 midterm
+\rateditem{2} $\displaystyle\lim_{x\to 0^+}\frac{\ln x}{\sqrt x}$
 % Collection 2.61b
 \rateditem{2} $\displaystyle \lim_{x\to\pi^-}\ln(\sin x)$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0^-}\cos(e^{1/x})$
 % Collection 2.49l, 2.49m, 2.59c
 \rateditem{2}\label{lim:exp-tan-first} $\displaystyle \lim_{x\to(\pi/2)^-}e^{-\tan x}$
 \rateditem{2} $\displaystyle \lim_{x\to(\pi/2)^+}e^{-\tan x}$
@@ -391,33 +1029,101 @@ In 1--\ref{lim:first-both-sides-end} and \ref{lim:radical-both-sides-start}--\re
 \rateditem{2}\label{lim:last-both-sides} $\displaystyle \lim_{x\to0^-}\left(3x+\sqrt{9x^2+6x}\right)$
 % Collection 2.35m
 \rateditem{2} $\displaystyle \lim_{x\to0}\frac{4^{1/x}}{2^{1/x}}$
+% MAT 131 Fall 2019 final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\ln|x|}{x}$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0^-}\arctan\!\left(\frac1{x^3}\right)$
+% MAT 131 Summer 2019 midterm
+\rateditem{2} A particle's mass at speed $v$ is $m(v)=m_0/\sqrt{1-v^2/c^2}$, where $m_0,c>0$. Find $\lim_{v\to c^-}m(v)$.
+% MAT 131 Spring 2018 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0^-}\frac{\tan x}{|\tan x|}$
+% MAT 131 Spring 2018 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin x}{|\tan x|}$
+% MAT 131 Spring 2017 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin x}{|\sin x|}$
+% MAT 125 Fall 2014 final
+\rateditem{2} $\displaystyle\lim_{s\to 0}\frac{\frac1{s+2}-\frac1s}{s}$
+% MAT 125 Spring 2009
+\rateditem{2} $\displaystyle\lim_{x\to 0}\tan(\pi/2-\sin x)$
+% MAT 125 Spring 2002
+\rateditem{2} $\displaystyle\lim_{x\to 2^-}\frac{\sqrt{x^2-4x+4}}{x^2+2x-8}$
+% MAT 131 Spring 2014
+\rateditem{2} $\displaystyle\lim_{x\to 2}\frac{x^2-4}{|x-2|}$
+% MAT 125 Spring 2018 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 5}\frac{x^2-25}{|x-5|}$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle\lim_{x\to 0}\left(\frac1{x^2-x}-\frac1{x^2+x}\right)$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle\lim_{x\to -1}\frac{|x^2-1|}{x+1}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle\lim_{x\to 1}\frac{|x^2-1|}{x-1}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle\lim_{x\to 1}\frac{|x^2-1|}{x+1}$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{x+\cos x}x$
+% MAT 131 Fall 2018
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{|\sin x|}x$
+% MAT 125 Practice problems
+\rateditem{2} $\displaystyle\lim_{x\to 0}\left(\frac1x-\frac1{x^2+2}\right)$
+% MAT 125 Fall 2014 practice
+\rateditem{2} $\displaystyle\lim_{x\to -1^+}\arctan\left(\frac{1-x}{1+x}\right)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle\lim_{x\to 7}\frac{x^2-7}{\sin(x-7)}$
+% MAT 131 Fall 2018
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\cos x}{\cot x}$
+% MAT 131 Fall 2018
+\rateditem{2} $\displaystyle\lim_{x\to \pi/2}\frac{\sin x}{\tan x}$
 \end{enumerate}
 \end{multicols}
 
-\newpage
-\setlist*[enumerate,1]{itemsep=4pt}
+\setlist*[enumerate,1]{itemsep=3pt}
+\Needspace{7\baselineskip}
 \subsection{Indeterminate forms at finite inputs.}
 Evaluate each limit. Show your work and give exact answers.
 \begin{multicols}{3}
 \begin{enumerate}
 % Collection 2.63, expression 3
 \rateditem{0} $\displaystyle \lim_{x\to0}\frac{x}{\sin x}$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sin(5x)}{x}$
 % existing C15
 \rateditem{1} $\displaystyle \lim_{x\to 5}\frac{6\sin(x-5)}{x-5}$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0}\left(\frac{\sin x}{x}+4\right)$
+% MAT 125 Spring 2018 final
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sin(3x)}{8x}$
 % Collection 2.30a
 \rateditem{1} $\displaystyle \lim_{x\to0}\frac{x^2-x}{x^2+x}$
 % Collection 2.49a
 \rateditem{1} $\displaystyle \lim_{x\to2}\frac{x^2-3x+2}{x-2}$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^2+x-2}{x-1}$
 % Collection 2.7b
 \rateditem{1} $\displaystyle \lim_{x\to5}\frac{x^2-6x+5}{x-5}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 5}\frac{x^2-3x-10}{x-5}$
+% MAT 131 Summer 2019 midterm
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^2-1}{x-1}$
+% MAT 125 Summer 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to -2}\frac{x^2-3x-10}{x+2}$
+% MAT 131 Fall 2018 final
+\rateditem{1} $\displaystyle\lim_{t\to -4}\frac{t^2-16}{t+4}$
 % Collection 2.34a
 \rateditem{1} $\displaystyle \lim_{x\to2}\frac{x^2-4}{x^2-2x}$
 % Collection 2.32a
 \rateditem{1} $\displaystyle \lim_{x\to1}\frac{x^2-x}{x^2-1}$
+% MAT 127 Spring 2018 early exam
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{3x-3}{x^2+x-2}$
+% MAT 125 Summer 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 8}\frac{7x-56}{x^2-64}$
 % Collection 2.49b
 \rateditem{1} $\displaystyle \lim_{x\to2}\frac{x^2-3x+2}{x^2-4}$
 % Collection 2.35p
 \rateditem{1} $\displaystyle \lim_{x\to2}\frac{x^2-5x+6}{x^2-4}$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle\lim_{x\to 8}\frac{x^2-2x-48}{x^2-9x+8}$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x^2+x-20}{x^2-6x+8}$
 % Collection 2.35q
 \rateditem{1} $\displaystyle \lim_{x\to3}\frac{x^2-6x+9}{2x-6}$
 % Collection 2.46a
@@ -438,10 +1144,164 @@ Evaluate each limit. Show your work and give exact answers.
 \rateditem{1} $\displaystyle \lim_{x\to\pi/4}\frac{\cos^2x-\sin^2x}{\cos(2x)}$
 % Collection 2.65g
 \rateditem{1} $\displaystyle \lim_{x\to7}\frac{x-7}{\sqrt{x}-\sqrt{7}}$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x-4}{2-\sqrt{x}}$
+% MAT 131 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x-\sqrt x}{\sqrt x-1}$
 % Collection 2.7c
 \rateditem{1} $\displaystyle \lim_{t\to0}\frac{\sqrt{t^2+9}-3}{t^2}$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x^2-16}{x^2-7x+12}$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle\lim_{x\to 10}\frac{3-\sqrt{x-1}}{x-10}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^3-x^2}{x^2-1}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{1} $\displaystyle\lim_{t\to 0}\frac{(t+4)^{1/2}-2}t$
+% MAT 125 Fall 2016 final
+\rateditem{1} $\displaystyle\lim_{x\to 6}\frac{x^2-8x+12}{x-6}$
+% MAT 125 Fall 2016 final
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{5\sin(2x)}{x}$
+% MAT 125 Fall 2016 final
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sqrt{1+x}-1}{x}$
+% MAT 125 Fall 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 7}\frac{9x-63}{x^2-49}$
+% MAT 125 Summer 2016 midterm
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{(1+h)^2-1}h$
+% MAT 131 Spring 2017 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sin^3 x+\sin x}{x}$
+% MAT 131 Fall 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x-4}{\sqrt x-2}$
+% MAT 125 Spring 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x^2-16}{5x^2-20x}$
+% MAT 125 Spring 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{(x+h)^2-x^2}h$
+% MAT 125 Spring 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{(x-2)^2}{|x-2|}$
+% MAT 125 Spring 2016 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{\sqrt x-1}{x-1}$
+% MAT 131 Fall 1998 sample final
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x-3}{x^2-9}$
+% MAT 131 Fall 1998 sample midterm
+\rateditem{1} $\displaystyle\lim_{x\to 5}\frac{x^2-25}{x^2-5x}$
+% MAT 131 Spring 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x^2-2x}{x^2-x-2}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\tan x}x$
+% MAT 131 Summer 2014
+\rateditem{1} $\displaystyle\lim_{x\to -3}\frac{x^2-9}{x^2+2x-3}$
+% MAT 125 Fall 2014 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to -1}\frac{x^2-5x-6}{x^2-2x-3}$
+% MAT 125 Fall 2014 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{|x|^2}{x}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^2-8x+15}{x-3}$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x^2+x-6}{x^2-4}$
+% MAT 131 Fall 2013
+\rateditem{1} $\displaystyle\lim_{x\to -4}\frac{\sqrt{x^2+9}-5}{x+4}$
+% MAT 125 Spring 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x^2-4}{6x^2-12x}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 5}\frac{x^2-4x-5}{3x-15}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{2x^2-3x-20}{3x^2-11x-4}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^3-27}{x^2-9}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{3\sin x}{5x}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{(4+x)^3-64}x$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{x+x^2}{x-x^2}$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x-1}{x^2-3x+2}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{x\to -3}\frac{x^2+2x-3}{x+3}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{s\to 0}\frac{(3+s)^{-1}-3^{-1}}s$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{t\to 0}\frac{\sqrt{3-t}-\sqrt3}t$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{x^2-x}{2x}$
+% MAT 131 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to -1}\frac{x^2+9x+8}{x^2-1}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{t\to 2}\frac{\sqrt t-\sqrt2}{t-2}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{t\to -2}\frac{t^2-2t-8}{t^2-t-6}$
+% MAT 131 Fall 2002
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{\sqrt{1+h^2}-1}h$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle\lim_{x\to 2}\left|\frac{x^2-2x}{x^2-4}\right|$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle\lim_{x\to -2}\left|\frac{x^2-2x}{x^2-4}\right|$
+% MAT 131 Fall 2000
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^3-1}{x-1}$
+% MAT 125 Fall 2000
+\rateditem{1} $\displaystyle\lim_{t\to 3}\frac{t^2-5t+6}{t^2-9}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{(2-x)^2-4}x$
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{\sqrt{7+h}-\sqrt7}h$
+% MAT 131 Fall 2007 and Fall 2008 review
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{x+\sin x}x$
+% MAT 131 Fall 2007 and Fall 2008 review
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sin x}{\sin(2x)}$
+% MAT 131 Practice midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sin(2x)}{\sin(3x)}$
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle\lim_{t\to 0}\frac{3200t}{\sqrt{3200t+25}-5}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x^2-2x}{x^2-3x+2}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{\sqrt{4+h}-2}h$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle\lim_{x\to 7}\frac{\sqrt{x+2}-3}{x-7}$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{(10+x)^{-1}-10^{-1}}x$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x-1}{x^3-1}$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\tan(2x)}x$
+% MAT 125 Fall 2004
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{(x-3)^2-9}x$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to 3}\frac{x^2-2x-3}{x^2-5x+6}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{3x^2-15x+18}{x-2}$
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle\lim_{t\to 0}\frac{\sqrt{2-t}-\sqrt2}t$
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle\lim_{x\to 7}\frac{x^2-6x-7}{x-7}$
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sqrt{x+a}-\sqrt a}x,\quad a>0$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle\lim_{x\to 6}\frac{3x^2-12x-36}{x^2-x-30}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle\lim_{x\to 2}\frac{x^2-4}{5(x-2)}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle\lim_{x\to 4}\frac{x^2-16}{5(x-4)}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle\lim_{x\to \pi}\frac{\tan x}{\sin(\pi x)}$
+% MAT 131 Fall 2018
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{\sqrt{49+h}-7}h$
+% MAT 131 Fall 2018
+\rateditem{1} $\displaystyle\lim_{t\to 2}\frac{5t^2-10t}{t-2}$
+% MAT 131 Fall 2018
+\rateditem{1} $\displaystyle\lim_{h\to 0}\frac{(h+2)^2-4}h$
+% MAT 131 Fall 2018
+\rateditem{1} $\displaystyle\lim_{x\to -3}\frac{x^2+x-6}{x+3}$
+% MAT 125 Fall 2013
+\rateditem{1} $\displaystyle\lim_{t\to 16}\frac{\sqrt t-4}{t-16}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to 1}\frac{x^2-5x+4}{x^2-1}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{t\to 0}\frac{\sqrt{t+3}-\sqrt3}t$
 % Collection 2.67c
 \rateditem{2} $\displaystyle \lim_{h\to0}\frac{\sqrt{3+h}-\sqrt{3-h}}h$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{2} $\displaystyle\lim_{h\to 0}\frac{4\sqrt{4+h}-8}h$
 % Collection 2.35d
 \rateditem{2} $\displaystyle \lim_{x\to2}\frac{x^3-2x^2-4x+8}{x^2-4}$
 % Collection 2.12
@@ -458,21 +1318,110 @@ Evaluate each limit. Show your work and give exact answers.
 \rateditem{2} $\displaystyle \lim_{x\to(\pi/2)^-}\frac{1+\tan x}{1-\tan x}$
 % Collection 2.46b
 \rateditem{2} $\displaystyle \lim_{x\to0}\frac{\tan(2x)}{\sin(3x)}$
+% MAT 131 Summer 2019 midterm
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin(3x)\sin(5x)}{x^2}$
 % existing C16
 \rateditem{2} $\displaystyle \lim_{x\to 0}\frac{\sin(x^2)}{x}$
 % existing C13
 \rateditem{2} $\displaystyle \lim_{x\to 0}\frac{(\cos^2(x) - 1)(x+3)}{x}$
 % Collection 2.44a
 \rateditem{2} $\displaystyle \lim_{x\to0^+}\frac{1-\cos x}{\sin^2x}$
+% MAT 131 Fall 2018 final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\cos(2x)-1}{x^2}$
+% MAT 125 Spring 2008 practice final
+\rateditem{2} $\displaystyle\lim_{x\to \pi/2}\frac{\cos x}{2x-\pi}$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{2} $\displaystyle\lim_{x\to 3}\left(\frac1{x-3}-\frac6{x^2-9}\right)$
+% MAT 131 Spring 2004 midterm 1 review
+\rateditem{2} $\displaystyle\lim_{x\to 1/2}\frac{\sqrt{x}-\sqrt{1-x}}{2x-1}$
+% MAT 131 Spring 2018 final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin^3 x-\sin x}{x^2-x}$
+% MAT 131 Spring 2018 final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin x \tan(2x)}{\tan(3x)\sin(6x)}$
+% MAT 131 Spring 2018 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin^3 x+\tan^2 x}{x^2}$
+% MAT 125 Fall 2016 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{4\sin(7x)}{3\sin(2x)}$
+% MAT 131 Spring 2017 final
+\rateditem{2} $\displaystyle\lim_{x\to 1}\frac{2^x-2}{4^x-4}$
+% MAT 131 Spring 2017 final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\tan(3x)}{\sin(4x)}$
+% MAT 131 Spring 2016 final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\cos x-1}{x^2}$
+% MAT 131 Summer 2014
+\rateditem{2} $\displaystyle\lim_{x\to 0}\left(\frac1x-\frac1{x^2+x}\right)$
+% MAT 131 Spring 2014
+\rateditem{2} $\displaystyle\lim_{x\to 2}\frac{x^2-4}{|x|-2}$
+% MAT 125 Midterm 1 practice
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{2\tan(3x)}{7\sin(9x)}$
+% MAT 125 Spring 2015 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\tan(\pi x)}{\sin(\pi x)}$
+% MAT 131 Spring 2009
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{e^x-\cos x}{\sin x}$
+% MAT 125 Spring 2008
+\rateditem{2} $\displaystyle\lim_{x\to 3}\ln\!\left(\frac{x^2-5x+6}{x-3}\right)$
+% MAT 125 Spring 2008
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{e^{2x}-1}x$
+% MAT 125 Spring 2008
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\ln(1+x)}{2x}$
+% MAT 125 Spring 2007
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{xe^{3x}}{2x+\sin x}$
+% MAT 125 Spring 2005
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{e^x-1}{\sin x}$
+% MAT 125 Spring 2005
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{x^2}{1-\cos x}$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle\lim_{x\to 3}\frac{\sqrt{x^2+16}-x-2}{x^2+x-12}$
+% MAT 125 Fall 2002
+\rateditem{2} $\displaystyle\lim_{x\to 1}\frac{\ln x}{x^2-1}$
+% MAT 131 Fall 2003
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{x \sin x}{\cos x-1}$
+% MAT 125 Spring 2002
+\rateditem{2} $\displaystyle\lim_{x\to 1}\cos\!\left(\frac{x^2-2x+1}{x^2-1}\right)$
+% MAT 125 Spring 2002
+\rateditem{2} $\displaystyle\lim_{x\to 0}\ln\!\left(\frac{x^3-2x}{x^3+2x}\right)$
+% MAT 131 Fall 2007 and Fall 2008 review
+\rateditem{2} $\displaystyle\lim_{x\to \pi/2}\frac{\cos x}{\sin(2x)}$
+% MAT 131 Practice midterms
+\rateditem{2} $\displaystyle\lim_{x\to 1}\frac{x^3-x^{-3}}{x^2-x^{-2}}$
+% MAT 125 Fall 2004 homework
+\rateditem{2} $\displaystyle\lim_{x\to 0}\left(\frac1x-\frac8{x^2+8x}\right)$
+% MAT 125 Fall 2004 homework
+\rateditem{2} $\displaystyle\lim_{x\to 4}\frac{x^3-64}{4(\sqrt x-2)}$
+% MAT 125 Fall 2009
+\rateditem{2} $\displaystyle\lim_{x\to 3}\frac{x^2-9}{\sin(x-3)}$
+% MAT 125 Fall 2009
+\rateditem{2} $\displaystyle\lim_{x\to 1^+}\frac{\cos(\pi x/2)}{\ln x}$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{3\sin(4x)}{2\tan(5x)}$
+% MAT 125 Sample final
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\tan(3x)}{2x}$
+% MAT 131 Fall 2018
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{\sin(\sin x)}x$
+% MAT 131 Fall 2016
+\rateditem{2} $\displaystyle\lim_{x\to \pi}\frac{\sin x}{\sin(2x)}$
+% MAT 131 Summer 2008
+\rateditem{2} $\displaystyle\lim_{x\to 0}\frac{1-\cos x}{x^2}$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{2} $\displaystyle\lim_{x\to 1}\arcsin\left(\frac{1-\sqrt x}{1-x}\right)$
 % Collection 2.45a
 \rateditem{3} $\displaystyle \lim_{x\to0}\frac{\arcsin x}{x}$
+% MAT 131 Spring 2019 midterm 2
+\rateditem{3} $\displaystyle\lim_{x\to 0}\frac{\arcsin(2x)}{\arctan(3x)}$
 % Collection 2.44d
 \rateditem{3} $\displaystyle \lim_{x\to\pi/2}(\tan x-\sec x)$
 % Collection 2.22b
 \rateditem{3} $\displaystyle \lim_{x\to1}\frac{\ln x}{x-1}$
+% MAT 125 Fall 2006 practice final
+\rateditem{3} $\displaystyle\lim_{x\to 1}\frac{x^\pi-1}{x^e-1}$
+% MAT 125 Fall 2015
+\rateditem{3} $\displaystyle\lim_{x\to 0}\frac{1-\cos(x^2)}{x^2\sin(x^2)}$
+% MAT 125 Spring 2005
+\rateditem{3} $\displaystyle \lim_{x\to1}\frac{x^a-1}{x^b-1}$, $a,b>0$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Limits at infinity and end behavior.}
 Evaluate each limit and justify your answer. Give the equation of any horizontal asymptote at the indicated end.
 {\setlength{\columnsep}{10pt}\begin{multicols}{3}
@@ -491,6 +1440,56 @@ Evaluate each limit and justify your answer. Give the equation of any horizontal
 \rateditem{0} $\displaystyle \lim_{x\to \infty}\frac{10000x^3-x^2}{8x^4+2x+1}$
 % Collection 2.49g
 \rateditem{0} $\displaystyle \lim_{x\to\infty}\frac{3x^4-5x^2+2}{2x^4-x^3+7}$
+% MAT 125 Fall 2024 final
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{5x^3-4x^2+1}{6x^4-3x^2+2}$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{2x^3+3x-2}{3x^3-1}$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{2x^2+3x-2}{3x^3-1}$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to -\infty}\frac1{x^3}$
+% MAT 131 Summer 2019 midterm
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{4x^2-5x}{2x^2+1}$
+% MAT 125 Summer 2018 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{-2x^3+7x^2-10x+2}{5x^3+2x^2+10}$
+% MAT 125 Spring 2018 final
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{6x^8-17x^5+12}{2x^8-22x^3-6}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^2+x}{x^2+x+1}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^2}{x^3+2}$
+% MAT 125 Spring 2008 practice final
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^3+1001x+77}{x^3-x^2+99}$
+% MAT 131 Spring 2004 final review
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{3x^2-x+2}{2x^2+5x+4}$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x+3}{x-2}$
+% MAT 131 Fall 1998 sample midterm
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^2-25}{x^2-5x}$
+% MAT 125 Fall 2008
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\cos(1/x)$
+% MAT 125 Fall 2008
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^3+2x+1}{2x^4-2x+1}$
+% MAT 125 Midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{4x^2-8x+1}{9x^2+3x+5}$
+% MAT 125 Midterm 1 practice
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^2-11x+2}{8x^3+9x-7}$
+% MAT 125 Spring 2007 midterm 1
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{3x^2-22x+7}{x^2-49}$
+% MAT 125 Spring 2008
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^2+1}{x^2-1}$
+% MAT 125 Fall 2004 homework
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^3+3x}{10x^3+5x^2+3}$
+% MAT 125 Fall 2004 homework
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x^3+3x}{7x^3+7x^4+3}$
+% MAT 125 Fall 2004 homework
+\rateditem{0} $\displaystyle\lim_{x\to -\infty}(x^4-3x^6)$
+% MAT 125 Spring 1999
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{x-8x^3}{4+x^3}$
+% MAT 125 Fall 2009
+\rateditem{0} $\displaystyle\lim_{x\to \infty}6\cos(\pi/x)$
+% MAT 125 Fall 2004
+\rateditem{0} $\displaystyle\lim_{x\to \infty}\frac{6x^5-7x^2+2}{5+x^3+2x^5}$
 % existing C10
 \rateditem{1} $\displaystyle \lim_{x\to \infty}\frac{4x^4+3x^3}{7x^4+x}$
 % Collection 2.65d
@@ -501,12 +1500,106 @@ Evaluate each limit and justify your answer. Give the equation of any horizontal
 \rateditem{1} $\displaystyle \lim_{x\to+\infty}\frac{2x^4+x^2-3x+1}{5x^3-3x+1}$
 % existing C8
 \rateditem{1} $\displaystyle \lim_{x\to \infty}\frac{x^3+3x^2+4}{1-x^2}$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{x^3+2x^2+3}{-x^3-2x}$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{4x^3+x^2-5}{2x^3-7x+3}$
+% MAT 131 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{2x^5-x^3+1}{-x^5+x}$
 % Collection 2.49h
 \rateditem{1} $\displaystyle \lim_{x\to-\infty}\frac{3x^4-5x^2+2}{2x^3-x^2+7}$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\arctan(\ln x)$
 % Collection 2.45b
 \rateditem{1} $\displaystyle \lim_{x\to\infty}x^2e^{1/x^2}$
 % Collection 2.46c
 \rateditem{1} $\displaystyle \lim_{x\to\infty}\left(x-\frac{x^3}{x^2+1}\right)$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{2x^3+3x-2}{3x^2-1}$
+% MAT 125 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{9x^4+11x^2+2x+5}{4x^3-8x-2}$
+% MAT 131 Fall 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{h\to \infty}\frac{45h^2+7h+3}{5h^3-18h+12}$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{x^5+4x}{-x^6+15x^2+41}$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^7+4x+12}{-x^2-15x^3+31x}$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}e^{x^3}$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle\lim_{x\to \infty}e^{x^3}$
+% MAT 125 Fall 2017 final
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{3x^2+4x}{1-8x^2}$
+% MAT 131 Fall 2017 final
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{(2x+1)(1-x^2)}{x^4-x}$
+% MAT 131 Spring 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{1-1/x}{1-2/x^2}$
+% MAT 131 Spring 2016 final
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{x^3-2x+1}{4x^2+10x-9}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{7x^5+21}{3x^4+31x}$
+% MAT 125 Spring 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{20x^5-1}{5x^5-27x^3+10}$
+% MAT 125 Midterm 1 practice
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^4-2x+9}{6x^2+8x-5}$
+% MAT 125 Spring 2014 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{e^{-x}+5}{e^{-2x}+4}$
+% MAT 125 Practice midterm 2
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{7x^4+4x}{5x^5-6x+1}$
+% MAT 125 Practice midterm 2
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{|x|}x$
+% MAT 131 Fall 2013 midterm 2
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{\sqrt{1+x^2}}x$
+% MAT 131 Fall 2013 midterm 2
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{\sqrt{1+x^2}}x$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{3x+2+x^{-1}}{x-2+3x^{-1}}$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\left(\frac1{x^2+x}+\frac1{x^2-x}\right)$
+% MAT 131 Fall 2007
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\ln(1/x)$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\ln\!\left(\frac1{1+x^2}\right)$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^3+1}{2x(x+1)^2}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{2+e^{-x}}{e^x+e^{-x}}$
+% MAT 131 Fall 2000
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{3x^4-2x^2+1}{2x^3-3x+2}$
+% MAT 125 Fall 2000
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\cos\!\left(\frac1{1+e^x}\right)$
+% MAT 125 Fall 2000
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{1+e^{-x}}{1-2e^{-x}}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}\frac{3x^2+x}{2x^2+1}$
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^2+\sin(1/x)}{2x^2+1}$
+% MAT 125 Fall 2004
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^2-x-6}{x-3}$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^2+2x+1}{x^3-2x+1}$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^3+2x+1}{x^3-15x}$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac1{e^{x^2}+1}$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x-1}{6x(x-1)}$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^4+2x+1}{3x^4-2x+1}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{3x^2+21}{7x^4+31x}$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{2x^5+4x^2-1}{6x^5+x-8}$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{4e^x}{5e^x+1}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle\lim_{x\to -\infty}2\cos(\pi/x)$
+% MAT 127 Fall 2017 early exam
+\rateditem{1} $\displaystyle\lim_{x\to \infty}2^x5^{-x}$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{x^3+5x}{2x^3-x^2+4}$
+% MAT 126 Gateway
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{\sin(3x)}{2x}$
 % existing C17
 \rateditem{2} $\displaystyle \lim_{x\to \infty}\frac{\sqrt{3x^4-x^2}+x^2}{4x^2+1}$
 % Collection 2.55b
@@ -515,12 +1608,44 @@ Evaluate each limit and justify your answer. Give the equation of any horizontal
 \rateditem{2} $\displaystyle \lim_{x\to\infty}\left(\sqrt{x^2+1}-x\right)$
 % Collection 2.32b
 \rateditem{2} $\displaystyle \lim_{x\to-\infty}\frac{e^{-x}}{1+e^{-2x}}$
+% MAT 131 Fall 2019 final
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac{\ln|x|}{x}$
+% MAT 131 Spring 2018 midterm 2
+\rateditem{2} $\displaystyle\lim_{x\to \infty}(\sqrt{x^2+10x+50}-x)$
+% MAT 125 Spring 1999
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\left(\ln(2x^2+1)-\ln(x^2-3)\right)$
+% MAT 125 Fall 2008
+\rateditem{2} $\displaystyle\lim_{x\to \infty}(\sqrt{4x^2+x}-2x)$
+% MAT 125 Spring 2015 midterm 1
+\rateditem{2} $\displaystyle\lim_{x\to \infty}(\sqrt{9x^2+x}-3x)$
+% MAT 131 Summer 2008
+\rateditem{2} $\displaystyle\lim_{x\to \infty}(\sqrt{4x^2+8x}-2x)$
+% MAT 131 Spring 2006
+\rateditem{2} $\displaystyle\lim_{x\to \infty}(\sqrt{x^2+x-1}-x)$
+% MAT 131 Spring 2006
+\rateditem{2} $\displaystyle\lim_{x\to -\infty}(\sqrt{x^2+x-1}-x)$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\left(\frac{x^3}{x^2+1}-x\right)$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac{\sqrt{x^2+1}-1}{\sqrt{x^2+16}-4}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac{\cos x}{\ln x}$
+% MAT 125 Spring 2004 practice
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac{2\sin(5+2x)-2\sin5}x$
+% MAT 125 Spring 2004 practice
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\ln[(e^x)^2]-\cos x$
+% MAT 125 Fall 2009
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\big[\ln(3+x)-\ln(x-3)\big]$
+% MAT 125 Fall 2014 practice
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac{\arcsin((1-x)/(1+x))}{\arccos((1-x)/(1+x))}$
+% MAT 131 Fall 2012
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\big(\sqrt{x^2+2x}-\sqrt{x^2+x}\big)$
 % Collection 2.59a
 \rateditem{3} $\displaystyle \lim_{x\to+\infty}\left(\sqrt{x^4+2x^2}-\sqrt{x^4+x}\right)$
 \end{enumerate}
 \end{multicols}}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Oscillation and bounds.}
 Determine whether each limit is finite, infinite, or nonexistent. Justify your answer.
 \begin{multicols}{3}
@@ -533,19 +1658,69 @@ Determine whether each limit is finite, infinite, or nonexistent. Justify your a
 \rateditem{1} If $x+1\le f(x)\le e^x$ for all $x$, find $\displaystyle\lim_{x\to0}f(x)$ and state the results you use.
 % Collection 2.9
 \rateditem{1} If $4x-9\le f(x)\le x^2-4x+7$ for $x>0$, find $\displaystyle\lim_{x\to4}f(x)$.
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} If $2-x^2\le g(x)\le 3-2x$ for all $x$, find $\displaystyle\lim_{x\to1}g(x)$.
+% MAT 125 Fall 2006 practice 1
+\rateditem{1} If $2x\le g(x)\le1+\cos(2\pi x)$ near $1$, find $\lim_{x\to1}g(x)$.
 % existing C5, Collection 2.50e
 \rateditem{1} $\displaystyle \lim_{x\to+\infty}\tan x$
 % Collection 2.35k, Collection 2.25a, Collection 2.23a
 \rateditem{1} $\displaystyle \lim_{x\to0^+}\sin(1/x)$
 \rateditem{1} $\displaystyle \lim_{x\to0}\sin(1/x)$
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 1}\cos\!\left(\frac1{x-1}\right)$
 % existing C20
 \rateditem{1} $\displaystyle \lim_{x\to0}x^{2}\cos\left(\frac{1}{x}\right)$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0}x^4\sin(1/x)$
 % Collection 2.49i
 \rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{\cos x}{x}$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{\sin(5x)}{x}$
 % Collection 2.59b
 \rateditem{1} $\displaystyle \lim_{x\to+\infty}\frac{\cos^2 x}{x}$
 % Collection 2.67e
 \rateditem{1} $\displaystyle \lim_{x\to\infty}\frac{\sin(x^2)}{x^2+5}$
+% MAT 125 Summer 2018 midterm 1
+\rateditem{1} $\displaystyle\lim_{x\to 0}\tan x\sin(1/x)$
+% MAT 125 Spring 2008 practice final
+\rateditem{1} $\displaystyle\lim_{x\to 0}x^4 \cos\!\frac \pi x$
+% MAT 131 Fall 2017 final
+\rateditem{1} $\displaystyle\lim_{t\to \infty}e^{-3t}\cos(t+\pi/4)$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{\sin x}{x^2+1}$
+% MAT 131 Fall 2012 practice
+\rateditem{1} For all $x$, $x+1\le f(x)\le e^x$. Find $\lim_{x\to0}f(x)$.
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to 0}x^4\cos(1/x^2)$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle\lim_{x\to \infty}(x^2+\cos x)$
+% MAT 131 Spring 2016 final
+\rateditem{1} $\displaystyle\lim_{x\to 0}\sin x \sin(1/x^2)$
+% MAT 125 Fall 2014 midterm 1
+\rateditem{1} $\displaystyle\lim_{s\to 0^+}|s|\sin(\ln s)$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 0}x \sin(e^{1/x})$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle\lim_{x\to 0}x \sin\!\bigl(\pi(x^2+x^{-2})\bigr)$
+% MAT 131 Summer 2008
+\rateditem{1} If $4x-2\le h(x)\le x^2+2$ for all $x$, find $\lim_{x\to2}h(x)$.
+% MAT 131 Fall 2002
+\rateditem{1} $\displaystyle\lim_{x\to \infty}\frac{\sin x}{2x^2+7x-1}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 0^+}x \cos(\ln x)$
+% MAT 131 Fall 2018
+\rateditem{1} $\displaystyle\lim_{x\to 0}x^5\sin(\pi/x)$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle\lim_{x\to 0}x^5\cos(1/x)$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 0}\cos(1/x)$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle\lim_{x\to 0}x \cos^2(1/x^2)$
+% MAT 125 Fall 2004
+\rateditem{1} $\displaystyle\lim_{h\to 0^+}\tan h\,\sin(3/h)$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle\lim_{x\to 0}x \sin(x^2+1/x^2)$
 % Collection 2.49j
 \rateditem{2} $\displaystyle \lim_{x\to\infty}\frac{x+\cos x}{x}$
 % Collection 2.65e
@@ -554,13 +1729,37 @@ Determine whether each limit is finite, infinite, or nonexistent. Justify your a
 \rateditem{2} $\displaystyle \lim_{x\to\infty}x\cos x$
 % Collection 2.2
 \rateditem{2} Let $h(x)=\cos(1/x^2)$ for $x\ne0$ and $h(0)=0$. Let $k(x)=xh(x)$. Find $\displaystyle\lim_{x\to0}k(x)$ and explain why computing $k(0)=0\cdot h(0)=0$ alone cannot establish the limit.
+% MAT 125 Spring 2008 practice final
+\rateditem{2} $\displaystyle\lim_{x\to \infty}x \tan\!\frac1x$
+% MAT 125 Summer 2016 midterm
+\rateditem{2} $\displaystyle\lim_{x\to -\infty}\frac{3x^2+\cos^2 x+x^2e^x}{x^2}$
+% MAT 125 Fall 2014 final
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac{\sin(1/x)}{x^2-1}$
+% MAT 125 Spring 1999
+\rateditem{2} $\displaystyle\lim_{x\to \infty}\frac1{2+\cos x}$
+% MAT 131 Fall 2022
+\rateditem{2} Let $h(x)=\sin(1/x)$ for $x\ne0$ and $h(0)=0$. Find $\lim_{x\to0}xh(x)$. Why does substituting $h(0)$ fail to justify the result?
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle\lim_{x\to -\infty}\frac{2e^{-x}+\sin x}{3e^{-x}+\cos x}$
+% MAT 131 Fall 1999
+\rateditem{2} Find $\lim_{x\to1} f(x)$ if $x-x^2/2\le  f(x)\le 1-x+x^2/2$.
+% MAT 131 Practice midterms
+\rateditem{2} $\displaystyle\lim_{x\to 0^+}\sqrt x\,e^{\cos(\pi/x)}$
+% MAT 125 Fall 2004 homework
+\rateditem{2} Find $\lim_{x\to 1^-}f(x)$ if $8x\le f(x)\le x^3+7$ on $[0,1]$.
+% MAT 131 Fall 2018
+\rateditem{2} Find $\lim_{x\to0}x^2 f(x)$ if $|f(x)|\le  M$ for a fixed $M$ and every $x$ near $0$.
+% MAT 131 Spring 2018 midterm 2
+\rateditem{3} $\displaystyle\lim_{x\to 0}\frac{x^2\sin(x^{-3})}{\sin x}$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Mixed limits.}
 Evaluate each limit and justify your answer.
-\begin{multicols}{2}
-\begin{enumerate}
+\par\noindent
+\begin{minipage}[t]{.28\linewidth}\raggedright
+\begin{enumerate}[series=mixedlimits]
 % Collection 2.15
 \rateditem{0} $\displaystyle \lim_{x\to\pi/2}\cos\!\left(x-\frac{\pi}{2}\right)$
 % Collection 2.21, Collection 2.23g, Collection 2.24g
@@ -585,6 +1784,12 @@ Evaluate each limit and justify your answer.
 \rateditem{1} $\displaystyle \lim_{x\to \infty}\frac{\cos(x)}{x^2}$
 % Collection 2.63, expression 4
 \rateditem{1} $\displaystyle \lim_{x\to0}x^6\sin(1/x)$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\raggedright
+\begin{enumerate}[resume=mixedlimits]
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle\lim_{x\to 0}\frac{\sin^2(2x)}{x^2}$
 % Collection 2.68f
 \rateditem{2} $\displaystyle \lim_{s\to0}s^2\cos(s+1/s)$
 % Collection 2.24a
@@ -603,8 +1808,14 @@ Evaluate each limit and justify your answer.
 \rateditem{2} $\displaystyle \lim_{x\to\pi/2}|\cos x|\tan x$\newline Give both one-sided limits.
 % Collection 2.30c
 \rateditem{2} $\displaystyle \lim_{x\to0}\frac{|\tan x|}{\sin x}$\newline Give both one-sided limits.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\linewidth}\raggedright
+\begin{enumerate}[resume=mixedlimits]
 % Collection 2.65f
 \rateditem{2} $\displaystyle \lim_{x\to3}\frac{\sqrt{x}-3}{x-3}$\newline Give both one-sided limits and identify any vertical asymptote. Justify your answer in two ways.
+% MAT 125 Spring 2006
+\rateditem{2} $\displaystyle\lim_{x\to \pi/2}\frac{1+\tan x}{1-\tan x}$
 % existing C19
 \rateditem{3} $\displaystyle \lim_{x\to\infty}\left(1+\frac{4}{3x}\right)^x$
 % Collection 2.67b
@@ -614,9 +1825,15 @@ Evaluate each limit and justify your answer.
 % Collection 2.35u, Collection 2.35v
 \rateditem{3} Find both one-sided limits at $0$ for each expression.\newline
     $\sqrt{1+x^{-2}}-x^{-1}$ and $\sqrt{1+x^{-2}}+x^{-1}$.
+% MAT 131 Fall 2019 final
+\rateditem{3} $\displaystyle\lim_{x\to e}\ln\!\left(\frac{\ln|x|}{x}\right)$
+% MAT 131 Spring 2019 midterm 2
+\rateditem{3} $\displaystyle\lim_{x\to \infty}\left(1+\frac{1}{2x}\right)^x$
+% MAT 131 Spring 2009
+\rateditem{3} $\displaystyle\lim_{x\to \infty}\left(1+\frac2x\right)^x$
 % Collection 2.22j
 \rateditem{4} $\displaystyle \lim_{x\to0^+}(1+\sin(4x))^{\cot x}$
 \end{enumerate}
-\end{multicols}
+\end{minipage}\par
 
 \end{document}

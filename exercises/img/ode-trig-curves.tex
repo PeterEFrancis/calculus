@@ -1,0 +1,18 @@
+\begingroup
+\newcommand{\trigchoice}[2]{%
+\begin{tikzpicture}[x=.35cm,y=.6cm]
+  \draw[worksheet axis] (-5.2,0) -- (5.2,0) node[right] {\tiny $x$};
+  \draw[worksheet axis] (0,-2.1) -- (0,2.1) node[above] {\tiny $y$};
+  \node at (0,-2.45) {\small (#1)};
+  \begin{scope}
+    \clip (-5,-2) rectangle (5,2);
+    \draw[worksheet curve] #2;
+  \end{scope}
+\end{tikzpicture}}
+\noindent\makebox[\linewidth]{%
+\trigchoice{a}{(-5,0) -- (5,0)}\hfil
+\trigchoice{b}{(-2.1,-2.1) -- (2.1,2.1)}}
+\par\noindent\makebox[\linewidth]{%
+\trigchoice{c}{plot[domain=-5:5,samples=80] (\x,{2*rad(atan(\x))-\x})}\hfil
+\trigchoice{d}{plot[domain=-5:5,samples=90] (\x,{2*rad(atan(exp(1-cos(deg(\x)))))-pi/2})}}
+\endgroup

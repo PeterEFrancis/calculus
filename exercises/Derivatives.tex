@@ -1,5 +1,5 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{worksheet-figures}
+\usepackage{worksheet-figures,needspace}
 \linespread{0.95}
 \titlespacing*{\subsection}{0pt}{6pt plus 1pt}{2pt}
 \setlist*[enumerate,1]{topsep=2pt,itemsep=2pt}
@@ -14,15 +14,39 @@
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
 \begin{document}
+\interlinepenalty=10000\raggedbottom
 \worksheettitle{Derivatives}
 
-\subsection{Read derivatives from graphs.}
+\Needspace{7\baselineskip}
+\subsection{Read slopes from graphs and data.}
 \begin{enumerate}
+  % MAT 125 Spring 2020
+  \rateditem{0} At $t=0,1,2,3,4$ the distances traveled are $0,2,3,3.5,4$, respectively. Find the average rate of change on $[2,4]$.
   % Collection 3.95
   \rateditem{1} \begin{minipage}[t]{.50\linewidth}
     At which $x$-values does the function shown fail to have a derivative? Explain what happens at each one.
   \end{minipage}\hfill
   \begin{minipage}[c]{.45\linewidth}\input{img/derivative-nondifferentiable}\end{minipage}
+  % MAT 125 Spring 2004
+  \rateditem{1} Estimate $f'(1)$ from the data. \quad $\begin{array}{c|rrrrr}x&0.6&0.8&1&1.2&1.4\\\hline f(x)&1.7&2.4&2.8&3.2&4.4\end{array}$
+  % MAT 125 Spring 2004 practice
+  \rateditem{1} \begin{minipage}[t]{.51\linewidth}Draw the tangent at $(-2,-1)$. Estimate its slope and give an approximate equation for the tangent.\end{minipage}\hfill\begin{minipage}[c]{.44\linewidth}\input{img/derivative-estimate}\end{minipage}
+  % MAT 125 Spring 2005
+  \rateditem{1} Find the average rate of change of $f(x)=x^{2/3}$ on $[1,8]$.
+  % MAT 131 Fall 1999
+  \rateditem{1} For $y=x^2$, rank the slopes of the tangents at $x=1,-1,2$, the slope of the secant from $x=1$ to $x=2$, and the number $0$ in increasing order. Explain your ranking geometrically.
+  % MAT 125 Fall 1998
+  \rateditem{1} For $x=1.8,1.95,2,2.05,2.2,2.3$, the corresponding values of $f$ are $2.3,2.4,2.5,2.6,3.2,3.6$. Find the average rate of change on $[1.8,2]$. Estimate $f'(2)$, then sketch the curve and its tangent at $2$.
+  % MAT 125 Homework
+  \rateditem{1} A monitor counts $2530,2661,2806,2948,3080$ heartbeats by $36,38,40,42,44$ minutes, respectively. Compute the secant slopes joining each other observation to the reading at $42$ minutes. Estimate the heart rate at $42$ minutes, with units.
+  % MAT 131 Fall 2018
+  \rateditem{1} The cost of living continues to rise, but more slowly. What does this tell you about the signs of the first and second derivatives?
+  % MAT 125 Fall 2004
+  \rateditem{1} \begin{minipage}[t]{.51\linewidth}Arrange $0$, $g'(-2)$, $g'(0)$, $g'(2)$, and $g'(4)$ in increasing order using the graph of $g$.\end{minipage}\hfill\begin{minipage}[c]{.44\linewidth}\input{img/derivative-rank}\end{minipage}
+  % MAT 125 Spring 2005
+  \rateditem{1} \begin{minipage}[t]{.51\linewidth}Match the tangent slope at each marked point with the closest value among $-5,-3,-1,-1/2,0,1,2,5$.\end{minipage}\hfill\begin{minipage}[c]{.44\linewidth}\input{img/derivative-letter-slopes}\end{minipage}
+  % MAT 131 Fall 2012
+  \rateditem{1} A sprinter covers $0,2.1,5.2,8.0,12.1,16.4,20.8$ meters at half-second intervals beginning at $t=0$. Compute the average speeds on $[1,1.5]$ and $[1.5,2]$. Estimate the instantaneous speed at $1.5$ seconds and explain your estimate.
   % Collection 3.74
   \rateditem{2} \begin{minipage}[t]{.50\linewidth}
     The graph gives the mean age $M(t)$ of men in Japan at their first marriage in year $t$.
@@ -36,33 +60,126 @@
   \rateditem{2} Match each function in the top row (i)--(v) with its derivative in the bottom row (a)--(e).
   Grid lines are two units apart on both axes.
   \par\nobreak\smallskip\nobreak\input{img/derivative-matching}
+  % MAT 125 Spring 1999
+  \rateditem{2} \begin{minipage}[t]{.51\linewidth}Arrange $1$, $f(0)$, $f'(1)$, $f'(3)$, and $f''(2)$ in increasing order, allowing ties. Explain your choices.\end{minipage}\hfill\begin{minipage}[c]{.44\linewidth}\input{img/derivative-order}\end{minipage}
+  % MAT 125 Homework
+  \rateditem{2} Reported weekly flu cases from November through February were $726$, $923$, $1245$, $1650$, $1920$, $2687$, $5210$, $10366$, $13386$, $14996$, $17607$, $17467$, $21010$, $20451$, $20319$, $17557$, and $12491$. Plot the counts. During which week was the increase greatest? Estimate the rate in additional cases per day.
+  % MAT 125 Fall 1998
+  \rateditem{2} \begin{minipage}[t]{.51\linewidth}Sketch $f'$ for the graph shown. Give the slope on each straight segment and indicate where the derivative is undefined.\end{minipage}\hfill\begin{minipage}[c]{.44\linewidth}\input{img/derivative-corners}\end{minipage}
+  % MAT 131 Midterm
+  \rateditem{2} \begin{minipage}[t]{.35\linewidth}Let $h(x)=f(x)g(x)$. Use the two tangent lines shown at $x=1$ to find $h'(1)$.\end{minipage}\hfill\begin{minipage}[c]{.31\linewidth}\resizebox{\linewidth}{!}{\input{img/derivative-tangent-f}}\end{minipage}\hfill\begin{minipage}[c]{.31\linewidth}\resizebox{\linewidth}{!}{\input{img/derivative-tangent-g}}\end{minipage}
+  % MAT 126 Fall 2020
+  \rateditem{2} \begin{minipage}[t]{.35\linewidth}Use the graphs to find $(g\circ f)'(3)$. How would the answer change for $(f\circ g)'(3)$?\end{minipage}\hfill\begin{minipage}[c]{.31\linewidth}\resizebox{\linewidth}{!}{\input{img/derivative-chain-f}}\end{minipage}\hfill\begin{minipage}[c]{.31\linewidth}\resizebox{\linewidth}{!}{\input{img/derivative-chain-g}}\end{minipage}
+  % MAT 131 Spring 2004 review
+  \rateditem{3} \begin{minipage}[t]{.51\linewidth}Identify $f$, $f'$ and $f''$ among curves $A,B,C$. Explain how the slopes and zeros of the three curves support your choices.\end{minipage}\hfill\begin{minipage}[c]{.44\linewidth}\input{img/derivative-levels}\end{minipage}
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Recognize a derivative in a limit.}
 For each limit, give a function and an input for which the limit represents the derivative. Write it in derivative notation.
 \begin{multicols}{2}
 \begin{enumerate}
 \rateditem{0} $\displaystyle\lim_{h\to0}\frac{\tan(x+h)-\tan x}{h}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{4\sqrt{x+h}-4\sqrt x}h$
 % Collection 2.39
 \rateditem{1} $\displaystyle\lim_{h\to0}\frac{\cos h-1}{h}$. Also find its value.
 \rateditem{1} $\displaystyle\lim_{h\to0}\frac{\sqrt{2x+2h-3}-\sqrt{2x-3}}{h}$
+% MAT 125 Spring 2018 final
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{4(x+h)^3-4x^3}{h}$. Also find its value.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{(2+h)^3-8}h$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{\tan(h+\pi)}h$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{\cos(\pi+h)+1}h$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle\lim_{h\to0}\frac{e^{2+h}-e^2}h$
+% MAT 131 Spring 2018 midterm 1
+\rateditem{1} $\displaystyle \lim_{x\to0}\frac{e^x-1}x$
+% MAT 131 Spring 2017 midterm 1
+\rateditem{1} $\displaystyle \lim_{x\to0}\frac{\ln(1+x)}x$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle \lim_{x\to0}\frac{2\sin(5+x)-2\sin5}{x}$
+% MAT 125 Practice midterm 2
+\rateditem{1} $\displaystyle \lim_{h\to0}\frac{e^{(2+h)^2}-e^4}h$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle \lim_{x\to0}\frac{\ln(4+x)-\ln4}x$. Also find its value.
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle \lim_{h\to0}\frac{(9+h)^2-81}h$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle \lim_{h\to0}\frac{3(x+h)^3-3x^3}h$
+% MAT 125 Fall 2004
+\rateditem{1} $\displaystyle \lim_{h\to0}\frac{\cos(\pi/3+h)-1/2}h$
 \rateditem{2} $\displaystyle\lim_{h\to0}\frac{3x^2+6xh+3h^2-1-3x^2+1}{h}$
+% MAT 131 Spring 2008 midterms
+\rateditem{2} $\displaystyle \lim_{x\to0}\frac{e^x \tan x}x$
+% MAT 131 Fall 1999
+\rateditem{2} $\displaystyle \lim_{h\to0}\frac{\sin(\pi e^{2+h})-\sin(\pi e^2)}h$
+% MAT 131 Fall 2018
+\rateditem{3} $\displaystyle \lim_{x\to a}\frac{f(x)-f(a)}{\sqrt x-\sqrt a}$, where $a>0$ and $f$ is differentiable at $a$. Evaluate in terms of $f'(a)$.
+% MAT 131 Fall 2018
+\rateditem{3} Let $f(x)=\lim_{t\to x}\frac{\sec t-\sec x}{t-x}$. Find $f'(\pi/4)$.
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Find a tangent slope from secant slopes.}
 For each function, use the limit of a difference quotient to find $f'(a)$. Give the tangent line at $x=a$ in the form $y=mx+b$.
 \begin{multicols}{2}
 \begin{enumerate}
+% MAT 125 Summer 2016 final and practice
+\rateditem{0} $f(x)=x^2$, $a=3$.
 % Collection 3.54
 \rateditem{1} $f(x)=x^2+\ln(1)\sin x$, $a=7$.
+% MAT 125 Spring 2020 midterm 1
+\rateditem{1} $f(x)=x^2-1$, $a=1$. Sketch the curve, its tangent, and the secant through the points at $x=0,3$. Find the secant slope.
 % Collection 3.8
 \rateditem{1} $f(x)=4x-x^2$, $a=1$. Compute the slope twice, once as $h\to0$ and once as $x\to1$.
 % Collection 3.70, 3.38, 3.14 (cubic)
 \rateditem{1} $f(x)=x^3$, $a=2$. Repeat for $f(x)=-x^3$.
 % Collection 3.53(c)
 \rateditem{1} $f(x)=x^3+x^2$, $a=-2$.
+% MAT 125 Spring 2016 midterm 1
+\rateditem{1} $f(x)=x^2-4x$, $a=1$. Also find the secant line through the points at $1$ and $2$. How does its slope change if the second input is $x$?
+% MAT 131 Fall 2012 practice
+\rateditem{1} $f(x)=x^2$, $a=3$. Estimate the slope first from secants through $(3,9)$ using $x=2.5,2.9,2.99,3.01,3.1,3.5$.
+% MAT 125 Fall 2013 midterms
+\rateditem{1} $f(x)=x^2-4x+4$, $a=1$. Compare with the result from differentiation rules.
+% MAT 125 Midterm 1 practice
+\rateditem{1} $f(x)=x^2+10$, $a=2$. Also find the secant slope from $2$ to $4$.
+% MAT 125 Midterm 1 practice
+\rateditem{1} $f(x)=3x^2-7$, $a=2$. Also find the secant slope from $2$ to $6$.
+% MAT 125 Midterm 1 practice
+\rateditem{1} $f(x)=x^2+x+9$, $a=1$. Also find the secant slope from $1$ to $3$.
+% MAT 125 Midterm 1 practice
+\rateditem{1} $f(x)=-x^2+6x$, $a=-2$. Also find the secant slope from $-2$ to $4$.
+% MAT 125 Spring 2015 midterm 1
+\rateditem{1} $f(x)=6x^2-9x+5$, $a=1$. Also find the secant slope from $0$ to $1$.
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $f(x)=2x^2+x$, $a=2$.
+% MAT 131 Practice exams
+\rateditem{1} $f(x)=\frac1{x+1}$, $a=-2$.
+% MAT 125 Spring 2020
+\rateditem{1} $f(x)=3x^2+5$, $a=2$.
+% MAT 125 Spring 2020
+\rateditem{1} $f(x)=3/x$, $a=-1$.
+% MAT 125 Fall 1998
+\rateditem{1} $f(x)=\frac1{x-1}$, $a=0$.
+% MAT 125 Fall 2011
+\rateditem{1} $f(x)=x^2+3x$, $a=2$.
+% MAT 125 Fall 2004 homework
+\rateditem{1} $f(x)=x^3$, $a=-2$.
+% MAT 125 Spring 2009
+\rateditem{1} $f(x)=x^2+3x$, $a=1$. Also find the secant line from $x=1$ to $x=2$.
+% MAT 131 Fall 2018
+\rateditem{1} $f(x)=\frac1{x+2}$, $a=-1$.
+% MAT 131 Fall 2018
+\rateditem{1} $f(x)=x^3-2x^2$, $a=1$.
+% MAT 131 Summer 2008
+\rateditem{1} $f(x)=(x+1)^2-2$, $a=0$.
+% MAT 125 Summer 2014
+\rateditem{1} $f(x)=2x^2$, $a=3$.
 % Collection 3.40
 \rateditem{2} $f(x)=6/x$, $a=6$.
 % Collection 3.36
@@ -79,23 +196,92 @@ For each function, use the limit of a difference quotient to find $f'(a)$. Give 
 \rateditem{2} $f(x)=\sqrt{x+1}$, $a=3$.
 % Collection 3.80
 \rateditem{2} $f(x)=-2+3\sqrt{x}$, $a=4$.
+% MAT 131 Spring 2008 midterms
+\rateditem{2} $f(x)=\frac{x-1}{x-2}$, $a=3$.
+% MAT 125 Spring 2018 midterm 1
+\rateditem{2} A tank of syrup contains $V(t)=2100(1-t/3)^2$ gallons at time $t$ hours, $0\le t\le3$. Find its average rate of change from $1$ to $2$, then between $2$ and $t$. Find $V'(2)$ and interpret its sign and units.
+% MAT 125 Midterm 1 practice
+\rateditem{2} $f(x)=x^3+4x^2-8$, $a=1$. Also find the secant slope from $1$ to $2$.
+% MAT 125 Midterm 1 practice
+\rateditem{2} $f(x)=1/x+7$, $a=1$. Also find the secant slope from $-1$ to $1$.
+% MAT 125 Midterm 1 practice
+\rateditem{2} $f(x)=1/(2x+5)$, $a=1$. Also find the secant slope from $1$ to $4$.
+% MAT 125 Midterm 1 practice
+\rateditem{2} $f(x)=\sqrt{x-5}$, $a=9$. Also find the secant slope from $9$ to $14$.
+% MAT 125 Midterm 1 practice
+\rateditem{2} $f(x)=1/x^2$, $a=1$. Also find the secant slope from $1$ to $2$.
+% MAT 125 Spring 2014 midterm 1
+\rateditem{2} $f(x)=\frac{12}{3x-1}$, $a=2$.
+% MAT 125 Spring 2002
+\rateditem{2} $f(x)=\frac1x$, $a=2$.
+% MAT 131 Fall 2000
+\rateditem{2} $f(x)=1/(2x)$, $a=1$. Find the equation of the secant through the points at $1$ and $3$.
+% MAT 125 Fall 2000
+\rateditem{2} $f(x)=1+\sqrt x$, $a>0$.
+% MAT 125 Fall 2000
+\rateditem{2} $f(x)=e^{x^2+1}$. Write $f'(a)$ as a limit without evaluating it.
+% MAT 125 Fall 1998
+\rateditem{2} $f(x)=\frac{x-1}{x+1}$, $a=0$.
+% MAT 131 Fall 1998 sample midterm
+\rateditem{3} For $f(x)=x^x$, write $f'(2)$ as a limit and estimate it numerically.
+% MAT 125 Spring 2018 midterm 1
+\rateditem{3} $f(x)=(1-x)\tan(\pi x/2)$ for $x\ne1$ near $1$, and $f(1)=2/\pi$. Write the tangent slope at $1$ as a limit without evaluating it.
+% MAT 125 Midterm 1 practice
+\rateditem{3} $f(x)=1/x+\sqrt x$, $a=1$. Also find the secant slope from $1$ to $4$.
+% MAT 131 Fall 2008 midterms
+\rateditem{3} $f(x)=\sin x$, $a=\pi/4$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Find a derivative function from its definition.}
 Find the derivative as a limit of difference quotients. State the domains of the function and its derivative. Where an input $a$ is given, also find the tangent line at $x=a$ in slope-intercept form.
 \begin{multicols}{2}
 \begin{enumerate}
 \rateditem{0} $f(x)=3$
+% MAT 125 Fall 2016 midterm 1
+\rateditem{0} $\displaystyle f(x)=x^2-5$
+% MAT 125 Summer 2016
+\rateditem{0} $\displaystyle f(x)=x/3-1/2$
 % Collection 3.57(b)
 \rateditem{1} $g(x)=2x^2-4$
 \rateditem{1} $f(x)=2x^2+3x$
 % Collection 3.9 (quadratic)
 \rateditem{1} $f(x)=x^2-8x+9$. Give $f'(a)$ for any $a$.
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle f(x)=3x^2-7x+11$
 % Collection 3.73(a)
 \rateditem{1} $f(x)=2x^2-3x$, $a=-1$.
 % Collection 3.7
 \rateditem{1} A falling object's downward displacement after $t$ seconds is $s(t)=4.9t^2$ meters. Find its instantaneous velocity at any time $t>0$.
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle f(x)=4x^3-x^2+1$
+% MAT 125 Fall 2016 midterm 1
+\rateditem{1} $\displaystyle f(x)=\frac{3}{x-2}$
+% MAT 125 Spring 2009
+\rateditem{1} $f(x)=x^2-3x+6$, $a=1$.
+% MAT 131 Fall 2022
+\rateditem{1} $\displaystyle f(x)=x^4$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $f(x)=3x^2+5x$, $a=2$.
+% MAT 131 Summer 2008
+\rateditem{1} $f(x)=(3x+2)^2$, $a=-1$
+% MAT 131 Spring 2006
+\rateditem{1} $\displaystyle f(x)=x^3-2x^2$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{1} $\displaystyle f(x)=2x^2-3x$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{1} $\displaystyle f(x)=\sqrt{x+2}$
+% MAT 125 Spring 2020
+\rateditem{1} $\displaystyle f(x)=7/x$
+% MAT 125 Spring 2020
+\rateditem{1} $\displaystyle f(x)=2x^3$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle f(x)=\sqrt{8-x}$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle f(x)=7-7x+3x^2$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle f(x)=3x^2-5x+1$
 % Collection 3.10 and 3.14 (square root)
 \rateditem{2} $f(x)=\sqrt{x}$.
 \rateditem{2} $f(x)=\sqrt{x+4}$
@@ -103,6 +289,10 @@ Find the derivative as a limit of difference quotients. State the domains of the
 \rateditem{2} $f(x)=\sqrt{x+2}$, $a=2$.
 % Collection 3.57(c)
 \rateditem{2} $f(x)=\sqrt{2x-7}$
+% MAT 131 Fall 2018 midterm 1
+\rateditem{2} $\displaystyle f(x)=\frac1{x+1}$
+% MAT 125 Summer 2018 midterm 1
+\rateditem{2} $\displaystyle f(x)=\frac5{x-3}$
 % Collection 3.57(a)
 \rateditem{2} $f(x)=1/(x+3)$, with $x\ne-3$ and $x\ne3$.
 % Collection 3.11
@@ -111,6 +301,28 @@ Find the derivative as a limit of difference quotients. State the domains of the
 \rateditem{2} $f(x)=x^3-x$, $a=2$. Also find $f''(x)$ from its definition.
 % Collection 3.57(d)
 \rateditem{2} $f(x)=1/(x+1)-1/(x-1)$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle f(x)=x+\sqrt x$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle f(x)=\frac{2x}{x+3}$
+% MAT 125 Summer 2016 midterm
+\rateditem{2} $\displaystyle f(x)=3\sqrt x-2$
+% MAT 125 Spring 2008
+\rateditem{2} $\displaystyle f(x)=\sqrt{1+x^2}$
+% MAT 131 Spring 2006 midterm 2
+\rateditem{2} $\displaystyle f(x)=\frac{x^2+2}{x}$
+% MAT 131 Fall 2002
+\rateditem{2} $\displaystyle f(x)=\frac{2x+1}{3x}$
+% MAT 131 Practice midterms
+\rateditem{2} $f(x)=x^3-3x+2$. Also find $f''$ from its definition. Sketch $f$, $f'$, and $f''$.
+% MAT 131 Practice midterms
+\rateditem{2} $\displaystyle f(x)=\frac1{1+x^2}$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{2} $\displaystyle f(x)=\frac1{\sqrt x}$
+% MAT 125 Summer 2016
+\rateditem{2} $f(x)=5x/(1+x^2)$, $a=2$.
+% MAT 125 Fall 2004 homework
+\rateditem{2} $\displaystyle f(x)=\frac4{\sqrt{9+x}}$
 % Collection 3.73(c)
 \rateditem{3} $f(x)=1/\sqrt{x}$, $a=9$.
 % Collection 3.88
@@ -118,21 +330,63 @@ Find the derivative as a limit of difference quotients. State the domains of the
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Test differentiability at a point.}
 For each indicated input, decide whether $f$ is continuous and whether it is differentiable. Compare the one-sided slopes and give the derivative when it exists.
 \begin{multicols}{2}
 \begin{enumerate}
 % Collection 3.55
 \rateditem{1} $f(x)=\begin{cases}-x^2 & x<0,\\ 0 & x=0,\\ x^2 & x>0.\end{cases}$\par Check $x=0$ using the limit definition of the derivative.
+% MAT 131 Spring 2004 final review
+\rateditem{1} $f(x)=|x|$. Check $x=0$.
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $f(x)=\begin{cases}x^2-3,&x<\sqrt3,\\0,&x\ge \sqrt3.\end{cases}$\par Check $x=\sqrt3$. Sketch the graph.
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=|x-2|$. Check $x=2$ and find $f'$ wherever it exists.
+% MAT 131 Fall 2002
+\rateditem{1} $f(x)=\begin{cases}2x,&x\le0,\\x,&x>0.\end{cases}$\par Check $x=0$.
 % Collection 2.66 (derivative portion)
 \rateditem{2} $f(x)=\begin{cases}x+1 & x<0,\\ e^x & x\ge0.\end{cases}$\par Check $x=0$. Is $f$ differentiable everywhere?
 % Collection 3.81
 \rateditem{2} $f(x)=\begin{cases}2|x|-1 & x\le1,\\ x^2 & x>1.\end{cases}$\par Check $x=0,1,2$. Sketch the graph and label all three points.
+% MAT 131 Spring 2008 review
+\rateditem{2} $f(x)=\begin{cases}\sin x,&x\le\pi/4,\\\cos x,&x>\pi/4.\end{cases}$\par Check $x=\pi/4$.
+% MAT 125 Fall 2008
+\rateditem{2} $f(x)=8+x \ln|x|$ for $x\ne0$ and $f(0)=8$. Check $x=0$.
+% MAT 131 Fall 2000
+\rateditem{2} $f(x)=|\sin x|$. Check $x=0$.
+% MAT 125 Fall 2000
+\rateditem{2} $f(x)=\begin{cases}|x|,&x\le1,\\2x^2-1,&1<x<2,\\e^{x-2},&x\ge2.\end{cases}$\par Check $0,1,2$. Find $f'$ wherever it exists.
+% MAT 131 Practice exams
+\rateditem{2} $f(x)=(x^2-1)/(x-1)$ for $x\ne1$, $f(1)=2$. Test $x=1$.
+% MAT 125 Fall 2004 homework
+\rateditem{2} Choose $m,b$ so $f(x)=x^3$ for $x\le 1$ and $f(x)=mx+b$ for $x>1$ define a differentiable function at $1$.
+% MAT 125 Spring 2006
+\rateditem{2} For $f(x)=|1+1/x|$, identify every point of discontinuity and every point where $f'$ fails to exist. Sketch the graph and label its asymptotes.
+% MAT 125 Second midterm practice
+\rateditem{2} $f(x)=2+x \ln|x|$ if $x\ne0$ and $f(0)=2$. Test $x=0$.
 % Collection 3.56
-\rateditem{3} $f(x)=\begin{cases}x^2\sin(1/x) & x\ne0,\\ 0 & x=0.\end{cases}$\par Check $x=0$ using the limit definition of the derivative.
+\rateditem{3} $f(x)=\begin{cases}x^2\sin(1/x) & x\ne0,\\ 0 & x=0.\end{cases}$\par Check $x=0$ using the limit definition of the derivative. Find $f'$ for $x\ne0$. Is $f'$ continuous at $0$?
+% MAT 131 Fall 2019 midterm 1
+\rateditem{3} $f(x)=\begin{cases}\sqrt[3]{x}\sin(2/x),&x\ne0,\\0,&x=0.\end{cases}$\par Check $x=0$ using the limit definition of the derivative.
+% MAT 125 Fall 2006 practice final
+\rateditem{3} $f(x)=\begin{cases}(\sin x)/x,&x<0,\\x^3+2x+1,&x\ge0.\end{cases}$\par Check $x=0$.
+% MAT 125 Spring 2016 final
+\rateditem{3} $f(x)=\begin{cases}1+x^2,&x\le0,\\1+x^2\sin(10/x),&x>0.\end{cases}$\par Check $x=0$.
+% MAT 131 Fall 2018
+\rateditem{3} $f(x)=x \sin(1/x)$ if $x\ne0$ and $f(0)=0$. Test $x=0$.
+% MAT 125 Fall 2009
+\rateditem{3} $f(x)=|x|^x$ for $x\ne0$ and $f(0)=1$. Test $x=0$.
+% MAT 125 Spring 2015
+\rateditem{3} Let $R(x)=(e^x-1)/(7x)$ when $x\ne0$. Choose $R(0)$ for continuity. Is the resulting function differentiable at $0$?
+% MAT 125 Spring 2016 midterm 1
+\rateditem{4} $f(x)=|x-2|^{\sin(\pi x)}$ for $x\ne2$ and $f(2)=1$. Check $x=2$.
+% MAT 131 Fall 2018
+\rateditem{4} $f(x)=|x|^{\sin x}$ for $x\ne0$ and $f(0)=1$. Test $x=0$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{True or false? Continuity and differentiability.}
 Explain each answer. Give a counterexample whenever one settles the question.
 \begin{multicols}{2}
@@ -143,21 +397,33 @@ Explain each answer. Give a counterexample whenever one settles the question.
 \rateditem{1} If $f$ is continuous at $a$, then $f$ is differentiable at $a$.
 % Collection 3.34(h)
 \rateditem{1} There is a function that is differentiable everywhere and discontinuous somewhere.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+% MAT 131 Fall 2021 and 2022 practice
+\rateditem{1} A rational function is differentiable at each point where its denominator is nonzero.
+% MAT 125 Fall 2013
+\rateditem{1} The function $f(x)=x^{1/3}$ is differentiable at $0$.
 % Collection 3.33(f)
 \rateditem{2} The function $f(x)=\sqrt{\cos^2x}$ is nondifferentiable somewhere.
 % Collection 3.34(f)
 \rateditem{2} The function $f(x)=\sqrt{\sin^2x}$ is differentiable everywhere.
+% MAT 131 Spring 2018 final
+\rateditem{2} If $f$ and $g$ are differentiable on $(0,1)$, then $f/g$ is continuous on $(0,1)$.
 \rateditem{3} If $f$ is differentiable everywhere, then $f'$ is differentiable everywhere.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{3} There is a differentiable function on $(0,6)$ that decreases on $(0,1)$, increases on $(5,6)$ and has no horizontal tangent.
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Powers, sums, and differences.}
 Differentiate with respect to the indicated variable and simplify.
 \begin{multicols}{3}
 \begin{enumerate}
 % Collection 3.14 (constant)
 \rateditem{0} $\displaystyle y=5$
+% MAT 125 Fall 2024 homework
+\rateditem{0} $\displaystyle y=\pi^4-e^4$
 % Collection 3.14 (identity)
 \rateditem{0} $\displaystyle y=x$
 % Collection 3.14 (linear)
@@ -168,29 +434,234 @@ Differentiate with respect to the indicated variable and simplify.
 \rateditem{0} $\displaystyle y=\tfrac35x^{10}$
 % Collection 3.16 (polynomial)
 \rateditem{0} $\displaystyle y=x^4-6x^2+4$
+% MAT 125 Fall 2024 homework
+\rateditem{0} $\displaystyle y=5x^3-4x^2+8x+7$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{0} $\displaystyle y=4x^2+7x+1$
+% MAT 131 Fall 2018 midterm 1
+\rateditem{0} $\displaystyle y=3x^3+27x^2-137\pi$
 % Collection 3.14 (reciprocal)
 \rateditem{0} $\displaystyle y=\frac1x$
 % Collection 3.14 (reciprocal square)
 \rateditem{0} $\displaystyle y=\frac1{x^2}$
 % original D1
 \rateditem{0} $\displaystyle y=4x^{3/4}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{0} $\displaystyle y=x^5$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{0} $\displaystyle y=x^{2/3}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{0} $\displaystyle y=\sin x$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{0} $\displaystyle y=e^x$
+% MAT 125 Spring 2008 practice final
+\rateditem{0} $\displaystyle y=x^3-12x^2+137\pi$
+% MAT 131 Spring 2004 final review
+\rateditem{0} $\displaystyle y=3^x$
+% MAT 125 Summer 2016 midterm
+\rateditem{0} $\displaystyle y=2x^3-5\sin x$
+% MAT 125 Spring 2004
+\rateditem{0} $\displaystyle y=x^{3/4}$
+% MAT 125 Spring 2004
+\rateditem{0} $\displaystyle y=\tan x$
+% MAT 125 Spring 2004
+\rateditem{0} $\displaystyle y=2^x$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{0} $\displaystyle y=\sqrt{30\pi}$
+% MAT 125 Fall 2004 midterm 2
+\rateditem{0} $\displaystyle y=x^7-5x^2+7$
+% MAT 125 Spring 1999 midterm 2
+\rateditem{0} $\displaystyle y=5e^x-2x^2$
+% MAT 131 Fall 2002
+\rateditem{0} $\displaystyle y=4x^{10}-5x^2+4$
+% MAT 131 Fall 2002
+\rateditem{0} $\displaystyle y=\sec x$
+% MAT 125 Fall 2000
+\rateditem{0} $\displaystyle y=\log_2 x$
+% MAT 131 Fall 1999
+\rateditem{0} $\displaystyle y=7^x$
+% MAT 131 Fall 1999
+\rateditem{0} $\displaystyle y=x^{17}-3x^4+6x+5$
+% MAT 125 Fall 2004 homework
+\rateditem{0} $y=t^4-8t$
+% MAT 125 Spring 2006
+\rateditem{0} $\displaystyle y=x^4-12x^2+x+2\pi$
+% MAT 125 Second midterm practice
+\rateditem{0} $\displaystyle y=x^5+5x^4+4x^2+9$
+% MAT 125 Fall 2009
+\rateditem{0} $\displaystyle y=e^x-\pi^2$
+% MAT 125 Spring 2014
+\rateditem{0} $\displaystyle y=4x^3+x-7$
+% MAT 125 Spring 2015
+\rateditem{0} $\displaystyle y=3x^5-5x^4+4x-e^3$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=7x^2$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=-5x^{12}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=4x^{-2}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=x^{-1}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=\sqrt x$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=\sqrt[4]x$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=\sqrt{x^5}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=\frac{15}{x^3}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=\frac9{\sqrt x}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=\sqrt[5]{x^3}$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=x^3+x^2+1$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=6x^3-4x^2+2x$
+% MAT 125 Basic derivatives
+\rateditem{0} $\displaystyle y=9x^{10}+10x^9$
+% MAT 126 Gateway
+\rateditem{0} $\displaystyle y=\cos x$
 % Collection 3.14 (cube root)
 \rateditem{1} $\displaystyle y=\sqrt[3]{x^2}$
 % Collection 3.14 (radical product)
 \rateditem{1} $\displaystyle y=x\sqrt{x}$
 % Collection 3.96a
 \rateditem{1} $\displaystyle y=3x^3+4x^2+5x+\frac6x$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle y=4x^5-\frac{3}{x^5}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=\frac2x-\sqrt x$
+% MAT 125 Spring 2018 final
+\rateditem{1} $F(t)=\dfrac{10}{t^2}+\dfrac{t^2}{10}$
 % Collection 3.93e
 \rateditem{1} $\displaystyle g(u)=\frac1{u^2}+\sqrt{u}+u^3$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle y=\sqrt{4x}+\frac1{\sqrt{4x}}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=8x^{-3}+8\sqrt[3]x+\pi^3+2$
 % Collection 3.68b
 \rateditem{1} $\displaystyle y=\frac{3}{\sqrt[4]{x}}$
 % Collection 3.68a
 \rateditem{1} $\displaystyle y=\frac{x^5-2x^4+7x^3}{4x}$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle y=\frac{2x^3-x^2+3}{x^2}$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle y=\frac{x^4-3x^2+2x}{x^2}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=\frac{x^3+8x^2-6x+1}{x^2}$
+% MAT 125 Fall 2019 final
+\rateditem{1} $\displaystyle y=\frac{4x^5-2x^7}{x^2}$
+% MAT 131 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle y=\frac{-3x^4+2x}{x^2}$
 % Collection 3.75b
 \rateditem{1} $\displaystyle y=\sqrt{x^3}+\frac6{\sqrt{x^5}}$
+% MAT 131 Summer 2019 midterm
+\rateditem{1} $\displaystyle y=x\sqrt{x}+\cot x$
+% MAT 131 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle y=x^{\sqrt{3}}+(\sqrt{3})^x$
+% MAT 125 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle y=4e^x-4^x+e$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $\displaystyle y=e^{\ln4}x-\ln(e^4)x+2\pi x$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle y=x^{\sqrt 2}$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{1} $\displaystyle y=8x^3-7x^{-2}+x^2+4$
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $\displaystyle y=x^3-x+3x^{-2}+1$
+% MAT 131 Fall 1998 sample final
+\rateditem{1} $\displaystyle y=x^{-1/2}+x+x^{1/2}$
+% MAT 131 Fall 1998 review
+\rateditem{1} $\displaystyle y=x^{8/\pi}-\sqrt x$
+% MAT 131 Fall 1998 review
+\rateditem{1} $\displaystyle y=x^3+\tan x$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle y=\frac{x^3-3x}{x^{30}}$
+% MAT 125 Spring 2002
+\rateditem{1} $y=\sqrt[3]{t-2}$
+% MAT 131 Fall 2021 and 2022 practice
+\rateditem{1} $\displaystyle y=1+x+x^2+\dots+x^n\quad(n\ge2)$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $\displaystyle y=\frac{x^3+4x^2-3x}{3x^7}$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $\displaystyle y=x^2-\frac1{\sqrt{x^5}}$
+% MAT 125 Fall 2008
+\rateditem{1} $\displaystyle y=x^3+3x^2+\frac1x$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=3x^7+4x^4+x^\pi+9x$
+% MAT 125 Spring 2007
+\rateditem{1} $y=t/3-3/t$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=5x^7+4x^4+2^x+9x$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=2^x+\frac1x$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=x-\sqrt x$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle y=\sqrt{x^3}$
+% MAT 131 Fall 1999
+\rateditem{1} $y=5t^4-3t^3+\dfrac{17}{2t}-\dfrac t6+83$
+% MAT 125 Fall 1999
+\rateditem{1} $\displaystyle y=3(x+\sqrt x)$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=3x^e$
+% MAT 131 Fall 1999
+\rateditem{1} $R(c)=Kc(r-c)$, with $K$ and $r$ constant.
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle y=\frac{x^5-3x}{x^4}$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle y=\sqrt x(9x^2-1)$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $y=\frac{u^4-2u^3+4}u$
+% MAT 125 Second midterm practice
+\rateditem{1} $y=t/5-5/t$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=x^5(x^3-1/x^2)$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=e^{2x}-2x^e$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=x^5+5x^4+4x^2+x^{-2}$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=e^x-x^4$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle y=x^6+\frac{x^3}2+\frac1x$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=\tan x-3\csc x$
+% MAT 125 Spring 2015
+\rateditem{1} $y=5t^3-2t^2/3+5/t+\sin(\pi/5)$
+% MAT 125 Spring 2016
+\rateditem{1} $y=u^3/2+2/u^3$
+% MAT 125 Spring 2018
+\rateditem{1} $\displaystyle y=6x^5-3x^{-2}+\sqrt{2x}-\pi^4$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=4x^4+6x^2+8+\frac2x$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\sqrt x-\frac1{\sqrt x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac3x+\frac3{x^2}-\frac3{x^3}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=x^2+4x+10-\frac2x-\frac6{x^2}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=3\sqrt[5]x+15\sqrt x+\frac3{\sqrt[5]x}+\frac{15}{\sqrt x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=x^{n+1}+x^n+x^{n-1}$
+% MAT 125 Summer 2014
+\rateditem{1} $\displaystyle y=x^2-x+3x^{-3}+3$
+% MAT 126 Homework
+\rateditem{1} $\displaystyle y=\frac{x^2-2\sqrt x}x$
+% MAT 126 Homework
+\rateditem{1} $u=\sqrt[3]{t^2}+2\sqrt{t^3}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\tan x+e^x$
+% MAT 125 Fall 1998
+\rateditem{2} $\displaystyle y=\sqrt[3]x\left(\sqrt x+\frac1{\sqrt x}\right)^2$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=\frac{x^{n+1}}{n+1}+\frac{x^n}n+\frac{x^{n-1}}{n-1},\quad n\ge 2$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Products and quotients.}
 State the domain of each function and find its derivative. Give domain restrictions in any exact form.
 \begin{multicols}{2}
@@ -199,22 +670,44 @@ State the domain of each function and find its derivative. Give domain restricti
 \rateditem{1} $\displaystyle y=4x\cos x$
 % Collection 3.19 (sine product)
 \rateditem{1} $\displaystyle y=x^2\sin x$
+% MAT 125 Fall 2024 homework
+\rateditem{1} $\displaystyle y=x^2\sec x$
+% MAT 131 Fall 2018 midterm 1
+\rateditem{1} $f(\theta)=\theta^4\cos\theta$
 % Collection 3.91c
 \rateditem{1} $\displaystyle y=\sin x\cos x$
 % Collection 3.18 (quadratic and cubic)
 \rateditem{1} $\displaystyle y=(x^2+3x)(5x^3-2)$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle y=(x^2-9x)(2x^5+3x)$
 % original D9
 \rateditem{1} $\displaystyle y=(x^3+2x^5)(x^9-5x^7+3)$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=(2x^3-5x^2+7x+4)(3x+x^5+1)$
 % Collection 3.18 (quartic product)
 \rateditem{1} $\displaystyle y=(4x^3-6x^2+1)(5x^4+7x^2+3x)$
 % Collection 3.65c
 \rateditem{1} $\displaystyle y=\frac{2x}{1+x^2}$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle y=\frac{1}{x^2+x+1}$
+% MAT 131 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle y=\frac1{x^3+x}$
 % Collection 3.96c
 \rateditem{1} $\displaystyle y=\frac{x^2+1}{x+5}$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle y=\frac{x^3-8x^2}{6x+e^3}$
 % Collection 3.20 (quotient)
 \rateditem{1} $\displaystyle y=\frac{x^2+x-2}{x^3+6}$
+% MAT 131 Summer 2019 midterm
+\rateditem{1} $\displaystyle y=\frac{x^4-1}{x-1}$
 % Collection 3.91a
 \rateditem{1} $\displaystyle y=\frac{x^3+3x^2-x}{x^2-4}$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=\frac{5x^4-4x^5}{x^5+x^4+1}$
+% MAT 127 Spring 2018 early exam
+\rateditem{1} $\displaystyle y=\frac{\sin x}{x^2}$
+% MAT 125 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle y=\frac{5x^4-4x^5}{x^5+x^4}$
 % Collection 3.18 (negative powers)
 \rateditem{1} $\displaystyle p(x)=(x^{-2}-3x^4)(x+5x^3)$
 % Collection 3.93a
@@ -223,6 +716,232 @@ State the domain of each function and find its derivative. Give domain restricti
 \rateditem{1} $\displaystyle y=e^{\theta}(\tan\theta-\theta)$
 % Collection 3.91b
 \rateditem{1} $\displaystyle y=x^7e^x+\tan x$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle y=e^x \sin x$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle y=\frac{e^x}{1+x}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{1} $\displaystyle y=(1+x^2)\cos x$
+% MAT 125 Spring 2008 practice final
+\rateditem{1} $\displaystyle y=(2x+1)\sin x$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle y=\frac{\cos x}{3x^4-2x^3}$
+% MAT 125 Fall 2016 final
+\rateditem{1} $\displaystyle y=\frac{3x^2+1}{1-x^2}$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{1} $\displaystyle y=\frac{x+1}{1-x^2}$
+% MAT 131 Fall 2017 final
+\rateditem{1} $\displaystyle y=\frac{x+1}{\sin x}$
+% MAT 125 Summer 2016 midterm
+\rateditem{1} $\displaystyle y=\frac{2x+1}{x-1}$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{1} $\displaystyle y=\frac{x^2+2x}{e^x}$
+% MAT 131 Fall 1998 sample final
+\rateditem{1} $\displaystyle y=\frac{1+x^3}{1+x^2}$
+% MAT 131 Fall 1998 review
+\rateditem{1} $\displaystyle y=\frac{x^\pi}{1+x^4}$
+% MAT 131 Fall 1998 review
+\rateditem{1} $\displaystyle y=x \ln x$
+% MAT 131 Fall 2012 practice
+\rateditem{1} $\displaystyle y=\frac{e^x-e^{-x}}{e^x+e^{-x}}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle y=\frac{x^2+7x-1}{x+3}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle y=x^3e^x+e^{-x}$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle y=e^x \tan x$
+% MAT 131 Summer 2014
+\rateditem{1} $\displaystyle y=\frac{x}{x^2+1}$
+% MAT 131 Summer 2014
+\rateditem{1} $\displaystyle y=e^{-x}(x^2-2x+2)$
+% MAT 131 Summer 2014
+\rateditem{1} $\displaystyle y=\frac{x}{1-x^2}$
+% MAT 125 Spring 2004
+\rateditem{1} $\displaystyle y=\frac{\sin x}{\ln x}$
+% MAT 131 Fall 2013
+\rateditem{1} $\displaystyle y=\frac{e^x}{1+x^2}$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $\displaystyle y=(x-3)(x-7)$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $\displaystyle y=\frac{x}{x+1/x}$
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $\displaystyle y=(x-2)(x-3)(x-4)$
+% MAT 125 Fall 2008
+\rateditem{1} $\displaystyle y=x^2\tan x$
+% MAT 125 Fall 2004 midterm 2
+\rateditem{1} $y=\cos u/u^2$
+% MAT 125 Spring 1999 midterm 2
+\rateditem{1} $\displaystyle y=x^2e^x$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $y=\dfrac{t^3-3t^2+3t-1}{t-1}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=\frac{x^3+3}{x+5}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=e^x \sqrt{2x}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=x^2e^x+\frac1x$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=\frac{1+\sqrt x}{x-1}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=\frac{1+\sin x}{\cos x}$
+% MAT 125 Spring 2007
+\rateditem{1} $\displaystyle y=x^6e^x$
+% MAT 125 Spring 2007
+\rateditem{1} $\displaystyle y=x^2\cos x$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac1{\sin x}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=(x^2+x)(x^7+x^5)$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac{\cos x}{1+x^3}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=(x^{-2}+x^6)e^x$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac{x \sin x}{1+x}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac{\cos x}{2^x}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac{\sin x}{1+x^4}$
+% MAT 131 Summer 2008
+\rateditem{1} $\displaystyle y=e^x \cot x$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=e^x \sqrt{x+1}$
+% MAT 131 Spring 2006 midterm 2
+\rateditem{1} $g(t)=\dfrac{1+2\ln t}{3-t^2}$
+% MAT 131 Fall 2002
+\rateditem{1} $\displaystyle y=(x+1)\sin x$
+% MAT 131 Fall 2002
+\rateditem{1} $\displaystyle y=\sqrt x \tan x$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle y=\frac{x^2}{x+1}$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle y=x \sin x \cos x$
+% MAT 131 Fall 2000
+\rateditem{1} $\displaystyle y=\frac{\sin x}{x^2+1}$
+% MAT 125 Fall 2000
+\rateditem{1} $\displaystyle y=\frac{\cos x}{4-x^2}$
+% MAT 125 Fall 1999
+\rateditem{1} $\displaystyle y=xe^{-x}-17x$
+% MAT 125 Fall 1999
+\rateditem{1} $\displaystyle y=\frac{2x}{x+1}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=(x^3-x)e^x$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=e^{2x}-2xe^x$
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle y=\frac{3x^2+2x^3}{x^2+1}$
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle y=\frac{x^2-1}{x^2+1}$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{1} $\displaystyle y=\frac{x-1/x}{x+1/x}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=\frac{3x^2}{x^3-17}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=x^2e^{x-1}$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle y=\frac{\ln x}{3+x}$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle y=xe^x-17x$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle y=\frac{1+\sqrt x}{1-\sqrt x}$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\frac{3x^2+9}{x^3+2\tan x}$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\sin(3x)\sin(5x)$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\cos x \sin x$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\cos x \sin(3x)$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\frac{\sin x}{\cos x}$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle y=\frac{1+2x^2}{1+x^3}$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle y=\sin(2x)\cos x$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle y=xe^{-x^2}$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=\frac{x+x^2}{4x-11}$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=(5x^2-x)(11x+\sqrt x)$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=(3x^2+9x-4)(4x^3+x^2-x)$
+% MAT 125 Sample final
+\rateditem{1} $\displaystyle y=\frac{1+e^x}{1-e^x}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle y=\frac{x^2-5x+3}{2x^2+1}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle y=\frac{4-\cos x}{5+2\sec x}$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle y=(8x^4-7x^3+2x)(4x^2-5x)$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle y=(\sqrt x+3x^2-5)(9x^3-11x)$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle y=\frac{5x^3-e^4}{\pi+\ln x}$
+% MAT 125 Spring 2016
+\rateditem{1} $\displaystyle y=\sin(3x)\tan x$
+% MAT 125 Fall 2015
+\rateditem{1} $\displaystyle y=(2x+1)^{11}\sin x$
+% MAT 125 Spring 2018
+\rateditem{1} $\displaystyle y=\frac{x^3+8}{8-2x^3}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=(x^2+2x+1)(x^2+3x+2)$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=(5x^2+x)(3x^3+8x+7)$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=(4x^3-3x-2)(6x^2+7)$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=e^x \cos x$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\sec x \tan x$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=e^x \csc x$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\cot x \tan x$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{5x+1}{2-x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{3x^2+2x+4}{x^2-1}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{6x^2-4}{3x^2+4x-8}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{x^2}{e^x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{\sin x}{e^x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{\sec x}{\csc x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{e^x+1}{e^x-1}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\frac{\tan x}{\cot x}$
+% MAT 127 Fall 2017 early exam
+\rateditem{1} $\displaystyle y=x^2\sin(2x)$
+% MAT 131 Summer 2008
+\rateditem{1} $\displaystyle y=x^3e^x$
+% MAT 125 Fall 2019 and Spring 2019 versions
+\rateditem{1} $\displaystyle y=\frac{5x^4+4x^3}{x^5-x^4}$
+% MAT 125 Summer 2014
+\rateditem{1} $\displaystyle y=xe^{x^3}$
+% MAT 126 Fall 2020
+\rateditem{1} $\displaystyle y=(x+x^2)e^x$
+% MAT 126 Homework
+\rateditem{1} $\displaystyle y=\sqrt x\,e^x$
+% MAT 126 Homework
+\rateditem{1} $y=\frac{t^3+t}{t^4-2}$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{1} $\displaystyle y=x\cdot3^x$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{1} $\displaystyle y=\frac{x^4-2x^2+1}{x^2-1}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=(x^3+x^4)(x^4+x^5)$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac{\sin x}{1+x^2}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=(x^{-3}+x^5)e^x$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\frac{x \cos x}{1+x}$
+% MAT 125 Fall 2004
+\rateditem{1} $y=\frac{\cos u}{u^2}$
 % Collection 3.18 (radicals)
 \rateditem{2} $\displaystyle f(x)=(x+\sqrt{x}+\sqrt[3]{x})(e^x-x^2)$
 % Collection 3.93c
@@ -231,13 +950,76 @@ State the domain of each function and find its derivative. Give domain restricti
 \rateditem{2} $\displaystyle y=\frac{x-x^{-1}}{x+x^{-1}}$
 % Collection 3.23 (two methods)
 \rateditem{2} $\displaystyle y=\frac{3x^2+2\sqrt{x}}{x}$\newline Differentiate once after simplifying and once with the quotient rule. Show your answers agree.
+% MAT 125 Fall 2024 homework
+\rateditem{2} $\displaystyle y=\frac{x^3-\cos x}{x^3+\sin x}$
+% MAT 125 Fall 2024 homework
+\rateditem{2} $\displaystyle y=(1+\cot^2x)\sin^2x$
+% MAT 125 Spring 2019 midterm 1
+\rateditem{2} $\displaystyle y=\frac{e^x+10^x}{e^x-10^x}$
+% MAT 125 Spring 2018 final
+\rateditem{2} $\displaystyle y=\frac{\ln x-e^4}{\pi+e^x}$
 % Collection 3.23 (product and quotient)
 \rateditem{2} $\displaystyle y=\frac{1-xe^x}{x+e^x}$
 % Collection 3.98
 \rateditem{2} $\displaystyle F(x)=\frac{f(x)g(x)}{f(x)+g(x)}$\newline Give the answer in terms of $f,g,f\mkern1mu^{\prime},g\mkern1mu^{\prime}$.
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{2} $\displaystyle y=x^2 e^x \cos x$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle y=\frac{x}{\sin x+\cos x}$
+% MAT 131 Fall 2021 and 2022 practice
+\rateditem{2} $\displaystyle y=\frac{(x-2)x(x+2)}{(x-1)(x+1)}$
+% MAT 125 Spring 2007
+\rateditem{2} $\displaystyle y=\frac{3x^2+5}{x^3+2\tan x}$
+% MAT 125 Spring 2007
+\rateditem{2} $\displaystyle y=\frac{x+\ln x}{x+e^x}$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{2} $\displaystyle y=7x^3\sqrt{x^2+2}$
+% MAT 131 Fall 1999
+\rateditem{2} $\displaystyle y=\frac{\sin(6x)}{\sin(7x)}$
+% MAT 125 Fall 2004 homework
+\rateditem{2} $F(y)=\left(\frac3y-\frac7{y^2}\right)(2y-5y^3)$
+% MAT 125 Fall 2004 homework
+\rateditem{2} $y=\frac{7t^2}{5t^2-6t+4}$
+% MAT 125 Fall 2004 homework
+\rateditem{2} $y=\frac{t^3+5t}{t^4-4}$
+% MAT 125 Fall 2009
+\rateditem{2} $y=u^5\ln(\sin u)$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle y=\frac{x^2-3x+5}{\ln x}$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle y=\frac{3-\sqrt x}{3+\sqrt x}$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=e^{4x}\tan x$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\frac{3e^x-5x}{\sec(\pi x)+x^2}$
+% MAT 125 Spring 2015
+\rateditem{2} $y=\sin(4\theta)\cos(2\theta)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\frac{8x+\sqrt[4]x}{x^2-\sqrt[3]x}$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=\frac{x+1/x}{x^2-1/x^2}$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=\frac{\sqrt x+\tan x}{\sqrt x-\cot x}$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=e^{x^2}\sin(2x)$
+% MAT 131 Fall 2016
+\rateditem{2} $\displaystyle y=e^{3x}\sin(2\sqrt x)$
+% MAT 126 Homework
+\rateditem{2} $\displaystyle y=\frac{1+\sin x}{x+\cos x}$
+% MAT 126 Homework
+\rateditem{2} $\displaystyle y=\frac{1-\sec x}{\tan x}$
+% MAT 126 Homework
+\rateditem{2} $\displaystyle y=e^{-5x}\cos(3x)$
+% MAT 126 Homework
+\rateditem{2} $F(y)=y \ln(1+e^y)$
+% MAT 126 Gateway
+\rateditem{2} $\displaystyle y=xe^x \sin x$
+% MAT 125 Spring 2005
+\rateditem{2} $\displaystyle y=\frac{\sin x}{xe^x}$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Composite functions.}
 State the domain of each function and find its derivative.
 \begin{multicols}{2}
@@ -246,34 +1028,210 @@ State the domain of each function and find its derivative.
 \rateditem{1} $\displaystyle y=e^{3x}$
 % Collection 3.91f
 \rateditem{1} $\displaystyle y=e^{-2x}$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=\sin 1+x\tan c+x^{3c}\quad(c\text{ constant})$
 % Collection 3.24 (power)
 \rateditem{1} $\displaystyle y=(x^3-1)^{100}$
 % Collection 3.75a
 \rateditem{1} $\displaystyle y=(x^4-5x^3+7)^6$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle y=\cos(2\pi x)$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle y=e^{3x^2}$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $\displaystyle y=\sin(3x-5)$
 % Collection 3.24 (sine of a square)
 \rateditem{1} $\displaystyle y=\sin(x^2)$
+% MAT 125 Fall 2019 midterm 2
+\rateditem{1} $\displaystyle y=\tan(4x^2+9)$
+% MAT 125 Fall 2019 final
+\rateditem{1} $\displaystyle y=\sec(4x^3)$
+% MAT 131 Fall 2018 final
+\rateditem{1} $\displaystyle y=\tan(x^3-7)$
 % Collection 3.24 (exponential)
 \rateditem{1} $\displaystyle y=e^{\sin x}$
 % Collection 3.91d
 \rateditem{1} $\displaystyle y=\cos^2x$
 % Collection 3.96b
 \rateditem{1} $\displaystyle y=\sin^{10}x$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle y=3\sin^4 x$
 % Collection 3.24 (square of sine)
 \rateditem{1} $\displaystyle y=\sin^2 x$\newline Differentiate using the chain rule and then the product rule.
 % Collection 3.24 (square root), 3.27 (square root); original D7
 \rateditem{1} $\displaystyle F(x)=\sqrt{x^2+1}$
+% MAT 131 Spring 2020 midterm 1
+\rateditem{1} $\displaystyle y=\sqrt[3]{x^2-2x+1}$
 % Collection 3.65b
 \rateditem{1} $\displaystyle y=e^{e^x}$
 % Collection 3.65a
 \rateditem{1} $\displaystyle y=\ln(\ln x),\quad x>1$
+% MAT 125 Fall 2019 final
+\rateditem{1} $\displaystyle y=\ln\sqrt[3]x$
+% MAT 125 Spring 2008 practice final
+\rateditem{1} $\displaystyle y=(2x+2)^{100}$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle y=\cos(\ln x)$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle y=\ln|x|$
+% MAT 125 Fall 2016 final
+\rateditem{1} $\displaystyle y=5\cos^2 x+4\sin^2 x$
+% MAT 131 Spring 2018 midterm 1
+\rateditem{1} $\displaystyle y=\cos(5^x)$
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $\displaystyle y=(\ln x)^2$
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $\displaystyle y=x^3-\sin(x^2)$
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $\displaystyle y=xe^{x^2}$
+% MAT 131 Fall 2017 final
+\rateditem{1} $\displaystyle y=\frac1{\sqrt{1+x^2}}$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{1} $\displaystyle y=\sqrt[3]x+e^{3x^2}+3$
+% MAT 125 Fall 2014 final
+\rateditem{1} $\displaystyle y=\sqrt{1+\pi x^2}$
+% MAT 125 Fall 2014 final
+\rateditem{1} $\displaystyle y=\ln(1+\sqrt x)$
+% MAT 131 Fall 2012 practice
+\rateditem{1} $\displaystyle y=\sin(\sqrt{x^2+1})$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle y=\tan^4(4x+\pi)$
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $\displaystyle y=7^{x^2}$
+% MAT 125 Fall 2010 tutorial
+\rateditem{1} $\displaystyle y=e^{3\sin x}$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle y=\ln(2+\sin x)$
+% MAT 125 Spring 2009
+\rateditem{1} $\displaystyle y=e^{-x^2}$
+% MAT 125 Spring 2004
+\rateditem{1} $\displaystyle y=\cos(\sin x)$
+% MAT 125 Fall 2004 midterm 2
+\rateditem{1} $y=\sin(\pi\theta/180)$
+% MAT 125 Spring 1999 midterm 2
+\rateditem{1} $\displaystyle y=e^{3\sqrt x}$
+% MAT 131 Fall 2008 midterms
+\rateditem{1} $\displaystyle y=\sin(x^2)-\cos(2x)$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=\sqrt[3]{1+\pi x^2}$
+% MAT 125 Spring 2007
+\rateditem{1} $y=\cos(\pi \theta/180)$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\sin(x^{-2}+\ln x)$
+% MAT 131 Fall 2007
+\rateditem{1} $\displaystyle y=\cos(e^x)$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=e^{\sqrt{x+3}}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=e^{\sqrt x}$
+% MAT 125 Fall 2002
+\rateditem{1} $\displaystyle y=10^{x+1}$
+% MAT 131 Fall 2003
+\rateditem{1} $\displaystyle y=\sin(e^x)$
+% MAT 131 Fall 2002
+\rateditem{1} $\displaystyle y=\sqrt{25-x^2}$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle y=(x+3)^{20}$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle y=e^{5x+7}$
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle y=\ln(x^5)$
+% MAT 131 Fall 2000
+\rateditem{1} $\displaystyle y=\tan^3 x$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=\frac1{1+x^2}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=e^{-0.05x}$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=\ln(1+x^2)$
+% MAT 125 Fall 1999
+\rateditem{1} $\displaystyle y=\sin(x^2+1)$
+% MAT 131 Practice exams
+\rateditem{1} $\displaystyle y=\arcsin(x/\pi)$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=\sin(3x)$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=\tan(2x)$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=\sec(2^x)$
+% MAT 131 Fall 1999
+\rateditem{1} $\displaystyle y=(x^3+x-1)^{101}$
+% MAT 131 Fall 1999
+\rateditem{1} $y=Ae^{kt}+Be^{-kt}$, with $A,B,k$ constant.
+% MAT 131 Fall 1999
+\rateditem{1} $f(y)=\sqrt{1+\sin(y/2)}$
+% MAT 131 Fall 1999
+\rateditem{1} $f(z)=e^{\cos z}$
+% MAT 125 Spring 2020
+\rateditem{1} $\displaystyle y=\sin(5x+3)$
+% MAT 125 Summer 2016
+\rateditem{1} $\displaystyle y=\sin(\cos x)$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle y=\ln(x^2+5)$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $y=\tan(\pi-4\theta)$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle y=\sin(\ln(11x))$
+% MAT 125 Fall 2004 homework
+\rateditem{1} $\displaystyle y=\sqrt[3]{\ln x}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=\sqrt{1-x^2}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=e^{2x}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=\ln(3x)$
+% MAT 125 Spring 2006
+\rateditem{1} $\displaystyle y=(2x+2)^{30}$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\cos(\sqrt x)$
+% MAT 125 Second midterm practice
+\rateditem{1} $y=u \ln u$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\ln(\sec(5x))$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle y=\ln(\tan x)$
+% MAT 125 Fall 2009
+\rateditem{1} $y=e^{\sin(2t)}$
+% MAT 125 Sample final
+\rateditem{1} $\displaystyle y=\sqrt{1+\ln(2x)}$
+% MAT 125 Spring 2015
+\rateditem{1} $F(t)=e^{10/t}+e^{10t}$
+% MAT 125 Fall 2015
+\rateditem{1} $\displaystyle y=\sqrt{3+\cos x}-\ln(\ln x-2)$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=(x^2+4x+1)^3$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=(8x^3+7)^6$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=(10x^8+6x+1)^4$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=\sqrt{9-3x}$
+% MAT 125 Basic derivatives
+\rateditem{1} $\displaystyle y=e^{x/4}$
+% MAT 125 Summer 2014
+\rateditem{1} $\displaystyle y=(\ln x)^6$
+% MAT 125 Summer 2014
+\rateditem{1} $\displaystyle y=x^2-\sin(x^3)$
+% MAT 126 Fall 2020
+\rateditem{1} $\displaystyle y=(x^2+5)^3$
+% MAT 126 Homework
+\rateditem{1} $\displaystyle y=\ln \sqrt x$
+% MAT 126 Homework
+\rateditem{1} $\displaystyle y=\ln(\tan^2x)$
+% MAT 125 Fall 2024 final
+\rateditem{2} $\displaystyle y=\ln(5x^2+3x-2)$
 % Collection 3.30 (logarithm of sine)
 \rateditem{2} $\displaystyle y=\ln(\sin x)$
 % Collection 3.30 (square root of logarithm)
 \rateditem{2} $\displaystyle y=\sqrt{\ln x}$
 % Collection 3.26 (cube root)
 \rateditem{2} $\displaystyle f(x)=\frac1{\sqrt[3]{x^2+x+1}}$
+% MAT 131 Summer 2019 midterm
+\rateditem{2} $\displaystyle y=e^{\sin(3x)}$
 % Collection 3.26 (exponential of cosine)
 \rateditem{2} $\displaystyle y=e^{\cos(2\theta)}$
+% MAT 125 Spring 2018 final
+\rateditem{2} $\displaystyle y=\cos(\ln(2x))$
 % Collection 3.67b
 \rateditem{2} $\displaystyle y=\bigl(\ln(x^2)\bigr)^2$
 % original D2
@@ -288,30 +1246,272 @@ State the domain of each function and find its derivative.
 \rateditem{2} $\displaystyle y=\cos\!\bigl(\ln(\sin x)\bigr)$
 % Collection 3.26 (power of a quotient)
 \rateditem{2} $\displaystyle g(t)=\left(\frac{t-2}{2t+1}\right)^9$
+% MAT 131 Summer 2019 midterm
+\rateditem{2} $h(x)=\sqrt{4+3f(x)}$. If $f(1)=7$ and $f'(1)=4$, find $h'(1)$.
+% MAT 125 Spring 2018 final
+\rateditem{2} $\displaystyle y=5(x^5-\sin x+\sqrt{x})^{10}$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{2} $\displaystyle y=\sin(xe^x)$
+% MAT 125 Spring 2005 midterm 2 practice
+\rateditem{2} $\displaystyle y=\sqrt{\cos(x^2)}$
+% MAT 125 Spring 2008 practice final
+\rateditem{2} $\displaystyle y=\sqrt{1+e^{2x}}$
+% MAT 131 Spring 2004 final review
+\rateditem{2} $\displaystyle y=\ln(\cos x)$
+% MAT 131 Spring 2004 final review
+\rateditem{2} $\displaystyle y=\sqrt[3]{\frac{x^2+2x}{x^5-27}}$
+% MAT 131 Spring 2004 final review
+\rateditem{2} $\displaystyle y=\sin(\ln|x|)$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle y=\ln(\sqrt{x+3})$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle y=\sqrt{\frac{x^2+1}{x^2-1}}$
+% MAT 125 Fall 2016 final
+\rateditem{2} $\displaystyle y=\ln(1+\tan x)$
+% MAT 125 Summer 2016 final and practice
+\rateditem{2} $\displaystyle y=\left(\frac{2x+1}{x-1}\right)^3$
+% MAT 131 Fall 2017 final
+\rateditem{2} $\displaystyle y=\tan((2x+3)^3)$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle y=\sec^2(x^3+2x)$
+% MAT 131 Fall 1998 review
+\rateditem{2} $\displaystyle y=\sin(\cos(2x+1))$
+% MAT 131 Fall 1998 review
+\rateditem{2} $\displaystyle y=e^{\cos x}$
+% MAT 125 Fall 2013 midterms
+\rateditem{2} $\displaystyle y=\sqrt{2+\sin^2 x}$
+% MAT 131 Fall 2021 and 2022 practice
+\rateditem{2} $\displaystyle y=\ln(-x+\sqrt{x^2-1})$
+% MAT 125 Spring 1999 midterm 2
+\rateditem{2} $\displaystyle y=\left(\frac{x-3}{x+2}\right)^2$
+% MAT 125 Spring 2007
+\rateditem{2} $\displaystyle y=\left(\frac{x^2}{2+x^3}\right)^5$
+% MAT 125 Spring 2007
+\rateditem{2} $\displaystyle y=\sqrt{1+\ln(4x+2)}$
+% MAT 125 Spring 2005
+\rateditem{2} $\displaystyle y=\cos\!\left(\frac{\ln x}{1+x}\right)$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle y=\ln(\sqrt{x^2+1})$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle y=\sqrt{1-\cos^2 x}$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle y=e^{(\ln x)^2}$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle y=\sqrt{e^{2x}+2+e^{-2x}}$
+% MAT 125 Fall 2002
+\rateditem{2} $\displaystyle y=\left(\frac{x+1}{x-1}\right)^3$
+% MAT 131 Fall 2002
+\rateditem{2} $\displaystyle y=e^{\sin^2 x}$
+% MAT 131 Fall 2000
+\rateditem{2} $\displaystyle y=\cos(e^{x^2})$
+% MAT 125 Fall 2000
+\rateditem{2} $\displaystyle y=2^{\sin^2 x}$
+% MAT 125 Fall 2000
+\rateditem{2} $\displaystyle y=e^{\tan x}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=\sqrt{\tan(x^3)}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=\sqrt{\tan^3 x}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=\ln \sqrt{x^2+1}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=\log_5(\log_2 x)$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=3^{4^x}$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=\arctan(\cos x)$
+% MAT 131 Fall 2018
+\rateditem{2} $f(t)=\left(\frac{t^2+1}{t^4+2}\right)^4$
+% MAT 131 Fall 2018
+\rateditem{2} $y=\sqrt{1+\sqrt{1+w}}$
+% MAT 125 Second midterm practice
+\rateditem{2} $\displaystyle y=\left(\frac{x^2}{\tan(2x)}\right)^3$
+% MAT 125 Second midterm practice
+\rateditem{2} $\displaystyle y=e^{x^2-\sqrt x}$
+% MAT 125 Fall 2014 practice
+\rateditem{2} $\displaystyle y=\cos(xe^x)$
+% MAT 125 Fall 2014 practice
+\rateditem{2} $\displaystyle y=\sqrt{\sin(1/x)}$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle y=e^{\tan(2x)}$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle y=\sqrt{\frac{2x+3}{2x-3}}$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle y=\ln\left(\frac{2x+5}{(x-3)^2}\right)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\tan^4\left(\frac{3x-1}{x^2}\right)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=e^{3\sec x}$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\ln(4x^2+8x)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\ln(1+\csc x)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\sqrt{\frac{4x-2}{5x+1}}$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=5(x^3-\cos x+\sqrt2)^{30}$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=(\sin x+\cos x)^{2/3}$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=\sec^4(\pi x)$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=\tan^2(\sin x)$
+% MAT 125 Basic derivatives
+\rateditem{2} $\displaystyle y=(\sin(2x)+\cos(2x))^2$
+% MAT 131 Fall 2018
+\rateditem{2} $\displaystyle y=\left(\frac{x^2+7}{x^3-6}\right)^2$
+% MAT 131 Fall 2018
+\rateditem{2} $f(t)=\left(\frac{t-1}{t^2-6}\right)^2$
+% MAT 131 Fall 2016
+\rateditem{2} $\displaystyle y=\tan(e^{1/x})$
+% MAT 125 Fall 2019 and Spring 2019 versions
+\rateditem{2} $\displaystyle y=e^{1/\sqrt x}$
+% MAT 125 Summer 2014
+\rateditem{2} $\displaystyle y=\left(\frac{3x+1}{x-2}\right)^3$
+% MAT 126 Homework
+\rateditem{2} $u=\sqrt[3]{1+\tan t}$
+% MAT 126 Homework
+\rateditem{2} $y=3\cot(n\theta)$, with $n$ constant.
+% MAT 126 Homework
+\rateditem{2} $G(y)=\left(\frac{y^3}{y+1}\right)^5$
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{2} $\displaystyle y=\cot \sqrt{x^2+1}$
 % original D5
 \rateditem{3} $\displaystyle y=e^{1/\cos(\sqrt{x})}$
+% MAT 125 Fall 2006 practice final
+\rateditem{3} $\displaystyle y=e^{2\tan(\sqrt x)}$
 \end{enumerate}
 \end{multicols}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Find a tangent line using differentiation rules.}
 For each function and input $a$, identify the rules you use, find $f'(a)$, and give the tangent line in slope-intercept form. Sketch the curve and its tangent near the point of contact.
 \begin{multicols}{2}
 \begin{enumerate}
+% MAT 125 Fall 2017 final
+\rateditem{0} $f(x)=x^2$, $a=3$.
+% MAT 125 Summer 2016 midterm
+\rateditem{0} $f(x)=x^2-2x$, $a=1$.
 % Collection 3.92 (cubic)
 \rateditem{1} $f(x)=x^3+2x+3$, $a=1$.
+% MAT 125 Fall 2024 final
+\rateditem{1} $f(x)=2x^4+5x^2+3$, $a=2$.
+% MAT 125 Fall 2024 final
+\rateditem{1} $f(x)=3x^3-x^2+6$, $a=2$.
+% MAT 131 Fall 2018 midterm 1
+\rateditem{1} $f(x)=4x^2-x+11$, $a=2$.
 % Collection 3.15
 \rateditem{1} $f(x)=\sqrt[4]{x}$, $a=1$.
 % Collection 3.92 (exponential)
 \rateditem{1} $f(x)=e^{3x}+x$, $a=0$.
+% MAT 131 Fall 2019 final
+\rateditem{1} $f(x)=e^{-2x}$, $a=1$. Also sketch $f'$.
+% MAT 125 Fall 2006 practice 2
+\rateditem{1} $f(x)=\sin x-5x$, $a=0$.
 % Collection 3.43(a)
 \rateditem{1} $f(x)=(x+1)(x^2+1)$, $a=2$.
 % Collection 3.41(b)
 \rateditem{1} $f(x)=e^{x+1}e^{x-1}$, $a=0$.
 % Collection 3.39(b)
 \rateditem{1} $f(x)=e^{-2x}/e^{-x}$, $a=0$.
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $f(x)=\frac3{\sqrt2}\sec x$, $a=\pi/4$.
+% MAT 125 Spring 2018 final
+\rateditem{1} $f(x)=\sin(\pi x/2)+x^2$, $a=1$.
+% MAT 131 Spring 2008 review
+\rateditem{1} $f(x)=e^{2x}+2\sin(\pi x)$, $a=0$.
 % Collection 3.39(a)
 \rateditem{1} $\displaystyle f(x)=\frac{x^2+1}{x-1}$, $a=2$.
+% MAT 125 Fall 2016 midterm 2
+\rateditem{1} $f(x)=2\tan x$, $a=\pi/4$.
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $f(x)=x^3-2x$, $a=1$.
+% MAT 125 Fall 2015
+\rateditem{1} $f(x)=\cos x$, $a=\pi/3$.
+% MAT 131 Fall 1998 sample final
+\rateditem{1} $f(x)=3x^2+2x+1$, $a=1$.
+% MAT 131 Fall 1998 sample midterm
+\rateditem{1} $f(x)=x^2-4\sqrt x$, $a=4$.
+% MAT 131 Spring 2016 midterms
+\rateditem{1} $f(x)=e^{2x}+3x^2+7x+1$, $a=0$.
+% MAT 125 Spring 2009 midterm 2
+\rateditem{1} $f(x)=\sqrt x$, $a=4$.
+% MAT 125 Fall 2008
+\rateditem{1} $f(x)=2x^3-4x+4$, $a=1$.
+% MAT 125 Fall 2008
+\rateditem{1} $f(x)=3x^4-3x-\sin(\pi x)$, $a=1$.
+% MAT 125 Spring 2008
+\rateditem{1} $f(x)=2\sqrt x+x^3-2$, $a=1$. Also show that $f$ has a zero in $(0,1)$.
+% MAT 125 Spring 2008
+\rateditem{1} $f(x)=\cot x$, $a=\pi/4$.
+% MAT 125 Spring 2007
+\rateditem{1} $f(x)=3x^4-2x+\sqrt x$, $a=1$.
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=\frac2x$, $a=2$.
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=2\sqrt{x+1}$, $a=3$.
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=\ln(\sin x+1)$, $a=0$.
+% MAT 131 Fall 2002
+\rateditem{1} $f(x)=\sqrt[3]x$, $a=1$.
+% MAT 125 Spring 2002
+\rateditem{1} $f(x)=\cos x$, $a=\pi/6$.
+% MAT 131 Fall 2000
+\rateditem{1} $f(x)=x^{1/4}$, $a=16$.
+% MAT 125 Fall 2000
+\rateditem{1} $f(x)=\ln((x+1)^2)$, $a=0$.
+% MAT 125 Fall 1998
+\rateditem{1} $f(x)=-3x^2/4+3x/2+3$, $a=2$. Also find the tangent's $y$-intercept.
+% MAT 125 Fall 1998
+\rateditem{1} $f(x)=2e^{3x}-4x$, $a=0$.
+% MAT 131 Fall 1999
+\rateditem{1} $f(x)=\frac1{1+x^2}$, $a=2$.
+% MAT 131 Fall 2018
+\rateditem{1} $f(x)=\sec x$, $a=\pi/3$.
+% MAT 125 Fall 2004 homework
+\rateditem{1} $f(x)=4x^2-4x$, $a=2$.
+% MAT 125 Fall 2004 homework
+\rateditem{1} $f(x)=\frac{2x}{x+1}$, $a=0$.
+% MAT 125 Spring 1999
+\rateditem{1} $f(x)=x^3+2x^2-5$, $a=1$.
+% MAT 125 Second midterm practice
+\rateditem{1} $f(x)=3x^4-x+\sqrt x$, $a=1$.
+% MAT 125 Fall 2014 practice
+\rateditem{1} $f(x)=\sin x-5x^2+3$, $a=0$.
+% MAT 125 Spring 2014
+\rateditem{1} $f(x)=7x^2-9/x$, $a=1$.
+% MAT 125 Spring 2014
+\rateditem{1} $f(x)=\sin(4x)$, $a=\pi/16$.
+% MAT 125 Sample final
+\rateditem{1} $f(x)=\cos(2x)$, $a=\pi/6$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=\tan(3x)$, $a=\pi/12$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=e^{x^2}$, $a=1$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=\cos(\pi x)$, $a=1/6$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=\sqrt[3]{3x+5}$, $a=1$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=4-2/x$, $a=1$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=\ln x+\sin(\pi x/2)$, $a=1$.
+% MAT 125 Spring 2015
+\rateditem{1} $f(x)=5x^2-8x+2$, $a=1$.
+% MAT 125 Fall 2015
+\rateditem{1} $f(x)=\tan x$, $a=0$.
+% MAT 131 Fall 2018
+\rateditem{1} $f(x)=\sin(2x)$, $a=\pi$. Also give the normal line.
+% MAT 125 Summer 2014
+\rateditem{1} $f(x)=x^3-2x-1$, $a=1$.
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{1} $f(x)=\sqrt{x+1}$, $a=8$.
+% MAT 126 Spring 2003
+\rateditem{1} $f(x)=\frac1{1+x^2}$, $a=-1$.
+% MAT 125 Fall 2002
+\rateditem{1} $f(x)=1/x$, $a=-1$.
+% MAT 125 Fall 2024 homework
+\rateditem{2} $f(x)=\arctan(\sqrt{x})$, $a=1$.
 % Collection 3.37(b)
 \rateditem{2} $\displaystyle f(x)=\frac1{(e^x+1)^2}$, $a=0$.
 % Collection 3.20 (tangent)
@@ -320,25 +1520,89 @@ For each function and input $a$, identify the rules you use, find $f'(a)$, and g
 \rateditem{2} $\displaystyle f(x)=\frac{1-e^x}{1+e^x}$, $a=0$.
 % Collection 3.37(a)
 \rateditem{2} $\displaystyle f(x)=\frac{\sqrt{-x}}{x+1}$, $a=-4$.
+% MAT 125 Fall 2019 midterm 1
+\rateditem{2} $f(x)=2x^3-6x^2+6x+7$, $a=2$. Where is the tangent parallel to $y=24x+9$?
+% MAT 125 Spring 2019 final
+\rateditem{2} $f(x)=\ln\!\left(\frac{3x^2-2}{x^4}\right)$, $a=1$.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $f(x)=\frac{3}{1+e^{2x}}$, $a=0$.
+% MAT 131 Fall 2016 midterm 2
+\rateditem{2} $f(x)=e^{2x}\cos x$, $a=\pi/2$.
+% MAT 125 Spring 1999 midterm 2
+\rateditem{2} $f(x)=e^{3x^2+1}$, $a=1$. Also find $f''(x)$.
+% MAT 131 Spring 2006 midterm 2
+\rateditem{2} $f(x)=e^{e^x-e^{-x}}$, $a=0$. Where does the tangent cross the $x$-axis?
+% MAT 131 Fall 1999
+\rateditem{2} $f(x)=\sqrt{1-x^2}$, $a=1/2$.
+% MAT 125 Spring 1999
+\rateditem{2} $f(x)=(x^2+1)^2 e^x$, $a=0$. Where, if anywhere, is the tangent horizontal? Also find $f''(4)$.
+% MAT 125 Fall 1998
+\rateditem{2} $f(x)=x^3-9x$, $a=1$. Where else does the tangent meet the curve?
+% MAT 125 Fall 2004 homework
+\rateditem{2} $f(x)=x^3-7x+8$, $a=1$. Find the other point where the tangent is parallel to this one.
+% MAT 125 Second midterm practice
+\rateditem{2} $f(x)=x \cos(\pi x)+1$, $a=1$. Also find $f''(2)$ and determine the concavity at $2$.
+% MAT 125 Fall 2009
+\rateditem{2} $f(x)=2x^3-5x+2$, $a=1$. Compare the tangent slope with the secant slope on $[0,1]$. Identify the concavity at $1$.
+% MAT 125 Practice problems
+\rateditem{2} $f(x)=x^x$, $a=1$.
+% MAT 125 Practice problems
+\rateditem{2} $f(x)=3\arccos(x/2)$, $a=1$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Find where a tangent line meets a condition.}
-Find every tangent line that meets the given condition. Give its equation and the coordinates of each point of tangency.
+Find the requested tangent line or curve. Give the coordinates of every point of tangency.
 \begin{enumerate}
 \rateditem{1} $y=x^2-4x$. The tangent has slope $2$.
 \rateditem{1} $y=x^3-3x$. The tangent is horizontal.
+% MAT 125 Fall 2024 homework
+\rateditem{1} $y=-2\cos x$ on $[-\pi/2,3\pi/2]$. The tangent is horizontal.
+% MAT 125 Spring 2015
+\rateditem{1} $y=x^2-8x+11$. The tangent has slope $1$.
+% MAT 125 Spring 2015
+\rateditem{1} $y=4x^2+16x-2$. The tangent has slope $4$.
+% MAT 131 Spring 2019 midterm 1
+\rateditem{2} $y=3x^2-x+1$. The tangent makes a $45^\circ$ angle with the positive $x$-axis.
 \rateditem{2} $y=e^{2x}$. The tangent is parallel to $y=4x-1$.
 \rateditem{2} $y=x+8/x$. The tangent is perpendicular to $y=x+2$.
+% MAT 131 Spring 2008 midterms
+\rateditem{2} Let $h=f\circ g$. Given $f(3)=5$, $f'(3)=-1$, $g(8)=3$, and $g'(8)=-2$, find the line tangent to $y=h(x)$ at $x=8$.
+% MAT 131 Fall 2013
+\rateditem{2} $y=[\ln(x+4)]^2$. The tangent is horizontal.
+% MAT 125 Spring 2009 midterm 2
+\rateditem{2} $y=x^3+7x+3$. Consider slopes $0$ and $10$.
+% MAT 125 Spring 2009 midterm 2
+\rateditem{2} $y=x^3+9x^2-21x+1$. Consider slopes $0$ and $3$.
+% MAT 125 Fall 1999
+\rateditem{2} $y=1/x$. The tangent has slope $-1/4$.
+% MAT 125 Spring 2014
+\rateditem{2} $y=x^3-6x^2-30x+4$. The tangent has slope $-15$.
+% MAT 125 Spring 2015
+\rateditem{2} Can any tangent to $y=4x^2-x-1$ pass through the origin?
+% MAT 125 Spring 2015
+\rateditem{2} $y=x^3-12x^2+30x+1$. The tangent has slope $9$.
+% MAT 125 Spring 2015
+\rateditem{2} $y=2x^3+9x^2-20x$. The tangent has slope $4$.
+% MAT 131 Spring 2020 midterm 1
+\rateditem{3} The line $y=3x-1$ is tangent at $(1,2)$ to a parabola $y=ax^2+bx+c$ through $(0,1)$. Find the parabola.
 % Collection 3.22 (horizontal tangents)
 \rateditem{3} $\displaystyle y=\frac{\sec x}{1+\tan x}$. The tangent is horizontal.
 % Collection 3.52
 \rateditem{3} $y=x^2$. The tangent passes through $(3,5)$.
+% MAT 131 Fall 2018
+\rateditem{3} A tangent to $y=1/x$ at $(a,1/a)$, $a>0$, forms a triangle with the axes. Find its area. Does it depend on $a$?
 \rateditem{4} The same line is tangent to both $y=x^2$ and $y=-(x-2)^2$.
+% MAT 125 Practice problems
+\rateditem{4} Which tangents to $y=x/(x^2+1)$ pass through $(1,3)$? Determine how many there are and estimate each point of tangency.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Explain where differentiation rules come from.}
 \begin{enumerate}
+% MAT 126 Fall 2020
+\rateditem{0} State the sum, product, quotient, power, and chain rules. Specify when each applies.
 % Collection 3.3
 \rateditem{2} Find the derivative of $\sin(2x)$ and write your answer using only $\sin x$ and $\cos x$. Now differentiate $2\sin x\cos x$. Why must the answers agree?
 % Collection 3.21 (tangent), 3.22 (reciprocals), 3.60
@@ -360,6 +1624,10 @@ Find every tangent line that meets the given condition. Give its equation and th
 \end{aligned}
 \]
 Starting with the difference quotient for $S$, show that $S'(x)=C(x)$. Then do the same for $C$ to show that $C'(x)=S(x)$.
+% MAT 131 Fall 2022
+\rateditem{3} Let $f(x)=x^n$, where $n$ is a nonnegative integer. For $a\ne0$, evaluate $\displaystyle \lim_{q\to1}\frac{f(qa)-f(a)}{qa-a}$ and explain why this gives $f'(a)$.
+% MAT 131 Fall 2022
+\rateditem{3} For $c>0$ and $g(x)=f(cx)$, prove $g'(x)=cf'(cx)$ from the limit definition of the derivative.
 % Collection 3.69
 \rateditem{4} Let $f(x)=x^r$, where $r$ is any real number. Prove that $f'(b)=rb^{r-1}$ for every $b>0$.
 \begin{enumerate}[label=(\alph*)]
@@ -368,40 +1636,95 @@ Starting with the difference quotient for $S$, show that $S'(x)=C(x)$. Then do t
 \item Use $\lim_{h\to0}\tfrac{c^h-1}{h}=\ln c$ to evaluate $\lim_{h\to0}\tfrac{(2^r)^h-1}{h}$ and $\lim_{h\to0}\tfrac{2^h-1}{h}$.
 \item Divide the first limit in (c) by the second. Use this ratio in (b) to finish the proof.
 \end{enumerate}
+% MAT 131 Fall 2022
+\rateditem{4} Let $F_n=f_1\cdots f_n$, where each factor is differentiable and never zero. Express $F_n'/F_n$ in terms of $f_i'/f_i$ for $n=2,3,4$. State and prove a formula for arbitrary $n$.
+% MAT 131 Fall 2022
+\rateditem{5} Starting with the derivative of $\ln x$ at $1$, find $\lim_{h\to0}(1+h)^{1/h}$. Expand $(1+1/n)^n$. As $n$ grows, what does the term of fixed index $m$ approach? Explain what series for $e$ this suggests.
 \end{enumerate}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Find higher derivatives and recognize patterns.}
 Find the first two derivatives of each function, along with any higher derivatives requested.
 \begin{multicols}{2}
 \begin{enumerate}
 % Collection 3.25 (polynomial)
-\rateditem{0} $y=x^3+2x^2-16x$. Continue through the fifth derivative.
+\rateditem{0} $y=x^3+2x^2-16x$. Continue through the fifth derivative. Find $y^{(100)}$.
 \rateditem{0} $f(x)=x^5+x^4+\pi^3+x^2+x+1$
 \rateditem{0} $f(x)=3x^3-4/x^2$
+% MAT 125 Fall 2019 midterm 1
+\rateditem{0} $f(x)=4/x$. Find $f''(2)$.
+% MAT 131 Fall 2018 midterm 1
+\rateditem{0} $\displaystyle f(x)=5e^x-3x^2$
 % Collection 3.16 (exponential)
 \rateditem{0} $f(x)=e^x-2x^2$. Also find $f'''$.
 % Collection 3.25 (sine)
-\rateditem{0} $y=\sin x$. Continue through the fifth derivative.
-\rateditem{1} $f(x)=x\sin x$
+\rateditem{0} $y=\sin x$. Continue through the fifth derivative. Find $y^{(100)}$.
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $y=2\sin x+\cos x$. Find $y^{(4)}$.
+\rateditem{1} $f(x)=x\sin x$. Verify that $f''(x)+f(x)=2\cos x$.
 \rateditem{1} $f(x)=x^{70}$. Find $f^{(100)}$.
 \rateditem{1} $f(x)=-\cos x$. Find $f^{(100)}$.
+% MAT 125 Fall 2006 practice 2
+\rateditem{1} $\displaystyle f(x)=\cos(x^4)$
+% MAT 125 Fall 2006 practice 2
+\rateditem{1} $f(x)=\tan x$. Find $f''(\pi/6)$.
+% MAT 125 Spring 2002
+\rateditem{1} $\displaystyle f(x)=\cos(3x)$
+% MAT 125 Spring 2002
+\rateditem{1} $f(x)=(e^x)^2$. Find $f'''(x)$.
+% MAT 125 Fall 1998
+\rateditem{1} $\displaystyle f(x)=xe^{3x}$
+% MAT 125 Fall 2009
+\rateditem{1} $\displaystyle f(x)=x \ln(2x)$
+% MAT 125 Fall 2014 practice
+\rateditem{1} $\displaystyle f(x)=x^4+7x+3e^x$
+% MAT 125 Spring 2016
+\rateditem{1} $\displaystyle f(x)=x \ln(3x)$
+% MAT 125 Fall 2006 practice 2
+\rateditem{2} $\displaystyle f(x)=x^4+7x+3e^{x^3}$
 \rateditem{2} $f(x)=2^{-x}$. Find $f^{(100)}$.
 % Collection 3.99
 \rateditem{2} $f(x)=\sin x+\cos x$. Find $f^{(101)}$.
 \rateditem{2} $f(x)=(x^2+3)/(x-4)$
 \rateditem{2} $f(x)=x^2\cos x+x\tan x$
 \rateditem{2} $f(x)=e^x\sin x\cos x$
+% MAT 125 Fall 2006 practice final
+\rateditem{2} $\displaystyle f(x)=\frac{e^x}{(x+1)^3}$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $f(x)=\sin(2x)+\cos(4x)$. Find $f^{(4)}(x)$.
+% MAT 131 Spring 2008 midterms
+\rateditem{2} $f(x)=\cos x+e^x$. Find $f^{(22)}(x)$.
+% MAT 131 Spring 2008 midterms
+\rateditem{2} Find a cubic polynomial with $f(0)=1$, $f'(0)=2$, $f''(0)=3$, and $f'''(0)=4$.
+% MAT 125 Fall 2000
+\rateditem{2} $f(x)=2e^x-5\sin x+7x^5$. Find $f^{(99)}(x)$.
+% MAT 125 Spring 1999
+\rateditem{2} $\displaystyle f(x)=2x^2+xe^x$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle f(x)=(1+x^3)^{-1}$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle f(x)=x^2e^{2x}$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle f(x)=x \ln(x^6)$
+% MAT 125 Spring 2018
+\rateditem{2} $\displaystyle f(x)=xe^{-2x}$
+% MAT 131 Fall 2018
+\rateditem{2} $f(x)=e^x \cos x$. Also find $f'''(x)$.
 % Collection 3.18 (first product); original 100th derivative
 \rateditem{3} $f(x)=xe^x$. Find $f^{(100)}$.
+% MAT 131 Fall 2018
+\rateditem{3} $f(x)=(1+x^4)^2(x^{10}-x^{11}+x^{23})$. Find $f^{(30)}$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{True or false? Derivatives and symmetry.}
 Assume $f$ is differentiable on $\mathbb R$. Justify each true statement and give a counterexample to each false one.
 \begin{enumerate}
 % Collection 3.34(e)
 \rateditem{1} If $f$ is odd, then $f'(0)=0$.
+% MAT 131 Fall 2008 midterms
+\rateditem{2} If $f$ is odd, so is $f\circ f$.
 % Collection 3.33(e)
 \rateditem{3} If $f$ is even, then $f'(0)=0$.
 % Collection 3.32(e), 3.79(b)
@@ -410,6 +1733,7 @@ Assume $f$ is differentiable on $\mathbb R$. Justify each true statement and giv
 \rateditem{3} If $f$ is odd, then $f'$ is even.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Derivatives of implicitly defined functions.}
 Find $dy/dx$ where it exists. Give each answer in terms of $x$ and $y$.
 \begin{multicols}{2}
@@ -418,43 +1742,204 @@ Find $dy/dx$ where it exists. Give each answer in terms of $x$ and $y$.
 \rateditem{1} $x^2+4y^2=5$
 % Collection 3.67(g)
 \rateditem{1} $x^p+y^p=1$, where $p>1$ is a real constant.
+% MAT 125 Fall 2016 final
+\rateditem{1} $4x^2+3y^2-8=x^3+5y^3$
+% MAT 125 Summer 2016
+\rateditem{1} $x^3+y^2=1$
 % Collection 3.28
 \rateditem{2} $x^3+y^3=6xy$
+% MAT 125 Fall 2024 homework
+\rateditem{2} $7x^2-5xy+y^3=3$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{2} $4x^3-5y^3+x^2+y^2=1$
 % Collection 3.75(i)
 \rateditem{2} $\sin(xy)=x^2-y^3$
 % Collection 3.28
 \rateditem{2} $\sin(x+y)=y^2\cos x$
+% MAT 125 Fall 2024 homework
+\rateditem{2} $e^x+e^y=x+y$
 % Collection 3.58
 \rateditem{2} $y-1/y=2x$, where $y=f(x)$ maps $(0,\infty)$ onto $(-1,0)$. Also find $\displaystyle\lim_{x\to0^+}\frac{x}{y-1}$.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\cos(x-y)=xe^x$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $x^3+x^2+4y^2=6$
+% MAT 125 Fall 2016 final
+\rateditem{2} $y^3+y=x^2-x$. Also find $d^2y/dx^2$.
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $x^4-y^4=3$. Also find $d^2y/dx^2$.
+% MAT 125 Summer 2016 final and practice
+\rateditem{2} $x^3-xy+y^2=3$
+% MAT 125 Summer 2016 final and practice
+\rateditem{2} $x^2-xy+y^3=7$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{2} $xy^2+y \tan x=2y$
+% MAT 125 Fall 2014 final
+\rateditem{2} $y=\sin(3x+4y)$
+% MAT 131 Summer 2014
+\rateditem{2} $x^2\cos y+\sin(2y)=7$
+% MAT 131 Summer 2014
+\rateditem{2} $\sin(xy)=x^2-y$
+% MAT 125 Fall 2010 tutorial
+\rateditem{2} $xy+\sin(xy)=2$
+% MAT 125 Fall 2010 tutorial
+\rateditem{2} $y=\cos(x+3y)$
+% MAT 125 Fall 2010 tutorial
+\rateditem{2} $(y+x^2)^2=x^5$
+% MAT 125 Fall 2010 tutorial
+\rateditem{2} $y=y^3x^2+x^3y^2$
+% MAT 131 Fall 2013
+\rateditem{2} $xy^4+x^2y=x+3y$
+% MAT 125 Fall 2010
+\rateditem{2} $xy+e^x+y^2=1$
+% MAT 125 Spring 1999
+\rateditem{2} $x^4+xy^3-y^2=4$
+% MAT 125 Spring 2014
+\rateditem{2} $3x^2+xy-y^4=1$
+% MAT 125 Spring 2014
+\rateditem{2} $x^3-5xy^2+y^3=1$
+% MAT 125 Spring 2014
+\rateditem{2} $x^2y^2-4y=1$
+% MAT 125 Spring 2014
+\rateditem{2} $y=xe^y$
+% MAT 125 Spring 2015
+\rateditem{2} $x^4+3x^2y^2-y^2=4$
+% MAT 125 Spring 2015
+\rateditem{2} $2x^2+7xy+3y^2=2$
+% MAT 125 Spring 2015
+\rateditem{2} $x^2+y^2=4xy$
+% MAT 125 Spring 2015
+\rateditem{2} $e^{x+y}=x^2$
+% MAT 125 Spring 2015
+\rateditem{2} $\sin(xy)=4x^2-1$
+% MAT 131 Fall 2016
+\rateditem{2} $e^x+x^2y^2=e^y$
 % Collection 3.28
 \rateditem{3} $x^4+y^4=16$. Also find $d^2y/dx^2$ in terms of $x$ and $y$.
+% MAT 125 Spring 2019 midterm 2
+\rateditem{3} $x^4-y^2=2y-2$. Also find $d^2y/dx^2$ at $(1,1)$.
+% MAT 125 Fall 2010 tutorial
+\rateditem{3} $x=\sqrt{x^2+y^2}$. On what interval does this relation define a differentiable function of $x$?
+% MAT 131 Practice exams
+\rateditem{3} $e^y+xy=e$. Evaluate both $dy/dx$ and $d^2y/dx^2$ at $x=0$. What do they tell you about the curve?
+% MAT 131 Practice exams
+\rateditem{3} $e^{x+y}=xy$. Also find the second derivative.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Tangent lines to implicit curves.}
-Find $dy/dx$ and the tangent line at the specified point. Give the line in slope-intercept form when possible.
+Find $dy/dx$ where it exists and give the tangent line at the specified point. Give the line in slope-intercept form when possible.
 \begin{multicols}{2}
 \begin{enumerate}
 % Collection 3.72
 \rateditem{1} $x^2+y^3=5$ at $(2,1)$.
 % Existing implicit tangent 3
 \rateditem{1} $\dfrac{(x-2)^2}{9}+\dfrac{(y-5)^2}{4}=1$ at $(2,7)$.
+% MAT 131 Summer 2019 final
+\rateditem{1} $x^2+y^2=25$ at $(3,4)$.
 % Collection 3.27 (circle)
 \rateditem{1} $x^2+y^2=9$ at $(1,2\sqrt{2})$.
+% MAT 125 Fall 2024 final
+\rateditem{1} $y^3+x=4x^2-2y-11$ at $(2,1)$.
 % Collection 3.97(b)
 \rateditem{2} $x^2-xy+y^2=4$ at $(2,2)$.
+% MAT 125 Fall 2019 midterm 2
+\rateditem{2} $3x^2-4xy+2y^2=11$ at $(3,2)$.
 % Collection 3.66
 \rateditem{2} $y+1/y=4x+2x^2$ at $(1/2,2)$.
 % Existing implicit tangent 1
 \rateditem{2} $xy^3=3x+4y$ at $(0,0)$.
+% MAT 131 Fall 2018 final
+\rateditem{2} $(x^2-1)^2=x+y^2$ at $(0,1)$.
 % Existing implicit tangent 5
 \rateditem{2} $y^4-4y^2=x^4-9x^2$ at $(3,-2)$.
 % Collection 3.97(a)
 \rateditem{2} $\sqrt[3]{x}+\sqrt[3]{y}=1$ at $(8,-1)$.
 % Existing implicit tangent 2
 \rateditem{2} $\tan(x+y)=\tan(xy)$ at $(0,0)$.
+% MAT 125 Fall 2019 final
+\rateditem{2} $\sec(\pi x)+\tan(\pi y)=y-2x$ at $(1,1)$.
 % Existing implicit tangent 6
 \rateditem{2} $\sin\!\left(\dfrac{\cos y}{\pi}\right)=3xy$ at $(0,\pi/2)$.
+% MAT 125 Spring 2019 midterm 2
+\rateditem{2} $3x^2-4xy^2+y^3=0$ at $(1,1)$.
+% MAT 125 Fall 2006 practice 2
+\rateditem{2} $xy+x^2y^3=10$ at $(1,2)$.
+% MAT 125 Spring 2008 practice final
+\rateditem{2} $y^2(y^2-4)=x^2(x^2-5)$ at $(0,-2)$.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $y^3=x^2(2-x)$ at $(1,1)$.
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $x^2y+xy^2=3x$ at $(2,1)$.
+% MAT 131 Fall 2018 midterm 2
+\rateditem{2} $\sin(x+y)=2x-2y$ at $(\pi,\pi)$.
+% MAT 125 Fall 2016 final
+\rateditem{2} $x^3+5x^2y-y^3=27$ at $(2,1)$.
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $3x^2+4xy^2+y^3=8$ at $(1,1)$.
+% MAT 131 Fall 1998 sample final
+\rateditem{2} $y^3-2xy+x^3=0$ at $(1,1)$.
+% MAT 131 Fall 1998 review
+\rateditem{2} $x^2-x=y^3-y$ at $(1,0)$.
+% MAT 131 Fall 1998 review
+\rateditem{2} $\sin x+\cos y=1$ at $(\pi/6,\pi/3)$.
+% MAT 125 Spring 2009
+\rateditem{2} $2y^2=x^3-3x$ at $(2,1)$. Locate all horizontal tangents as well.
+% MAT 125 Fall 2008
+\rateditem{2} $y^4+2xy+3x^4=2$ at $(-1,1)$.
+% MAT 125 Fall 2004 midterm 2
+\rateditem{2} $x^4+x^2+y^4=18$ at $(-1,-2)$.
+% MAT 131 Spring 2009
+\rateditem{2} $x^2+y^2=25$ at $(3,-4)$. Find $y''$ there as well. Explain what each derivative tells you about the circle at this point.
+% MAT 131 Spring 2006
+\rateditem{2} $xy^3+\frac{x^3}y=2$ at $(1,1)$.
+% MAT 131 Spring 2006 midterm 2
+\rateditem{2} $y^5-3xy^2=2x^2$ at $(-1,-1)$.
+% MAT 131 Fall 2000
+\rateditem{2} $e^{xy}+\ln(x+y)=1$ at $(0,1)$.
+% MAT 125 Fall 1998
+\rateditem{2} $x^2-xy+y^2=9$ at $(0,3)$.
+% MAT 125 Fall 1998
+\rateditem{2} $y^3+4xy-x^3=0$ at $(-2,2)$.
+% MAT 131 Practice exams
+\rateditem{2} $y^3-x^2\sin y=-1$ at $(0,-1)$.
+% MAT 131 Practice exams
+\rateditem{2} $x^2=y(y-1)(y+3)$ at $(6,3)$.
+% MAT 131 Fall 2018
+\rateditem{2} $y^2(y^2-3)=x^2(x^2-4)$ at $(2,\sqrt3)$.
+% MAT 125 Fall 2014 practice
+\rateditem{2} $y^2(y^2-4)=x^2(x^2-5)$ at $(\sqrt5,0)$.
+% MAT 125 Spring 2014
+\rateditem{2} $x^2-2xy+y^2=0$ at $(1,1)$.
+% MAT 125 Spring 2014
+\rateditem{2} $\ln(2x^2-y^2)=0$ at $(1,1)$.
+% MAT 125 Spring 2014
+\rateditem{2} $2\sin x-\cos y=\sqrt2$ at $(\pi/4,\pi/2)$.
+% MAT 125 Sample final
+\rateditem{2} $\frac4{x^2}+y^4=2$ at $(-2,1)$.
+% MAT 125 Spring 2015
+\rateditem{2} $\sin(xy)=x^2+y^2-\pi$ at $(0,\sqrt \pi)$.
+% MAT 125 Spring 2015
+\rateditem{2} $x^3+y^3+y=3$ at $(1,1)$.
+% MAT 125 Spring 2015
+\rateditem{2} $2xy-y^4=1$ at $(1,1)$.
+% MAT 125 Spring 2015
+\rateditem{2} $x^3-3y^4=4x^2y^3-6$ at $(1,1)$.
+% MAT 125 Spring 2016
+\rateditem{2} $y^2(y^2-4)=x^2(x^2-5)$ at $(\sqrt5,2)$.
+% MAT 125 Spring 2018
+\rateditem{2} $y^2(y^2-4)=x^2(x^2-5)$ at $(-\sqrt5,2)$.
+% MAT 131 Fall 2018
+\rateditem{2} $(x^2+y^2)^3=8x^2y^2$ at $(1,1)$.
+% MAT 131 Fall 2018
+\rateditem{2} $\sqrt x+\sqrt y=1$ at $(1/4,1/4)$.
+% MAT 125 Fall 2016 alternate versions
+\rateditem{2} $3x^2+4xy^2+2y^3=9$ at $(1,1)$.
+% MAT 125 Fall 2016 alternate versions
+\rateditem{2} $x^3+5x^2y-y^3=3$ at $(1,2)$.
+% MAT 132 Summer 2009 prerequisite exam
+\rateditem{2} $x^2+y^3+x \ln y=2$ at $(1,1)$.
 % Collection 3.71(c)
 \rateditem{3} $2(x^2+y^2)^2=25(x^2-y^2)$ at $(5\sqrt{3}/4,5/4)$.
 % Collection 3.87
@@ -463,21 +1948,46 @@ Find $dy/dx$ and the tangent line at the specified point. Give the line in slope
 \rateditem{3} $y^x=4x$ at $(4,2)$.
 % Collection 3.76
 \rateditem{3} $xy+e^y=e$ at $x=0$. Find the point on the curve and also compute $d^2y/dx^2$ there.
+% MAT 131 Spring 2004 final review
+\rateditem{3} $\sqrt{x}+\sqrt{y}=3$ at $(2,(3-\sqrt2)^2)$. Also find $y''$ and locate the tangent of slope $-1/2$.
+% MAT 131 Spring 2018 final
+\rateditem{3} $3(x^2+y^2)^2=25(x^2-y^2)$ at $(2,1)$.
+% MAT 131 Spring 2018 midterm 1
+\rateditem{3} $x^y=y^x$ at $(1,1)$.
+% MAT 125 Spring 2016 final
+\rateditem{3} $\frac{5y^2-2x}{4y^3-x^2}=x$ at $(1,1)$.
+% MAT 125 Written homework
+\rateditem{3} $3y-y^3=(x+2)(x-1)(x+4)(x-6)$ at $(-2,\sqrt3)$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Locate tangents with a specified slope.}
-Give both coordinates of every point that meets each condition.
+Give both coordinates of every point that meets the stated condition. Justify your answers.
 \begin{enumerate}
 % Collection 3.77
 \rateditem{2} Where does the tangent to $x^2+2y^2=1$ have slope $1$?
 % Collection 3.85
 \rateditem{3} For $y^2=x^3-3x-1$, find the tangent line at $(2,1)$ in slope-intercept form. Where does this curve have horizontal tangents?
+% MAT 125 Fall 2013 midterms
+\rateditem{3} Where does the ellipse $x^2+xy+y^2=5$ have a tangent of slope $2$?
+% MAT 131 Fall 2013
+\rateditem{3} Find all points on $x^2+2y^2=1$ at which the tangent has slope $1$.
+% MAT 125 Fall 2009
+\rateditem{3} For $x^2-xy+y^2=16$, find the tangent slope at every $x$-intercept. Where is the tangent horizontal?
+% MAT 125 Fall 2009
+\rateditem{3} For $y^2=x^3+3x^2$, find the tangent line at $(1,2)$ and all points with horizontal tangents.
+% MAT 131 Fall 2018
+\rateditem{3} Prove that at any point of a circle, the radius through the point is perpendicular to the tangent line. Include points with vertical tangents.
 % Existing implicit slope problems 1--3
 \rateditem{4} Where does $xy^2=x^2+2y$ have horizontal tangents? Vertical tangents? Among points with integer coordinates satisfying $|x|<3$ and $|y|<3$, where is the tangent perpendicular to $3y=6x+1$?
+% MAT 125 Fall 2006 practice final
+\rateditem{4} Show that $e^{x^2-y^2}\cos(2xy)=1$ and $e^{x^2-y^2}\sin(2xy)=0$ have perpendicular tangents at $(\sqrt\pi,\sqrt\pi)$. Find both tangent lines.
+% MAT 131 Fall 2018
+\rateditem{4} Prove that for every tangent to $\sqrt x+\sqrt y=\sqrt2$ at a point with $x,y>0$, the $x$- and $y$-intercepts add to $2$.
 \end{enumerate}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Implicit derivatives and reference triangles.}
 For each relation, find $dy/dx$ in terms of $x$ and $y$. Draw a right triangle for the reference angle $|y|$ and find its missing side. Express the requested trigonometric functions of $y$ in terms of $x$, then give $dy/dx$ in terms of $x$ alone.
 \begin{multicols}{2}
@@ -493,32 +2003,62 @@ For each relation, find $dy/dx$ in terms of $x$ and $y$. Draw a right triangle f
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Slopes of parametric curves.}
 \begin{enumerate}
 % Companion to Collection 3.6, adapted from the textbook's parametric example
 \rateditem{1} A curve is given by $x=\sin t$ and $y=t^2$. Find its tangent slope as a function of $t$ and its tangent line at $t=\pi/3$.
+% MAT 131 Fall 1998 sample final
+\rateditem{2} Find the slope of the curve $x=t-\sin(2\pi t)$, $y=\sqrt t+\cos(\pi t)$ at the point traced when $t=4$.
+% MAT 131 Fall 2008 midterms
+\rateditem{2} Find the tangent line to $x=1/(t+1)$, $y=1/(t-1)$ at $(1/3,1)$.
+% MAT 131 Fall 2007
+\rateditem{2} Find the tangent slope for $x=e^{2t}\cos t$, $y=e^{2t}\sin t$ at $t=-\pi/4$.
+% MAT 131 Practice exams
+\rateditem{2} Locate the horizontal and vertical tangents to the parametric curve $x=3t^2$, $y=3t-t^3$.
+% MAT 131 Fall 2016
+\rateditem{2} Find the tangent line to $x=-2t+2/\sin t$, $y=\cos t$ at $t=\pi/2$.
 % Collection 3.6
 \rateditem{3} Let $x(t)=(e^t+e^{-t})/2$ and $y(t)=(e^t-e^{-t})/2$ for all real $t$. Show that the tangent slope is $x(t)/y(t)$ whenever $t\ne0$. Show that the curve lies on $x^2-y^2=1$. Decide whether $y$ equals $+\sqrt{x^2-1}$ or $-\sqrt{x^2-1}$ when $t>0$ and when $t<0$. State which $x$-values occur in each case. Check that the slope from each branch agrees with the parametric slope.
+% MAT 131 Spring 2019 midterm 2
+\rateditem{3} Show that $x=t^3-t$, $y=t^2$ passes through $(0,1)$ twice. Find the two tangent lines and show that they are perpendicular.
+% MAT 131 Fall 2022
+\rateditem{5} Let $p>0$, $0<e<1$ and $r(\theta)=p/(1-e \cos \theta)$. For $x=r(\theta)\cos \theta$, $y=r(\theta)\sin \theta$, express the tangent slope in terms of $\theta$. Find the two angles in $(-\pi/2,\pi/2)$ where the tangent is horizontal. How far apart are those points?
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Logarithmic differentiation and variable powers.}
 Find and simplify each derivative.
 \begin{multicols}{2}
 \begin{enumerate}
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle f(x)=\ln(xe^{2x})$
+% MAT 131 Fall 2018 final
+\rateditem{1} $\displaystyle f(x)=\ln\!\frac{x}{e^{x^2}}$
 % Collection 3.30 (logarithm of a quotient)
 \rateditem{1} $\displaystyle f(x)=\ln\!\left(\frac{x+1}{\sqrt{x+2}}\right)$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $\displaystyle f(x)=\ln\!\frac{x^2+3}{x^2-5}$
 % Collection 3.30 (logarithm of powers)
 \rateditem{1} $\displaystyle f(x)=\ln\!\left(\frac{(2x-1)^3}{(1-3x)^4}\right)$
 % Collection 3.75h
 \rateditem{1} $\displaystyle f(x)=x^x$
+% MAT 131 Fall 2007
+\rateditem{1} $\displaystyle f(x)=(e^2)^{\sqrt x}$
+% MAT 125 Fall 2019 midterm 2
+\rateditem{2} $\displaystyle f(x)=\ln\!\frac{(x^2-4x+1)^3}{(5x^3+7x-4)^8}$
 % original D3
 \rateditem{2} $\displaystyle f(x)=\ln\!\left(\frac{(x^2-4x+1)^3}{(3x+5x^2)^8}\right)$
 % Collection 3.31 (product)
 \rateditem{2} $\displaystyle f(x)=(5x^2+1)^4(x^4-3)^6$
 % Collection 3.47b, 3.71a, 3.83b
 \rateditem{2} $\displaystyle f(x)=x^{\ln x}$
+% MAT 125 Fall 2024 homework
+\rateditem{2} $\displaystyle f(x)=x^{x^3}$
 % Collection 3.31 (variable power), 3.49b
 \rateditem{2} $\displaystyle f(x)=x^{\sqrt{x}}$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{2} $\displaystyle f(x)=x^{1-x^2}$
 % Collection 3.45b
 \rateditem{2} $\displaystyle f(x)=(\sqrt{x})^x$
 % original D15
@@ -537,6 +2077,32 @@ Find and simplify each derivative.
 \rateditem{2} $\displaystyle f(x)=(1+x^{-1})^x,\quad x>0$
 % original D14
 \rateditem{2} $\displaystyle f(x)=\sin(x^x)$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle f(x)=\frac{\sin^2 x \tan^4 x}{(x+1)^2}$
+% MAT 131 Spring 2018 final
+\rateditem{2} $\displaystyle f(x)=x^{\cos x}$
+% MAT 125 Fall 2016 final
+\rateditem{2} $\displaystyle f(x)=\ln\!\frac{(3x^2-5)^2}{(4x^2+5)^3}$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle f(x)=\ln\!\frac{x^2+5}{x^2-5}$
+% MAT 131 Fall 2017 final
+\rateditem{2} $\displaystyle f(x)=x^{1/x}$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle f(x)=\ln((x+1)^x)$
+% MAT 131 Summer 2014
+\rateditem{2} $\displaystyle f(x)=\ln\!\left|\frac{x^2-4}{2x+5}\right|$
+% MAT 125 Spring 2002
+\rateditem{2} $y=\ln\!\frac{1+u}{1-u}$
+% MAT 125 Spring 2004
+\rateditem{2} $\displaystyle f(x)=(2+x^2)^{50}(1+x)^{100}$
+% MAT 131 Fall 2008 midterms
+\rateditem{2} $\displaystyle f(x)=(\sqrt x)^{1/x}$
+% MAT 125 Fall 1998
+\rateditem{2} $\displaystyle f(x)=(3x)^x$
+% MAT 125 Fall 2004 homework
+\rateditem{2} $\displaystyle f(x)=x^{\ln(x^5)}$
+% MAT 125 Fall 2019 and Spring 2019 versions
+\rateditem{2} $\displaystyle f(x)=x^{\ln(4x)}$
 % Collection 3.75g
 \rateditem{3} $\displaystyle f(x)=\frac{(x^4+1)^{5/2}\sin^2x}{(x^2+x+1)^4}$
 % Collection 3.96g
@@ -545,9 +2111,30 @@ Find and simplify each derivative.
 \rateditem{3} $\displaystyle f(x)=\ln\!\bigl(-x+\sqrt{x^2-1}\bigr),\quad x<-1$
 % original D13
 \rateditem{3} $\displaystyle f(x)=\left(\frac1x\right)^x+\left(\frac1x\right)^2+\left(\frac12\right)^x$
+% MAT 125 Fall 2006 practice final
+\rateditem{3} $\displaystyle f(x)=\frac{\sin^2x\tan^2x}{(x^2+1)^2}$
+% MAT 131 Spring 2004 final review
+\rateditem{3} $\displaystyle f(x)=(\sin(x^2))^{3x}$
+% MAT 131 Fall 2018 midterm 2
+\rateditem{3} $\displaystyle f(x)=\sin(x^{\ln x})$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{3} $\displaystyle f(x)=\ln\!\left(\frac{\sqrt{5x^3-1}}{(x^4-x^2)^4}\right)^3$
+% MAT 131 Spring 2017 midterm 1
+\rateditem{3} $\displaystyle f(x)=x^{e^{\sin x}}$
+% MAT 125 Fall 2014 final
+\rateditem{3} $f(t)=(1/t)^{1/4}+(1/2)^t+(1/t)^{1/t}$
+% MAT 125 Spring 2009
+\rateditem{3} $\displaystyle f(x)=\sin(x^{\cos x})$
+% MAT 131 Practice exams
+\rateditem{3} $\displaystyle f(x)=(\cos x)^{\sin x}$
+% MAT 131 Practice exams
+\rateditem{3} $\displaystyle f(x)=\sqrt{x^{1/x}}$
+% MAT 125 Spring 2015
+\rateditem{3} $f(x)=(1+\cos x)^{1+\sin x}$. Find $f'(\pi/2)$.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Compare a function with its inverse.}
 \begin{enumerate}
 % Collection 3.63
@@ -560,7 +2147,7 @@ Find and simplify each derivative.
 \rateditem{4} Let $f(x)=(rx+s)/(tx+u)$, where the constants satisfy $ru-st\ne0$. Find the inverse $g$ and the domains of both functions. Compute $f'(x)$ and $g'(y)$, and verify that $f'(x)g'(y)=1$ at corresponding inputs.
 \end{enumerate}
 
-\newpage
+\Needspace{7\baselineskip}
 \subsection{Derive formulas for inverse functions.}
 \begin{enumerate}
 % Collection 3.84
@@ -569,37 +2156,128 @@ Find and simplify each derivative.
 \rateditem{2} For $y=\arcsin x$, use $\sin y=x$ to derive the formula for $dy/dx$. State where the derivative exists and justify the sign of the square root in your answer.
 % Collection 3.61 (inverse hyperbolic tangent), 3.86a
 \rateditem{3} The hyperbolic tangent $T(t)=(e^t-e^{-t})/(e^t+e^{-t})$ has an inverse $g$ defined for $-1<u<1$. Find $T'(t)$, then find $g'(u)$ in terms of $u$ alone. Simplify your answer.
+% MAT 131 Fall 2018 midterm 2
+\rateditem{3} Derive a formula for the derivative of $\operatorname{arcsec}x$ on each interval where it exists. Take its range to be $[0,\pi]\setminus\{\pi/2\}$.
 % Collection 3.5 and 3.61 (inverse hyperbolic cosine)
 \rateditem{4} For $t>0$, the hyperbolic cosine $C(t)=(e^t+e^{-t})/2$ increases from $1$ to infinity and satisfies $C'(t)^2=C(t)^2-1$. Let $g$ be its inverse on that branch, so $g(u)=t$ when $C(t)=u$. Use the difference quotient for $g$ to prove that $g'(u)=1/\sqrt{u^2-1}$ for every $u>1$.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Compositions with inverse trigonometric functions.}
+\setlist*[enumerate,1]{itemsep=1pt}
 Find each derivative. Account for any restrictions on the derivative when you simplify.
 \begin{multicols}{3}
 \begin{enumerate}
 % original D4
 \rateditem{1} $\displaystyle y=\arcsin(\pi x)$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $\displaystyle y=\arctan(4x)$
 % Collection 3.96e
 \rateditem{1} $\displaystyle y=\arctan(x^2+1)$
 % original D12
 \rateditem{1} $\displaystyle y=\arctan(\pi+\ln x)$
+% MAT 125 Spring 2018 final
+\rateditem{1} $\displaystyle y=\tfrac13\tan x-\arctan(2x)$
+% MAT 131 Spring 2004 final review
+\rateditem{1} $\displaystyle y=\arctan(2x-4)$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{1} $\displaystyle y=\arccos x$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{1} $\displaystyle y=\arcsin(2x)$
+% MAT 125 Summer 2016 final and practice
+\rateditem{1} $\displaystyle y=\arctan(1+x^2)$
+% MAT 125 Fall 2004 midterm 2
+\rateditem{1} $\displaystyle y=5(\arctan x)^2$
+% MAT 125 Spring 2007
+\rateditem{1} $\displaystyle y=\arctan(3x)$
+% MAT 125 Second midterm practice
+\rateditem{1} $\displaystyle y=\arctan(x^2)$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=\arctan(\pi x)$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=\arctan(2x)$
+% MAT 125 Spring 2014
+\rateditem{1} $\displaystyle y=\arctan(x-1)$
+% MAT 125 Spring 2015
+\rateditem{1} $\displaystyle y=\frac{\cos(10x)}7-\arcsin(10x)$
+% MAT 125 Fall 2019 and Spring 2019 versions
+\rateditem{1} $\displaystyle y=\arcsin(2\pi x)$
+% MAT 125 Summer 2014
+\rateditem{1} $\displaystyle y=\arctan(1+x^3)$
 % Collection 3.75d
 \rateditem{2} $\displaystyle y=\arcsin(e^{2x})$
+% MAT 125 Fall 2024 final
+\rateditem{2} $\displaystyle y=\arctan(2\sqrt{x})$
 % Collection 3.93d
 \rateditem{2} $\displaystyle y=\arctan\sqrt{x^2-1}$
 % Collection 3.83d
 \rateditem{2} $\displaystyle y=\cos(\arctan x)$
+% MAT 125 Fall 2019 final
+\rateditem{2} $\displaystyle y=x^3\arctan x$
 % Collection 3.89b
 \rateditem{2} $\displaystyle y=\frac{\sin x}{\arcsin x}$
 % original D11
 \rateditem{2} $\displaystyle y=\arccos(\sqrt[3]{x}+2^x)$
+% MAT 131 Fall 2018 final
+\rateditem{2} $\displaystyle y=2x^3\arcsin x+5x-\frac1{\sqrt[3]{x^2}}$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle y=\arccos(x^2)$
+% MAT 125 Fall 2016 final
+\rateditem{2} $\displaystyle y=\arctan(\sqrt x)$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle y=\ln(\arctan \sqrt{1-x})$
+% MAT 131 Fall 2017 final
+\rateditem{2} $\displaystyle y=x \arcsin x$
+% MAT 131 Spring 2017 midterm 1
+\rateditem{2} $\displaystyle y=(\arctan x)\tan x$
+% MAT 131 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle y=\arcsin(e^{x/2})$
+% MAT 125 Fall 2014 final
+\rateditem{2} $\displaystyle y=\arctan(x+\cos x)$
+% MAT 131 Fall 1998 sample final
+\rateditem{2} $\displaystyle y=\arcsin(5x^2)$
+% MAT 131 Spring 2008 midterms
+\rateditem{2} $\displaystyle y=\frac{\arcsin x}{\sin x}$
+% MAT 131 Spring 2016 midterms
+\rateditem{2} $\displaystyle y=\arcsin(\sqrt x)$
+% MAT 131 Summer 2014
+\rateditem{2} $\displaystyle y=\arctan(e^{x^2}+1)$
+% MAT 125 Fall 2008
+\rateditem{2} $\displaystyle y=\arcsin \sqrt{3x}$
+% MAT 131 Fall 2013 midterm 2
+\rateditem{2} $\displaystyle y=\frac{\arcsin(x^3)}{\arccos(x^3)}$
+% MAT 125 Fall 1998
+\rateditem{2} $\displaystyle y=\arctan(2\tan x)$
+% MAT 131 Fall 2009 and Fall 2010 practice
+\rateditem{2} $\displaystyle y=\log_7(3^x+\arctan x)$
+% MAT 125 Second midterm practice
+\rateditem{2} $\displaystyle y=\arctan(\ln x)$
+% MAT 125 Fall 2009
+\rateditem{2} $\displaystyle y=\arctan(\sqrt{1+3x})$
+% MAT 125 Fall 2009
+\rateditem{2} $\displaystyle y=\arctan(\sqrt{4x+1})$
+% MAT 125 Fall 2014 practice
+\rateditem{2} $\displaystyle y=\arctan\left(\frac{x}{1-x^2}\right)$
+% MAT 125 Fall 2014 practice
+\rateditem{2} $\displaystyle y=\arcsin(1/x)$
+% MAT 125 Spring 2014
+\rateditem{2} $\displaystyle y=\arcsin\left(\frac{2-5x}{x^2}\right)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\arcsin(e^x)$
+% MAT 125 Spring 2015
+\rateditem{2} $\displaystyle y=\arctan(\sin x)$
+% MAT 125 Spring 2016
+\rateditem{2} $\displaystyle y=\arctan(\sqrt{1+4x})$
 % Collection 3.29 (composition)
 \rateditem{3} $\displaystyle y=\arcsin(x^2-1)$
 % Collection 3.71b
 \rateditem{3} $\displaystyle y=\arcsin\!\sqrt{1-x^2}$\newline State where the derivative exists.
+% MAT 131 Spring 2016 final
+\rateditem{3} $y=\arcsin(e^x)$. Find the domains of $y$ and $y'$, then the limits of each at both ends of its domain.
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{Find derivatives from a table.}
 The table gives the values of three differentiable functions and their derivatives at $x=2$. Find the derivative of each expression at $x=2$.
 \begin{center}
@@ -619,6 +2297,7 @@ Derivative at $2$ & $4$ & $3$ & $-4$
 \end{enumerate}
 \end{multicols}
 
+\Needspace{7\baselineskip}
 \subsection{True or false? What the derivative rules imply.}
 Justify each true statement. Give a counterexample to each false one.
 \begin{enumerate}
@@ -630,13 +2309,21 @@ Justify each true statement. Give a counterexample to each false one.
 \rateditem{1} For every $b>0$, the derivative of $b^x$ is positive for every $x$.
 % Collection 3.82(c)
 \rateditem{1} The derivative of every inverse trigonometric function is another inverse trigonometric function.
+% MAT 131 Fall 2003
+\rateditem{1} If $f'(x)=g'(x)$ for every $x$, then $f=g$.
+% MAT 131 Fall 2002
+\rateditem{1} If $y=\sin(x/3)$, then $y'=3\cos(x/3)$.
+% MAT 125 Fall 2013
+\rateditem{1} The third derivative of $e^x$ equals $e^x$.
 % Collection 3.82(b)
 \rateditem{2} The only functions on $\mathbb R$ equal to their own fourth derivatives are $\sin x$ and $\cos x$.
 \end{enumerate}
 
+\Needspace{7\baselineskip}
 \subsection{Mixed differentiation practice.}
-Find each derivative and simplify your answer. Identify the rules you use.
-\begin{multicols}{3}
+\setlist*[enumerate,1]{itemsep=.4pt}
+Find each derivative and simplify your answer. Identify the rules you use. Assume any functions $f$ and $g$ in the formulas are differentiable.
+\begin{multicols}{2}
 \begin{enumerate}
 % Collection 3.51a, 3.49a
 \rateditem{1} $\displaystyle y=\frac{e^{2x}-e^{-2x}}4$ Then find the derivative when the two terms in the numerator are reversed.
@@ -644,12 +2331,64 @@ Find each derivative and simplify your answer. Identify the rules you use.
 \rateditem{1} $\displaystyle y=\frac{e^{2x}-2+e^{-2x}}4$
 % Collection 3.89a
 \rateditem{1} $\displaystyle y=e^{-x}\cos x$
+% MAT 131 Spring 2019 midterm 1
+\rateditem{1} $\displaystyle y=(x^2+1)e^{-3x}$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{1} $\displaystyle y=2x\ln(6x+1)$
+% MAT 131 Fall 2018 final
+\rateditem{1} $\displaystyle y=\sin(3x)e^{3x}$
 % Collection 3.26 (product)
 \rateditem{1} $\displaystyle y=(2x+1)^5x^4$
 % Collection 3.45a
 \rateditem{1} $\displaystyle f(x)=\frac{e^{-x^2}+e^{x^2}}2$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{1} $\displaystyle y=e^{3x}\sec(7x)$
+% MAT 127 Spring 2018 early exam
+\rateditem{1} $\displaystyle y=e^{3x}\ln x$
 % Collection 3.26 (exponential of product)
 \rateditem{1} $\displaystyle y=e^{x\sin x}$
+% MAT 125 Fall 2024 final
+\rateditem{1} $\displaystyle y=e^{\sin x}+\sin(e^x)$
+% MAT 131 Summer 2019 midterm
+\rateditem{1} $\displaystyle y=\sin x\ln\sqrt{x}$
+% MAT 125 Fall 2016 final
+\rateditem{1} $\displaystyle y=xe^{2x}$
+% MAT 125 Summer 2016 midterm
+\rateditem{1} $\displaystyle y=2x^3e^x+2x-\frac3{x^3}+2$
+% MAT 125 Fall 2014 final
+\rateditem{1} $\displaystyle y=\sin(2x)e^{-2x}$
+% MAT 125 Fall 2013 midterms
+\rateditem{1} $\displaystyle y=\frac{\sin(7x)}{e^{2x}}$
+% MAT 125 Fall 2010 tutorial
+\rateditem{1} $\displaystyle y=x \sin^2 x$
+% MAT 131 Fall 2021 and 2022 practice
+\rateditem{1} Given $f'(x)=g(x)$, find the derivatives of $[f(x)]^2$ and $1/f(x)$. Simplify the latter when $g(x)=\cos x$.
+% MAT 131 Fall 2013
+\rateditem{1} $\displaystyle y=2x \sqrt{x^2+1}$
+% MAT 125 Spring 2008
+\rateditem{1} $\displaystyle y=e^{-2x}\sin(3x)$
+% MAT 125 Spring 2007
+\rateditem{1} $y=\sin(3u)\sin(2u)$
+% MAT 125 Spring 2007
+\rateditem{1} $\displaystyle y=x^3e^{4x}$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=\ln x+x^6e^x$
+% MAT 125 Spring 2005
+\rateditem{1} $\displaystyle y=x^2 e^x \sin x$
+% MAT 125 Fall 2004 homework
+\rateditem{1} If $f(21)=11000$ and $f'(21)=-370$, find $R'(21)$ for $R(p)=pf(p)$.
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=\tan x-\frac{\sin x}{\cos x}$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=x^3\cos x$
+% MAT 125 Spring 1999
+\rateditem{1} $\displaystyle y=x \ln(2x^2+1)$
+% MAT 125 Second midterm practice
+\rateditem{1} Suppose $g(1)=3$, $h(1)=0$, $h'(1)=-4$, and $f=gh$. Find $f'(1)$.
+% MAT 125 Spring 2015
+\rateditem{1} At a price $p=\$250$, a retailer sells $N(250)=2000$ pairs of shoes, with $N'(250)=-20$. Find $R'(250)$ for $R(p)=pN(p)$, and interpret its sign.
+% MAT 125 Spring 2018
+\rateditem{1} If $Q(x)=H(x)/x^3$, $H(10)=2$, and $H'(10)=-6$, find $Q'(10)$.
 % Collection 3.75c
 \rateditem{2} $\displaystyle y=7x^3\sqrt{x^2+x}$
 % Collection 3.67f
@@ -668,12 +2407,124 @@ Find each derivative and simplify your answer. Identify the rules you use.
 \rateditem{2} $y=\sqrt{1-\cos^2x},\; x\in(0,\tfrac{\pi}{2})$
 % Collection 3.89c
 \rateditem{2} $\displaystyle y=\arctan\!\bigl(e^{x^2}+1\bigr)$
+% MAT 125 Spring 2019 midterm 2
+\rateditem{2} $\displaystyle y=\frac{\sec^2(\pi x)-\tan^2(\pi x)}{\csc(\pi x)}$
+% MAT 125 Fall 2006 practice 2
+\rateditem{2} $h(x)=f(x)\sin(\pi x)+g(x)$. Find $h'(5)$ if $f(5)=3$, $f'(5)=1$, $g(5)=5$ and $g'(5)=0$.
+% MAT 131 Spring 2004 final review
+\rateditem{2} $\displaystyle y=\frac{e^x \cos x}{3x-\sin x}$
+% MAT 131 Spring 2004 midterm 2 review
+\rateditem{2} $\displaystyle y=\sin(2x)e^{x^3}$
+% MAT 131 Spring 2008 review
+\rateditem{2} $\displaystyle y=2^x\log_3(\tan x)$
+% MAT 125 Fall 2017 final
+\rateditem{2} $\displaystyle y=\sqrt{\sin x+\ln x}+\tan(8x)$
+% MAT 125 Fall 2017 final
+\rateditem{2} $\displaystyle y=x^2 \cos(7x)$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle y=\frac{\sec^2(\pi x)-\tan^2(\pi x)}{\csc^2(\pi x)}$
+% MAT 125 Fall 2016 midterm 2
+\rateditem{2} $\displaystyle y=\sin^3\!\left(\frac{e^x+e^{-x}}2\right)$
+% MAT 125 Summer 2016 final and practice
+\rateditem{2} $\displaystyle y=x^2e^{x^3}$
+% MAT 131 Fall 2017 final
+\rateditem{2} $\displaystyle y=x^3\log_2(x^3)$
+% MAT 131 Spring 2017 final
+\rateditem{2} $\displaystyle y=\dfrac1{1+\dfrac1{2+\frac1{3+x}}}$
+% MAT 125 Fall 2015
+\rateditem{2} $\displaystyle y=\sqrt{\sin x+\ln x}+\tan(8+x)$
+% MAT 131 Fall 1998 sample final
+\rateditem{2} $\displaystyle y=x^2\sin(x^2)$
+% MAT 131 Fall 1998 sample final
+\rateditem{2} $\displaystyle y=\sin^2 x+\cos^2 x$
+% MAT 131 Fall 1998 sample final
+\rateditem{2} $\displaystyle y=x^5-\sin x \cos x$
+% MAT 131 Fall 1998 sample final
+\rateditem{2} $\displaystyle y=e^{\tan x}\cos x$
+% MAT 131 Fall 1998 review
+\rateditem{2} $\displaystyle y=(1+x^2)\arctan x$
+% MAT 131 Fall 1998 review
+\rateditem{2} $\displaystyle y=\frac{\sin(3x)}{3x+1}$
+% MAT 125 Spring 2004
+\rateditem{2} $\displaystyle y=\cos(x^2\ln x)$
+% MAT 125 Spring 2004
+\rateditem{2} $\displaystyle y=\ln(\tan(e^x))$
+% MAT 131 Spring 2004 review
+\rateditem{2} $\displaystyle y=x^3[f(x)]^{22}$
+% MAT 131 Spring 2004 review
+\rateditem{2} $\displaystyle y=\frac{x^2}{f(x)}$
+% MAT 131 Spring 2004 review
+\rateditem{2} $\displaystyle y=\frac{1+\sin x\,f(x)}{x+3}$
+% MAT 131 Spring 2004 review
+\rateditem{2} $\displaystyle y=\ln|f(x)|$
+% MAT 131 Fall 2017 practice
+\rateditem{2} $\displaystyle y=\frac{f(x)g(x)}{f(x)+g(x)}$
+% MAT 125 Fall 2008
+\rateditem{2} $\displaystyle y=\frac{\sin^2(2x)+\cos^2(2x)}{e^{2x}}$
+% MAT 125 Practice midterm 2
+\rateditem{2} $f=h\circ h$. If $h(0)=1$, $h'(0)=3$, $h(1)=0$, $h'(1)=-1$, find $f'(1)$.
+% MAT 131 Fall 2013 midterm 2
+\rateditem{2} $\displaystyle y=xe^{-x^2}\cos x$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle y=\frac{\sin(2x)}{\cos x}$
+% MAT 131 Fall 2007
+\rateditem{2} $\displaystyle y=\frac{x \sqrt{x+1}}{e^{2x}}$
+% MAT 131 Spring 2006 midterm 2
+\rateditem{2} Given $f(1)=g'(1)=f'(3)=1$ and $g(1)=f'(1)=g'(3)=3$, find the derivatives of $f(g(x))$ and $x^2/f(x)$ at $1$.
+% MAT 131 Fall 2002
+\rateditem{2} $g(t)=L/(1+Ce^{-kt})$, where $L,C,k$ are constants.
+% MAT 131 Fall 2002
+\rateditem{2} $\displaystyle y=\frac{(1+3x)^{2002}}{1+x}$
+% MAT 131 Fall 2002
+\rateditem{2} Given $f(4)=8$, $f'(4)=1$, $g(4)=2$, $g'(4)=16$, and $f'(2)=-1$, find $(f\circ g)'(4)$ and $(fg)'(4)$.
+% MAT 125 Fall 2000
+\rateditem{2} $f(x)=\tan(e^{g(x)})$, $g(x)=(x+1)/(x^2-1)$.
+% MAT 131 Fall 1999
+\rateditem{2} $y=(1+\theta)\cos^2 \theta$
+% MAT 125 Spring 1999
+\rateditem{2} $\displaystyle y=\left(\frac{x^2}{e^x}\right)^3$
+% MAT 125 Spring 1999
+\rateditem{2} $\displaystyle y=e^{2x^2-\sqrt x}$
+% MAT 125 Spring 1999
+\rateditem{2} $\displaystyle y=\sqrt{\frac5x-\frac x5}$
+% MAT 125 Fall 1998
+\rateditem{2} $\displaystyle y=e^{-x}\sin(e^x)$
+% MAT 131 Practice exams
+\rateditem{2} $\displaystyle y=\sin(x^2)-\sin^2 x$
+% MAT 131 Fall 2018
+\rateditem{2} $\displaystyle y=3x^4\sin x-e^x \sec x$
+% MAT 125 Fall 2004 homework
+\rateditem{2} Let $f(2)=9$, $g(2)=4$, $f'(2)=-9$, and $g'(2)=3$. At $x=2$, find the derivatives of $f+g$, $fg$, $f/g$, and $f/(f-g)$.
+% MAT 125 Fall 2014 practice
+\rateditem{2} Find $f''(\pi/3)$ for $f(x)=\sin x\,g(x)$ if $g(\pi/3)=g'(\pi/3)=g''(\pi/3)=4$.
+% MAT 125 Fall 2014 practice
+\rateditem{2} Let $F=G\circ H$, $H(2)=3$, $H'(2)=9$, $H(3)=2$, $H'(3)=1/9$, $G(2)=1/3$, $G'(2)=1/9$, $G(3)=2$, $G'(3)=9$. Find $F'(2)$ and $F'(3)$.
+% MAT 125 Spring 2015
+\rateditem{2} Find $P'(4)$ for $P(x)=(3\sqrt x-\cot(\pi x/8))(x^2/8-1)$.
+% MAT 125 Spring 2018
+\rateditem{2} Find $L'(1)$ for $L(x)=\ln((x^2-4)/(x^2+4))$ if it exists. Explain your answer.
+% MAT 125 Homework
+\rateditem{2} Of $20451$ reported flu cases in one week, $30\%$ were type B. The weekly total was falling by $132$ cases per week, while the type B share was rising by six percentage points per week. Estimate the weekly rate of change in type B cases.
+% MAT 125 Fall 2019 and Spring 2019 versions
+\rateditem{2} $\displaystyle y=\frac{\sec^2(\pi x)-\tan^2(\pi x)}{\cot(\pi x)}$
 % Collection 3.90
 \rateditem{3} $x^2\cos y+\sin(2y)=xy$.
 % Collection 3.93f
 \rateditem{3} $\displaystyle f(t)=(\cos t)^{\tan t}$
 % Collection 3.71e
 \rateditem{3} $\displaystyle y=\cfrac1{1+\cfrac1{1+\cfrac1{1+x}}}$
+% MAT 131 Fall 2019 midterm 1
+\rateditem{3} $\displaystyle y=\ln\!\bigl(8-\cot^2(9x)\bigr)$
+% MAT 125 Fall 2006 practice final
+\rateditem{3} $f(x)=x\ln(1+e^{x^2})$.\par Find $f'(5)$.
+% MAT 131 Fall 2018 midterm 2
+\rateditem{3} $\displaystyle y=\frac{(x^2+5)^3 \arctan x}{\sqrt{3-x}}$
+% MAT 131 Fall 2018 midterm 2
+\rateditem{3} $\displaystyle y=(\arctan(4x))^2 \sqrt{(\ln x)^3}$
+% MAT 131 Fall 2013
+\rateditem{3} $\displaystyle y=\cos(e^{\sqrt{\tan(3x)}})$
+% MAT 125 Fall 2000
+\rateditem{3} Let $h=fg/(2f-3g)$. Given $f(2)=1$, $f'(2)=3$, $g(2)=\sqrt2$, and $g'(2)=\sqrt3$, find $h'(2)$. Is $h$ increasing near $2$ if $f'$ and $g'$ are continuous?
 \end{enumerate}
 \end{multicols}
 

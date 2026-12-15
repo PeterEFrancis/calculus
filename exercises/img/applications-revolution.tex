@@ -1,0 +1,51 @@
+% Horizontal axis.  The normalized parameter runs from 0 to 1.
+\newcommand{\revolveX}[2]{%
+  \begin{tikzpicture}[x=2cm,y=.59cm,declare function={radial(\t)=#2;}]
+    \useasboundingbox (-.10,-1.6) rectangle (1.10,1.15);
+    \path[draw=worksheetteal,line width=.55pt,bottom color=worksheetteal!85,
+          middle color=worksheetteal!15,top color=worksheetteal!60]
+      plot[domain=0:1,samples=71] (\x,{radial(\x)})
+      -- plot[domain=1:0,samples=71] (\x,{-radial(\x)}) -- cycle;
+    \foreach \t in {0,.125,...,1}{
+      \pgfmathsetmacro{\rr}{max(0,radial(\t))}
+      \ifdim\rr pt>.001pt
+        \draw[draw=worksheetteal!72,line width=.29pt] (\t,\rr)
+           arc[start angle=90,end angle=270,x radius=.072*\rr,y radius=\rr];
+        \ifdim\t pt=0pt
+          \path[fill=worksheetteal!60,draw=worksheetteal,line width=.55pt]
+            (0,0) ellipse[x radius=.072*\rr,y radius=\rr];
+        \else
+          \ifdim\t pt=1pt
+            \path[draw=worksheetteal,fill=worksheetteal!62,line width=.45pt]
+               (\t,0) ellipse[x radius=.072*\rr,y radius=\rr];
+          \fi
+        \fi
+      \fi
+    }
+    \node[font=\small,inner sep=0pt] at (.5,-1.44) {(#1)};
+  \end{tikzpicture}%
+}
+% Vertical axis. Draw the rear half of each annulus first, then the front.
+\newcommand{\revolveY}[3][0]{%
+  \begin{tikzpicture}[x=1.13cm,y=1.1cm,declare function={profile(\t)=#3;}]
+    \useasboundingbox (-1.05,-.77) rectangle (1.05,1.15);
+    \foreach \face in {1,-1}{
+      \foreach \k in {1,...,36}{
+        \pgfmathsetmacro{\ra}{#1+(1-#1)*(\face==1?37-\k:\k-1)/36}
+        \pgfmathsetmacro{\rb}{#1+(1-#1)*(\face==1?36-\k:\k)/36}
+        \pgfmathsetmacro{\ha}{profile(\ra)}
+        \pgfmathsetmacro{\hb}{profile(\rb)}
+        \pgfmathtruncatemacro{\tone}{max(13,min(80,38+23*\face*(\hb-\ha)*28))}
+        \path[fill=worksheetteal!\tone,draw=worksheetteal!\tone,line width=.27pt]
+          (\ra,\ha) arc[start angle=0,end angle=\face*180,x radius=\ra,y radius=.31*\ra]
+          -- (-\rb,\hb) arc[start angle=\face*180,end angle=0,x radius=\rb,y radius=.31*\rb]
+          -- cycle;
+        \ifnum\numexpr\k/4*4\relax=\k
+          \draw[draw=worksheetteal!80,line width=.23pt] (\rb,\hb)
+            arc[start angle=0,end angle=\face*180,x radius=\rb,y radius=.31*\rb];
+        \fi
+      }
+    }
+    \node[font=\small,inner sep=0pt] at (0,-.64) {(#2)};
+  \end{tikzpicture}%
+}
